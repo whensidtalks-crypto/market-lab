@@ -18,24 +18,35 @@ export const MyComposition = () => {
   );
 };
 
+export const SceneTrack: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    {SCENES.map(({ C: S, start }, i) => {
+      const from = Math.round(start * FPS);
+      const to = Math.round((SCENES[i + 1]?.start ?? END) * FPS);
+      return (
+        <Sequence
+          key={i}
+          from={from}
+          durationInFrames={to - from}
+          name={`Scene ${i + 1}`}
+        >
+          <SceneStart value={start}>
+            <S />
+          </SceneStart>
+        </Sequence>
+      );
+    })}
+  </AbsoluteFill>
+);
+
 export const HarshadVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {SCENES.map(({ C: S, start }, i) => {
-        const from = Math.round(start * FPS);
-        const to = Math.round((SCENES[i + 1]?.start ?? END) * FPS);
-        return (
-          <Sequence key={i} from={from} durationInFrames={to - from} name={`Scene ${i + 1}`}>
-            <SceneStart value={start}>
-              <S />
-            </SceneStart>
-          </Sequence>
-        );
-      })}
+      <SceneTrack />
       <Captions />
       <ProgressBar />
       <SoundDesign />
-    <Audio src={staticFile("voiceover.mp3")} />
+      <Audio src={staticFile("voiceover.mp3")} />
     </AbsoluteFill>
   );
 };

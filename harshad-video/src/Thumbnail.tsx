@@ -14,7 +14,7 @@ const stroke = (w: number, c = "#000"): React.CSSProperties => ({
 });
 
 /* Text with stacked outlines (outer -> inner) and a solid or gradient fill on top */
-const Outlined: React.FC<{
+export const Outlined: React.FC<{
   text: string;
   size: number;
   font?: string;
