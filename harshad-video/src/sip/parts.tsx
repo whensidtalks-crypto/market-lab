@@ -12,15 +12,16 @@ export const Dude: React.FC<{
   old?: boolean;
   size?: number;
   look?: number; // pupils -1..1
+  noBlink?: boolean;
   style?: React.CSSProperties;
-}> = ({ who, mood = "happy", old = false, size = 420, look = 0, style }) => {
+}> = ({ who, mood = "happy", old = false, size = 420, look = 0, style, noBlink }) => {
   const f = useCurrentFrame();
   const shirt = who === "rahul" ? P.rahul : P.aman;
   const shirtDark = who === "rahul" ? "#1590b8" : "#c76f00";
   const skin = who === "rahul" ? "#f2c18f" : "#d99a66";
   const hair = old ? "#c9c9cf" : "#1b1414";
   const seed = who === "rahul" ? 0 : 37;
-  const blink = (f + seed) % 96 < 4 ? 0.1 : 1;
+  const blink = !noBlink && (f + seed) % 96 < 4 ? 0.1 : 1;
   const breathe = 1 + Math.sin((f + seed) / 18) * 0.012;
   const shiver = mood === "panic" ? Math.sin(f * 2.3) * 3 : 0;
   const eyeR = mood === "panic" ? 15 : 11;
