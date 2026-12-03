@@ -77,7 +77,7 @@ const hitCues: Cue[] = [
   { t: 43.42, s: "crowd", v: 0.7 },
 ];
 
-const CUES = [...transitionCues, ...hitCues];
+export const CUES = [...transitionCues, ...hitCues];
 
 export const SoundDesign: React.FC<{ music?: boolean }> = ({
   music = true,

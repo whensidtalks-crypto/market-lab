@@ -62,7 +62,7 @@ export const Scene: React.FC<{
 }> = ({ era, tr = "flash", punch = [], shake = [], children, bg }) => {
   const f = useCurrentFrame();
   const at = useAt();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, width: VW, height: VH } = useVideoConfig();
   const is92 = era === "1992";
 
   // camera: slow drift + punch-ins
@@ -133,15 +133,15 @@ export const Scene: React.FC<{
       )}
       {/* floating particles */}
       {Array.from({ length: 18 }).map((_, i) => {
-        const x = random(`px${i}`) * 1920;
-        const y = (random(`py${i}`) * 1200 - f * (0.6 + random(`pv${i}`))) % 1200;
+        const x = random(`px${i}`) * VW;
+        const y = (random(`py${i}`) * (VH + 120) - f * (0.6 + random(`pv${i}`))) % (VH + 120);
         return (
           <div
             key={i}
             style={{
               position: "absolute",
               left: x,
-              top: y < 0 ? y + 1200 : y,
+              top: y < 0 ? y + VH + 120 : y,
               width: 6 + random(`ps${i}`) * 8,
               height: 6 + random(`ps${i}`) * 8,
               borderRadius: 99,

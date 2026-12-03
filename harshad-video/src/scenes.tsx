@@ -29,7 +29,7 @@ const Skyline: React.FC<{ color?: string }> = ({ color = C.ink }) => (
   </g>
 );
 
-const Chart: React.FC<{ pts: [number, number][]; progress: number; color: string; width?: number }> = ({
+export const Chart: React.FC<{ pts: [number, number][]; progress: number; color: string; width?: number }> = ({
   pts,
   progress,
   color,
@@ -51,7 +51,7 @@ const Chart: React.FC<{ pts: [number, number][]; progress: number; color: string
   );
 };
 
-const Bull: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({ x, y, s = 1, color = C.ink }) => (
+export const Bull: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({ x, y, s = 1, color = C.ink }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <path d="M-110,-60 C-200,-80 -230,-170 -190,-230 C-180,-160 -140,-120 -80,-110 Z" fill={color} />
     <path d="M110,-60 C200,-80 230,-170 190,-230 C180,-160 140,-120 80,-110 Z" fill={color} />
@@ -64,13 +64,13 @@ const Bull: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({ 
   </g>
 );
 
-const Crown: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+export const Crown: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <polygon points="-90,40 -90,-30 -45,10 0,-50 45,10 90,-30 90,40" fill={C.gold} stroke="#9a6f00" strokeWidth={6} />
   </g>
 );
 
-const Phone: React.FC<{ children?: React.ReactNode; x?: number; y?: number; scale?: number }> = ({
+export const Phone: React.FC<{ children?: React.ReactNode; x?: number; y?: number; scale?: number }> = ({
   children,
   x = 960,
   y = 460,
@@ -96,7 +96,7 @@ const Phone: React.FC<{ children?: React.ReactNode; x?: number; y?: number; scal
   </div>
 );
 
-const Newspaper: React.FC<{ headline: string; sub?: string; byline?: string; width?: number }> = ({
+export const Newspaper: React.FC<{ headline: string; sub?: string; byline?: string; width?: number }> = ({
   headline,
   sub,
   byline,
@@ -730,7 +730,7 @@ const S16: React.FC = () => {
   );
 };
 
-const Candles: React.FC<{ seed: number }> = ({ seed }) => {
+export const Candles: React.FC<{ seed: number }> = ({ seed }) => {
   const f = useCurrentFrame();
   return (
     <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 300, padding: "0 20px" }}>

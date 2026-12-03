@@ -1,216 +1,94 @@
 import { Audio } from "@remotion/media";
 import React from "react";
-import {
-  AbsoluteFill,
-  Composition,
-  Easing,
-  interpolate,
-  Sequence,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
-import { SceneTrack } from "./Composition";
-import { C, clamp, FPS } from "./kit";
+import { AbsoluteFill, Composition, interpolate, Sequence, staticFile } from "remotion";
+import { clamp, FPS, SceneStart } from "./kit";
 import { Captions } from "./overlay";
-import { SoundDesign } from "./sound";
-import { Outlined } from "./Thumbnail";
+import { CUES } from "./sound";
+import { VSCENES } from "./vscenes";
 
-/* Voiceover-time segments kept for the reel. Every segment starts on a scene cut. */
+/* Voiceover-time windows kept for the reel. Each starts on a scene cut. */
 const SEGMENTS: [number, number][] = [
   [0, 20.4], // 1992 hook, Big Bull, formula
   [26.52, 31.5], // ACC ₹200 → ₹9,000
   [46.92, 55.75], // exposed, money gone, crash
   [62.6, 78.92], // 2026: F&O fever, 9/10 lose
-  [88.68, 101.5], // the lesson + question + subscribe
+  [88.68, 101.5], // lesson + question + follow
 ];
+
+const fr = (s: number) => Math.round(s * FPS);
 
 const PLAN = (() => {
   let at = 0;
   return SEGMENTS.map(([a, b]) => {
-    const from = Math.round(at * FPS);
-    const len = Math.round((b - a) * FPS);
+    const seg = { a, b, from: fr(at), len: fr(b - a) };
     at += b - a;
-    return { a, from, len };
+    return seg;
   });
 })();
 const REEL_FRAMES = PLAN[PLAN.length - 1].from + PLAN[PLAN.length - 1].len;
 
-const W = 1080;
-const VIDEO_TOP = 600;
-const VIDEO_SCALE = W / 1920; // 0.5625 → 1080 x 607.5
+/* voice-time -> reel frame (only for times inside a kept segment) */
+const toReel = (t: number) => {
+  const s = PLAN.find((p) => t >= p.a && t < p.b - 0.05);
+  return s ? s.from + fr(t - s.a) : null;
+};
 
-/* Plays a time-window of the main film (visuals, captions, voice, SFX) */
-const Shifted: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <>
-    {PLAN.map(({ a, from, len }, i) => (
-      <Sequence key={i} from={from} durationInFrames={len} layout="none">
-        <Sequence from={-Math.round(a * FPS)} layout="none">
-          {children}
-        </Sequence>
+export const HarshadReel: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    {/* visuals: native 9:16 scenes laid out per segment */}
+    {PLAN.map((seg, si) =>
+      VSCENES.filter((v) => v.start >= seg.a && v.start < seg.b).map((v, i, arr) => {
+        const end = Math.min(arr[i + 1]?.start ?? seg.b, seg.b);
+        const from = seg.from + fr(v.start - seg.a);
+        return (
+          <Sequence key={`${si}-${i}`} from={from} durationInFrames={fr(end - seg.a) - fr(v.start - seg.a)} name={`V ${v.start}s`}>
+            <SceneStart value={v.start}>
+              <v.C />
+            </SceneStart>
+          </Sequence>
+        );
+      }),
+    )}
+
+    {/* captions in the centre-lower third, per segment */}
+    {PLAN.map((seg, i) => (
+      <Sequence key={`c${i}`} from={seg.from} durationInFrames={seg.len} layout="none">
+        <Captions t0={seg.a} bottom={470} size={84} />
       </Sequence>
     ))}
-  </>
-);
 
-const Hook: React.FC = () => {
-  const f = useCurrentFrame();
-  const pop = (d: number) =>
-    interpolate(f, [d, d + 8], [0.4, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
-  const pulse = 1 + Math.sin(f / 9) * 0.015;
-  return (
-    <div style={{ position: "absolute", top: 150, left: 0, right: 0, height: 430 }}>
-      <div
-        style={{
-          textAlign: "center",
-          fontFamily: "Inter",
-          fontWeight: 900,
-          fontSize: 92,
-          color: C.white,
-          WebkitTextStroke: "16px #000",
-          paintOrder: "stroke fill",
-          scale: pop(0),
-          letterSpacing: -1,
-        }}
-      >
-        HISTORY <span style={{ color: C.yellow }}>REPEATS?</span>
-      </div>
-      <div style={{ position: "relative", height: 260, marginTop: 10, scale: pulse }}>
-        <div style={{ position: "absolute", left: 62, top: 0, scale: pop(6) }}>
-          <Outlined
-            text="1992"
-            size={185}
-            fill="#ffe14d"
-            outlines={[[40, "#000"], [26, "#fff"], [12, "#000"]]}
-            style={{ left: 0, top: 0, rotate: "-7deg" }}
-          />
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: W / 2 - 50,
-            top: 80,
-            fontFamily: "Anton",
-            fontSize: 80,
-            color: C.white,
-            WebkitTextStroke: "12px #000",
-            paintOrder: "stroke fill",
-            scale: pop(10),
-          }}
-        >
-          vs
-        </div>
-        <div style={{ position: "absolute", right: 462, top: 0, scale: pop(12) }}>
-          <Outlined
-            text="2026"
-            size={185}
-            fill="#ff2d3d"
-            outlines={[[40, "#000"], [26, "#fff"], [12, "#000"]]}
-            style={{ left: 0, top: 0, rotate: "6deg" }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-};
+    {/* voiceover: each window trimmed straight from the file */}
+    {PLAN.map((seg, i) => (
+      <Sequence key={`vo${i}`} from={seg.from} durationInFrames={seg.len} layout="none">
+        <Audio src={staticFile("voiceover.mp3")} trimBefore={fr(seg.a)} />
+      </Sequence>
+    ))}
 
-const ReelProgress: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: VIDEO_TOP + 607 + 18, height: 12, borderRadius: 99, background: "rgba(255,255,255,0.15)" }}>
-      <div style={{ height: "100%", width: `${(f / REEL_FRAMES) * 100}%`, borderRadius: 99, background: C.mint }} />
-    </div>
-  );
-};
-
-export const HarshadReel: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      {/* blurred fill background from the same footage */}
-      <AbsoluteFill style={{ filter: "blur(40px) brightness(0.45) saturate(1.3)", scale: 1.9 }}>
-        <div style={{ position: "absolute", left: (W - 1920) / 2, top: (1920 - 1080) / 2, width: 1920, height: 1080 }}>
-          <Shifted>
-            <SceneTrack />
-          </Shifted>
-        </div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 35%, rgba(0,0,0,0.1) 65%, rgba(0,0,0,0.6) 100%)" }} />
-
-      <Hook />
-
-      {/* main 16:9 window */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: VIDEO_TOP,
-          width: 1920,
-          height: 1080,
-          scale: VIDEO_SCALE,
-          transformOrigin: "0 0",
-          overflow: "hidden",
-          boxShadow: "0 0 0 10px #000",
-        }}
-      >
-        <Shifted>
-          <SceneTrack />
-        </Shifted>
-      </div>
-      <ReelProgress />
-
-      {/* captions below the window */}
-      <div style={{ position: "absolute", left: 0, width: W, top: VIDEO_TOP + 640, height: 290 }}>
-        <Shifted>
-          <Captions />
-        </Shifted>
-      </div>
-
-      {/* handle */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 330,
-          left: 0,
-          right: 0,
-          textAlign: "center",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "Inter",
-            fontWeight: 900,
-            fontSize: 40,
-            color: "#06281a",
-            background: C.mint,
-            padding: "8px 28px",
-            borderRadius: 99,
-            border: "5px solid #000",
-            opacity: interpolate(f, [15, 25], [0, 1], clamp),
-          }}
-        >
-          @mintwithsid
-        </span>
-      </div>
-
-      {/* audio: voice + SFX follow the cut, music runs continuously */}
-      <Shifted>
-        <SoundDesign music={false} />
-        <Audio src={staticFile("voiceover.mp3")} />
-      </Shifted>
-      {PLAN.slice(1).map(({ from }, i) => (
-        <Sequence key={i} from={Math.max(0, from - 5)} durationInFrames={FPS} layout="none">
-          <Audio src={staticFile("sfx/whoosh.mp3")} volume={0.5} />
+    {/* SFX remapped onto the reel timeline + a whoosh on every jump */}
+    {CUES.map((c, i) => {
+      const at = toReel(c.t);
+      if (at === null) return null;
+      return (
+        <Sequence key={`s${i}`} from={Math.max(0, at)} durationInFrames={4 * FPS} layout="none">
+          <Audio src={staticFile(`sfx/${c.s}.mp3`)} volume={c.v ?? 0.5} />
         </Sequence>
-      ))}
-      <Audio
-        src={staticFile("music.mp3")}
-        volume={(fr) =>
-          interpolate(fr, [0, 0.8 * FPS, REEL_FRAMES - 4 * FPS, REEL_FRAMES - 3 * FPS, REEL_FRAMES - 15, REEL_FRAMES], [0, 0.14, 0.14, 0.4, 0.4, 0], clamp)
-        }
-      />
-    </AbsoluteFill>
-  );
-};
+      );
+    })}
+    {PLAN.slice(1).map((seg, i) => (
+      <Sequence key={`j${i}`} from={seg.from - 5} durationInFrames={FPS} layout="none">
+        <Audio src={staticFile("sfx/whoosh.mp3")} volume={0.55} />
+      </Sequence>
+    ))}
+
+    {/* continuous music bed */}
+    <Audio
+      src={staticFile("music.mp3")}
+      volume={(f) =>
+        interpolate(f, [0, 0.8 * FPS, REEL_FRAMES - 4 * FPS, REEL_FRAMES - 3 * FPS, REEL_FRAMES - 15, REEL_FRAMES], [0, 0.14, 0.14, 0.4, 0.4, 0], clamp)
+      }
+    />
+  </AbsoluteFill>
+);
 
 export const ReelComposition = () => (
   <Composition id="HarshadReel" component={HarshadReel} durationInFrames={REEL_FRAMES} fps={FPS} width={1080} height={1920} />
