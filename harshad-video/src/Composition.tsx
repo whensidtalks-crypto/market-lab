@@ -1,8 +1,9 @@
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Composition, Sequence, staticFile } from "remotion";
 import { FPS, SceneStart } from "./kit";
-import { Avatar, Captions, ProgressBar } from "./overlay";
+import { Captions, ProgressBar } from "./overlay";
 import { END, SCENES } from "./scenes";
+import { SoundDesign } from "./sound";
 
 export const MyComposition = () => {
   return (
@@ -32,9 +33,9 @@ export const HarshadVideo: React.FC = () => {
         );
       })}
       <Captions />
-      <Avatar />
       <ProgressBar />
-      <Audio src={staticFile("voiceover.mp3")} />
+      <SoundDesign />
+    <Audio src={staticFile("voiceover.mp3")} />
     </AbsoluteFill>
   );
 };
