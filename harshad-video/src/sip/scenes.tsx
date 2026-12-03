@@ -398,7 +398,7 @@ export const S9: React.FC = () => {
   const at = useAt();
   const f = useCurrentFrame();
   const red = interpolate(f, [at(40.3), at(40.3) + 8], [0, 1], cl);
-  const val = Math.round(interpolate(red, [0, 1], [408000, 292000]) / 100) * 100;
+  const val = Math.round(interpolate(red, [0, 1], [408000, 253000]) / 100) * 100;
   return (
     <AbsoluteFill>
       <Backdrop mood="crash" seed={10} />
@@ -411,7 +411,7 @@ export const S9: React.FC = () => {
             <div style={{ padding: "90px 26px 0", color: P.white }}>
               <div style={{ fontSize: 22, color: "#ffffff88", fontWeight: 700 }}>Aman's Portfolio</div>
               <div style={{ fontSize: 54, fontWeight: 900, marginTop: 6 }}>₹{val.toLocaleString("en-IN")}</div>
-              <div style={{ fontSize: 30, fontWeight: 900, color: red > 0.5 ? P.red : P.green }}>{red > 0.5 ? "▼ -28.4%" : "▲ +36.0%"}</div>
+              <div style={{ fontSize: 30, fontWeight: 900, color: red > 0.5 ? P.red : P.green }}>{red > 0.5 ? "▼ -38.0%" : "▲ +36.0%"}</div>
               <div style={{ marginTop: 30 }}>
                 <LineChart pts={[4, 5, 4.6, 6, 6.4, 7, 6.8, 7.4, 5, 3.4, 2.6]} w={290} h={200} progress={0.7 + 0.3 * red} color={red > 0.5 ? P.red : P.green} min={2} max={8} width={5} />
               </div>
@@ -499,7 +499,7 @@ export const S11: React.FC = () => {
         <Appear t={50.24} dx={-200} dy={0} style={{ left: 200, top: 300 }}>
           <Glass style={{ padding: "26px 36px" }} tint="255,51,85">
             <Label size={24}>Rahul's portfolio</Label>
-            <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 80, color: P.red }}>-28.4%</div>
+            <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 80, color: P.red }}>-38.0%</div>
             <Label size={22} color="#ffffff99">
               Utna hi gira
             </Label>
@@ -997,56 +997,98 @@ export const S24: React.FC = () => {
   );
 };
 
-/* 25. CTA: are you Rahul or Aman? */
+/* 25. CTA: are you Rahul or Aman? + channel card */
+const Bell: React.FC<{ ring: number }> = ({ ring }) => (
+  <svg width={60} height={60} viewBox="0 0 60 60" style={{ rotate: `${Math.sin(ring * 1.4) * 22 * Math.max(0, 1 - ring / 40)}deg`, transformOrigin: "30px 6px" }}>
+    <path d="M30 6 C18 6 14 16 14 26 L14 38 L8 46 L52 46 L46 38 L46 26 C46 16 42 6 30 6 Z" fill={P.gold} />
+    <circle cx={30} cy={52} r={6} fill={P.gold} />
+  </svg>
+);
+const PollCard: React.FC<{ who: "rahul" | "aman"; t: number; hit: number; x: number }> = ({ who, t, hit, x }) => {
+  const at = useAt();
+  const f = useCurrentFrame();
+  const col = who === "rahul" ? P.rahul : P.aman;
+  const flash = interpolate(f, [at(hit), at(hit) + 6, at(hit) + 20], [0, 1, 0.35], cl);
+  const float = Math.sin((f + (who === "rahul" ? 0 : 30)) / 22) * 8;
+  return (
+    <Appear t={t} dy={120} style={{ left: x, top: 215 }}>
+      <div style={{ translate: `0 ${float}px`, scale: 1 + flash * 0.04 }}>
+        <div
+          style={{
+            width: 560,
+            height: 430,
+            borderRadius: 40,
+            position: "relative",
+            overflow: "hidden",
+            background: `linear-gradient(160deg, ${col}44 0%, rgba(10,14,30,0.92) 62%)`,
+            border: `3px solid ${col}`,
+            boxShadow: `0 0 ${40 + flash * 60}px ${col}${flash > 0.5 ? "cc" : "66"}, 0 30px 70px #000a`,
+          }}
+        >
+          <div style={{ position: "absolute", left: "50%", top: 30, translate: "-50% 0", width: 300, height: 300, borderRadius: "50%", background: `radial-gradient(circle, ${col}55, transparent 70%)` }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 18, display: "flex", justifyContent: "center" }}>
+            <Dude who={who} mood={who === "rahul" ? "proud" : "worried"} size={210} />
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 26, textAlign: "center", fontFamily: "Inter" }}>
+            <div style={{ fontFamily: "Anton", fontSize: 84, color: col, letterSpacing: 4, lineHeight: 1, textShadow: `0 0 30px ${col}` }}>{who.toUpperCase()}</div>
+            <div style={{ fontWeight: 800, fontSize: 30, color: "#ffffffd0", marginTop: 6 }}>{who === "rahul" ? "Crash mein bhi SIP chalu" : "Darr ke SIP rok di"}</div>
+          </div>
+        </div>
+      </div>
+    </Appear>
+  );
+};
 export const S25: React.FC = () => {
   const at = useAt();
   const f = useCurrentFrame();
-  const bar = useRamp(117.0, 118.6);
   const click = at(120.32);
-  const sub = f >= click + 4;
-  const cur = interpolate(f, [click - 24, click], [0, 1], { ...cl, easing: ease });
+  const sub = f >= click + 3;
+  const cur = interpolate(f, [click - 22, click], [0, 1], { ...cl, easing: ease });
+  const vs = useSpring(at(116.9), { damping: 9 });
+  const pulse = 1 + Math.sin(f / 5) * 0.04;
+  const comment = useSpring(at(118.08));
   return (
     <AbsoluteFill>
       <Backdrop mood="night" seed={26} />
-      <Camera push={0.05}>
-        <Appear t={115.6} dx={-300} dy={0} style={{ left: 90, top: 330 }}>
-          <Dude who="rahul" mood="happy" size={330} />
-        </Appear>
-        <Appear t={115.8} dx={300} dy={0} style={{ right: 90, top: 330 }}>
-          <Dude who="aman" mood="worried" size={330} />
-        </Appear>
-        <Center top={80}>
-          <Kinetic text="AAP KAUN HO?" size={110} font="Anton" delay={at(115.6)} color={P.white} glow={P.purple} />
+      <AbsoluteFill style={{ background: `linear-gradient(90deg, ${P.rahul}22, transparent 40%, transparent 60%, ${P.aman}22)` }} />
+      <Camera push={0.04}>
+        <Center top={60}>
+          <Kinetic text="AAP KAUN HO?" size={110} font="Anton" delay={at(115.55)} color={P.white} glow={P.purple} stagger={1.2} />
         </Center>
-        <Appear t={116.4} style={{ left: 960 - 430, top: 260 }}>
-          <Glass style={{ width: 860, padding: 36 }}>
-            {[
-              ["RAHUL", "Crash mein bhi SIP chalu", P.rahul, 0.72],
-              ["AMAN", "Darr ke SIP rok di", P.aman, 0.28],
-            ].map(([n, d, c, pct], i) => (
-              <div key={n as string} style={{ position: "relative", marginTop: i ? 22 : 0, borderRadius: 20, overflow: "hidden", background: "#ffffff10", border: `2px solid ${c}66`, padding: "22px 28px" }}>
-                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${bar * (pct as number) * 100}%`, background: `${c}40` }} />
-                <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "Inter", color: P.white }}>
-                  <div>
-                    <div style={{ fontWeight: 900, fontSize: 48, color: c as string }}>{n}</div>
-                    <div style={{ fontWeight: 700, fontSize: 28, color: "#ffffffbb" }}>{d}</div>
-                  </div>
-                  <div style={{ fontWeight: 900, fontSize: 44 }}>?</div>
-                </div>
+        <PollCard who="rahul" t={115.9} hit={116.56} x={330} />
+        <PollCard who="aman" t={116.1} hit={117.4} x={1030} />
+        <div style={{ position: "absolute", left: 960 - 75, top: 360, width: 150, height: 150, borderRadius: "50%", scale: vs * pulse, rotate: `${(1 - vs) * 180 - 8}deg`, background: `radial-gradient(circle at 35% 30%, #fff, ${P.gold} 50%, #c47a00)`, border: "6px solid #000", boxShadow: `0 0 50px ${P.gold}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Anton", fontSize: 76, color: P.ink }}>
+          VS
+        </div>
+        <div style={{ position: "absolute", left: 960 - 300, top: 662, width: 600, textAlign: "center", opacity: comment, scale: 0.7 + 0.3 * comment }}>
+          <span style={{ background: P.gold, color: P.ink, fontFamily: "Inter", fontWeight: 900, fontSize: 30, padding: "10px 26px", borderRadius: 999, boxShadow: `0 0 30px ${P.gold}88` }}>COMMENT MEIN LIKHO ↓</span>
+        </div>
+        {/* channel card */}
+        <Appear t={118.85} dy={140} style={{ left: 960 - 560, top: 735 }}>
+          <div style={{ width: 1120, height: 150, borderRadius: 999, display: "flex", alignItems: "center", padding: "0 18px", gap: 26, background: "linear-gradient(90deg, rgba(20,26,48,0.95), rgba(12,16,32,0.95))", border: "2px solid #ffffff30", boxShadow: `0 30px 70px #000b, 0 0 40px ${P.green}33` }}>
+            <div style={{ width: 116, height: 116, borderRadius: "50%", padding: 5, background: `conic-gradient(from ${f * 4}deg, ${P.green}, ${P.rahul}, ${P.gold}, ${P.green})` }}>
+              <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "#0b1622", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Anton", fontSize: 64, color: P.green }}>₹</div>
+            </div>
+            <div style={{ fontFamily: "Inter", flex: 1 }}>
+              <div style={{ fontWeight: 900, fontSize: 56, color: P.white, lineHeight: 1 }}>
+                <span style={{ color: P.green }}>@</span>mintwithsid
               </div>
-            ))}
-            <div style={{ marginTop: 24, textAlign: "center", fontFamily: "Inter", fontWeight: 900, fontSize: 36, color: P.gold }}>Comment mein likho ↓</div>
-          </Glass>
-        </Appear>
-        <Appear t={119.2} sc={0.5} style={{ left: 960 - 230, top: 720 }}>
-          <div style={{ width: 460, height: 100, borderRadius: 18, background: sub ? "#3a3a3a" : "#ff0033", display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontFamily: "Inter", fontWeight: 900, fontSize: 44, color: "#fff", boxShadow: sub ? "none" : "0 0 40px #ff003388", scale: f >= click && f < click + 6 ? 0.92 : 1 }}>
-            {sub ? "SUBSCRIBED ✓" : "SUBSCRIBE"}
+              <div style={{ fontWeight: 700, fontSize: 26, color: "#ffffffaa", marginTop: 8 }}>Money stories · SIP · Saving hacks</div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginRight: 14 }}>
+              <div style={{ height: 96, padding: "0 40px", borderRadius: 999, background: sub ? "#2c2f3a" : "linear-gradient(180deg,#ff2a4a,#d80027)", display: "flex", alignItems: "center", fontFamily: "Inter", fontWeight: 900, fontSize: 40, color: "#fff", boxShadow: sub ? "none" : `0 0 ${30 + Math.sin(f / 4) * 14}px #ff2a4a`, scale: f >= click && f < click + 5 ? 0.9 : 1 }}>
+                {sub ? "SUBSCRIBED ✓" : "SUBSCRIBE"}
+              </div>
+              <Bell ring={sub ? f - click - 3 : 999} />
+            </div>
           </div>
         </Appear>
-        <svg width={70} height={80} viewBox="0 0 70 80" style={{ position: "absolute", left: interpolate(cur, [0, 1], [1500, 1100]), top: interpolate(cur, [0, 1], [1000, 770]), opacity: f > click - 24 && f < click + 40 ? 1 : 0 }}>
+        <Burst at={click + 3} x={1330} y={810} color={P.gold} n={30} spread={320} />
+        <svg width={70} height={80} viewBox="0 0 70 80" style={{ position: "absolute", left: interpolate(cur, [0, 1], [1650, 1300]), top: interpolate(cur, [0, 1], [1060, 825]), opacity: f > click - 22 && f < click + 45 ? 1 : 0, scale: f >= click && f < click + 5 ? 0.85 : 1 }}>
           <path d="M8 4 L8 62 L22 50 L32 74 L42 70 L32 46 L52 46 Z" fill="#fff" stroke="#000" strokeWidth={4} strokeLinejoin="round" />
         </svg>
       </Camera>
+      <LightLeak color={P.purple} strength={0.3} />
     </AbsoluteFill>
   );
 };
