@@ -1,14 +1,15 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import {
   AbsoluteFill,
   Easing,
   interpolate,
+  random,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 
-export const SCENE = 120; // 4 seconds at 30fps
+export const FPS = 30;
 export const clamp = {
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
@@ -26,11 +27,21 @@ export const C = {
   hot: "#ff3b4e",
   white: "#ffffff",
   yellow: "#ffd400",
+  mint: "#3ddc97",
 };
 
 export type Era = "1992" | "2026";
+export type Transition = "flash" | "whip" | "zoom" | "glitch";
 
-// Spring pop-in, 0 -> 1
+/* Scene timing context: lets a scene place animations on absolute voiceover seconds */
+const StartCtx = createContext(0);
+export const SceneStart = StartCtx.Provider;
+/** at(sec) -> local frame for an absolute voiceover timestamp */
+export const useAt = () => {
+  const start = useContext(StartCtx);
+  return (sec: number) => Math.round((sec - start) * FPS);
+};
+
 export const usePop = (delay = 0, damping = 12) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -40,100 +51,147 @@ export const usePop = (delay = 0, damping = 12) => {
 export const fade = (f: number, start: number, len = 10) =>
   interpolate(f, [start, start + len], [0, 1], clamp);
 
-// Caption with *highlighted* words
-const Caption: React.FC<{ text: string; era: Era }> = ({ text, era }) => {
-  const f = useCurrentFrame();
-  const parts = text.split("*");
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 80,
-        right: 80,
-        bottom: 70,
-        display: "flex",
-        justifyContent: "center",
-        opacity: fade(f, 2, 8),
-        translate: `0px ${interpolate(f, [2, 12], [40, 0], { ...clamp, easing: Easing.out(Easing.cubic) })}px`,
-      }}
-    >
-      <div
-        style={{
-          background: era === "1992" ? "rgba(43,33,24,0.92)" : "rgba(0,0,0,0.78)",
-          borderRadius: 18,
-          padding: "18px 36px",
-          fontFamily: "Inter",
-          fontWeight: 900,
-          fontSize: 62,
-          lineHeight: 1.15,
-          color: C.white,
-          textAlign: "center",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
-        }}
-      >
-        {parts.map((p, i) => (
-          <span key={i} style={{ color: i % 2 === 1 ? C.yellow : C.white }}>
-            {p}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
+/* --------- Scene wrapper: background, camera, transitions, overlays --------- */
 export const Scene: React.FC<{
   era: Era;
-  caption: string;
+  tr?: Transition;
+  punch?: number[]; // absolute seconds for punch-in zooms
+  shake?: number[]; // absolute seconds for impact shakes
   children: React.ReactNode;
   bg?: string;
-}> = ({ era, caption, children, bg }) => {
+}> = ({ era, tr = "flash", punch = [], shake = [], children, bg }) => {
   const f = useCurrentFrame();
+  const at = useAt();
+  const { durationInFrames } = useVideoConfig();
   const is92 = era === "1992";
+
+  // camera: slow drift + punch-ins
+  let camScale = interpolate(f, [0, 150], [1, 1.05], clamp);
+  for (const p of punch) {
+    const pf = at(p);
+    camScale += interpolate(f, [pf, pf + 3, pf + 14], [0, 0.07, 0.035], clamp);
+  }
+  let shakeX = 0;
+  let shakeY = 0;
+  for (const s of shake) {
+    const sf = at(s);
+    if (f >= sf && f < sf + 12) {
+      const k = 1 - (f - sf) / 12;
+      shakeX += (random(`sx${s}-${f}`) - 0.5) * 40 * k;
+      shakeY += (random(`sy${s}-${f}`) - 0.5) * 30 * k;
+    }
+  }
+
+  // entrance transition
+  const inT = interpolate(f, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  let enterStyle: React.CSSProperties = {};
+  if (tr === "whip") {
+    enterStyle = {
+      translate: `${(1 - inT) * 900}px 0px`,
+      filter: `blur(${(1 - inT) * 28}px)`,
+    };
+  } else if (tr === "zoom") {
+    enterStyle = {
+      scale: 1 + (1 - inT) * 0.5,
+      filter: `blur(${(1 - inT) * 20}px)`,
+    };
+  }
+  // exit: quick blur-out on last 4 frames for whip feel
+  const outT = interpolate(f, [durationInFrames - 4, durationInFrames], [0, 1], clamp);
+
+  const glitchOn = tr === "glitch" && f < 10;
+
   return (
     <AbsoluteFill
       style={{
         background:
           bg ??
           (is92
-            ? `radial-gradient(circle at 50% 40%, ${C.paper} 0%, ${C.paperDark} 100%)`
-            : `radial-gradient(circle at 50% 35%, ${C.navy2} 0%, ${C.navy} 100%)`),
+            ? `radial-gradient(circle at ${50 + Math.sin(f / 40) * 8}% 40%, ${C.paper} 0%, ${C.paperDark} 100%)`
+            : `radial-gradient(circle at ${50 + Math.sin(f / 40) * 8}% 35%, ${C.navy2} 0%, ${C.navy} 100%)`),
         overflow: "hidden",
       }}
     >
-      {/* Ken Burns */}
-      <AbsoluteFill
-        style={{ scale: interpolate(f, [0, SCENE], [1, 1.06], clamp) }}
-      >
-        {children}
-      </AbsoluteFill>
-
-      {/* Grain lines for 1992, grid for 2026 */}
+      {/* texture */}
       {is92 ? (
         <AbsoluteFill
           style={{
             backgroundImage:
-              "repeating-linear-gradient(0deg, rgba(43,33,24,0.05) 0px, rgba(43,33,24,0.05) 2px, transparent 2px, transparent 5px)",
-            opacity: 0.6 + 0.4 * Math.sin(f * 1.7),
+              "radial-gradient(rgba(43,33,24,0.10) 1.2px, transparent 1.4px)",
+            backgroundSize: "9px 9px",
           }}
         />
       ) : (
         <AbsoluteFill
           style={{
             backgroundImage:
-              "linear-gradient(rgba(34,224,122,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,224,122,0.06) 1px, transparent 1px)",
+              "linear-gradient(rgba(34,224,122,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(34,224,122,0.07) 1px, transparent 1px)",
             backgroundSize: "80px 80px",
+            backgroundPosition: `0px ${f * 1.5}px`,
           }}
         />
       )}
-      {/* Vignette */}
+      {/* floating particles */}
+      {Array.from({ length: 18 }).map((_, i) => {
+        const x = random(`px${i}`) * 1920;
+        const y = (random(`py${i}`) * 1200 - f * (0.6 + random(`pv${i}`))) % 1200;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y < 0 ? y + 1200 : y,
+              width: 6 + random(`ps${i}`) * 8,
+              height: 6 + random(`ps${i}`) * 8,
+              borderRadius: 99,
+              background: is92 ? "rgba(43,33,24,0.18)" : "rgba(34,224,122,0.35)",
+            }}
+          />
+        );
+      })}
+
+      <AbsoluteFill
+        style={{
+          scale: camScale,
+          translate: `${shakeX}px ${shakeY}px`,
+          ...enterStyle,
+          opacity: 1 - outT * 0.3,
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+
+      {/* glitch RGB split */}
+      {glitchOn && (
+        <>
+          <AbsoluteFill style={{ background: "rgba(255,0,80,0.18)", translate: `${(random(`g${f}`) - 0.5) * 60}px 0px`, mixBlendMode: "screen" }} />
+          <AbsoluteFill style={{ background: "rgba(0,220,255,0.18)", translate: `${(random(`h${f}`) - 0.5) * -60}px 0px`, mixBlendMode: "screen" }} />
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: random(`gl${f}-${i}`) * 1080,
+                height: 10 + random(`gh${f}-${i}`) * 40,
+                background: i % 2 ? "rgba(34,224,122,0.35)" : "rgba(255,59,78,0.35)",
+              }}
+            />
+          ))}
+        </>
+      )}
+
+      {/* vignette */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, transparent 55%, rgba(0,0,0,0.45) 100%)",
+            "radial-gradient(circle at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%)",
         }}
       />
 
-      {/* Era chip */}
+      {/* era chip */}
       <div
         style={{
           position: "absolute",
@@ -167,28 +225,25 @@ export const Scene: React.FC<{
         HISTORY REPEATS
       </div>
 
-      <Caption text={caption} era={era} />
-
-      {/* Flash cut-in */}
+      {/* flash on cut */}
       <AbsoluteFill
         style={{
           background: C.white,
-          opacity: interpolate(f, [0, 5], [0.55, 0], clamp),
+          opacity: interpolate(f, [0, tr === "flash" ? 6 : 3], [tr === "flash" ? 0.7 : 0.25, 0], clamp),
         }}
       />
     </AbsoluteFill>
   );
 };
 
-/* ---------- Illustration helpers (SVG) ---------- */
-
+/* ---------- Illustration helpers ---------- */
 export const Person: React.FC<{
   x: number;
   y: number;
   s?: number;
   color?: string;
   skin?: string;
-  armsUp?: number; // 0..1
+  armsUp?: number;
 }> = ({ x, y, s = 1, color = C.ink, skin = "#c98b5e", armsUp = 0 }) => {
   const armY = -70 - armsUp * 60;
   return (
@@ -201,12 +256,7 @@ export const Person: React.FC<{
   );
 };
 
-export const Bank: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({
-  x,
-  y,
-  s = 1,
-  color = C.ink,
-}) => (
+export const Bank: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({ x, y, s = 1, color = C.ink }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <polygon points="-120,-150 0,-215 120,-150" fill={color} />
     {[-90, -45, 0, 45, 90].map((cx) => (
@@ -274,6 +324,7 @@ export const BigText: React.FC<{
   delay?: number;
 }> = ({ children, top, size = 120, color = C.ink, delay = 0 }) => {
   const p = usePop(delay);
+  const f = useCurrentFrame();
   return (
     <div
       style={{
@@ -287,6 +338,7 @@ export const BigText: React.FC<{
         fontSize: size,
         color,
         scale: p,
+        opacity: f >= delay ? 1 : 0,
         lineHeight: 1.05,
       }}
     >
