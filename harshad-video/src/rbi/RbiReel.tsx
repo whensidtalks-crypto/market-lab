@@ -375,8 +375,14 @@ export const RbiReel: React.FC = () => (
     })}
     <Vignette strength={0.5} />
     <Grain opacity={0.07} />
-    <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center", fontFamily: "Inter", fontWeight: 800, fontSize: 30, letterSpacing: 4, color: "#ffffffcc" }}>
-      <span style={{ color: P.red }}>●</span> RBI POLICY · 4 DEC 2026
+    <div style={{ position: "absolute", top: 110, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 22, fontFamily: "Inter", fontWeight: 900 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 24px 8px 10px", borderRadius: 999, background: "rgba(8,12,26,0.65)", border: `2px solid ${P.green}88`, fontSize: 36, color: P.white, boxShadow: `0 0 20px ${P.green}33` }}>
+        <span style={{ width: 40, height: 40, borderRadius: 20, background: P.green, color: P.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>₹</span>
+        <span><span style={{ color: P.green }}>@</span>mintwithsid</span>
+      </div>
+      <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 3, color: "#ffffffcc" }}>
+        <span style={{ color: P.red }}>●</span> RBI · 4 DEC 2026
+      </div>
     </div>
     <Captions />
     <Audio src={staticFile("rbi/voiceover.mp3")} />
