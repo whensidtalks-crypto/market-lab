@@ -173,7 +173,7 @@ const S4: React.FC = () => {
             </Title>
           </Appear>
         </Center>
-        <Appear t={16.8} style={{ left: 0, right: 0, top: 470 }}>
+        <Appear t={16.8} style={{ left: 0, right: 0, top: 640 }}>
           <Center>
             <Tag color={P.gold}>SULTAN MUHAMMAD BIN TUGHLAQ</Tag>
           </Center>
