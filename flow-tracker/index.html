@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nifty 500 Flow Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading-floor board, plain and exact; the finding first, then the tape.
+   IDEA: an exchange's departure board: who is buying, who is selling, minute by minute.
+   PICTURE: a full-session minute chart, buying above the line in lime, selling below in coral.
+   COLOUR and TYPE: deep green board, lime-white text, coral for selling; Inter Tight + Inter.
+   LAYOUT: finding and figures across the top, wide chart, then tape | movers, flows | sectors, setup. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#10231e,#e6f0ec);--mut:light-dark(#5b6d67,#93a8a0);--rule:light-dark(#dfe7e3,#22332d);
+--board:#00463c;--lime:#e6f5c8;--buyb:#c6f26b;--sellb:#ff8a73;--buy:light-dark(#17855a,#6fdc9e);--sell:light-dark(#d2432d,#ff7a63);--chip:light-dark(#f2f6f4,#13211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.board{background:var(--board);color:var(--lime)}
+h1{font:700 clamp(28px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:6px 0 10px;text-wrap:balance}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}.board .sub{color:#b9d6c8}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:#0b5a4d;border-radius:99px;padding:5px 12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8fb3a6}.dot.on{background:var(--buyb);animation:pulse 2s infinite}.dot.bad{background:var(--sellb)}
+@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #2f6f62;margin-top:18px}
+.figs div{padding:12px 14px 4px 0;border-bottom:1px solid #2f6f62}.figs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:#b9d6c8}.up{color:var(--buyb)}.dn{color:var(--sellb)}
+.fig{position:relative;min-height:300px;margin-top:18px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#b9d6c8;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tape{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto;border-top:1px solid var(--rule)}
+.tape li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:9px 2px;border-bottom:1px solid var(--rule);font-size:15px}
+.tape time{color:var(--mut);font-variant-numeric:tabular-nums}.tape .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}.tag.b{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}.tag.s{background:color-mix(in srgb,var(--sell) 16%,transparent);color:var(--sell)}
+.note{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mut)}th:nth-child(2),td:nth-child(2){text-align:left}td:first-child,th:first-child{color:var(--mut);width:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid #7cc4a6;outline-offset:2px}
+.bars .r{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) 84px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.track{position:relative;height:16px;background:var(--chip);border-radius:3px}.track i{position:absolute;top:0;bottom:0;border-radius:3px}.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
+.r .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=number]{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.drop{border:2px dashed var(--rule);border-radius:10px;padding:16px;text-align:center}.drop.over{border-color:var(--buy)}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}pre{overflow-x:auto;font-size:13px;background:var(--chip);padding:10px;border-radius:8px}
+a{color:inherit}.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.tape li{grid-template-columns:44px minmax(0,1fr);}.tape .v{grid-column:2;text-align:left}}
+</style></head><body>
+
+<section class="band board"><div class="wrap">
+  <span class="status"><i class="dot" id="dot"></i><span id="stat">Connecting to the NSE server connector…</span></span>
+  <h1 id="finding">Waiting for the first two market snapshots</h1>
+  <p class="sub" id="lede">Buying and selling pressure across the Nifty 500, estimated each minute from NSE's live price and volume feed.</p>
+  <div class="figs">
+    <div><b class="up" id="fBuy">–</b><span>Buying pressure, ₹ Cr</span></div>
+    <div><b class="dn" id="fSell">–</b><span>Selling pressure, ₹ Cr</span></div>
+    <div><b id="fNet">–</b><span>Net flow, ₹ Cr</span></div>
+    <div><b id="fIdx">–</b><span id="fIdxL">Nifty 500</span></div>
+    <div><b id="fBr">–</b><span>Advancing / declining</span></div>
+    <div><b id="fN">–</b><span id="fNL">Stocks tracked</span></div>
+  </div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Buying and selling pressure per minute"></svg><div class="empty" id="chEmpty">The minute chart starts once the feed has moved twice. NSE's feed refreshes about once a minute, 09:15–15:30 IST.</div></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>Live tape</h2><p class="sub">Volume spikes and large minutes, newest first.</p><ul class="tape" id="tape"></ul><p class="note" id="tapeEmpty">No unusual minutes yet.</p></div>
+  <div><h2>Top 10 gainers and losers today</h2>
+    <div class="tabs" role="group" aria-label="Universe"><button id="tU" aria-pressed="true">Tracked universe</button><button id="tA" aria-pressed="false">All NSE (NSE's ranking)</button></div>
+    <h3 class="sub" style="margin:4px 0">Gainers</h3><div class="scroll"><table id="gT"></table></div>
+    <h3 class="sub" style="margin:16px 0 4px">Losers</h3><div class="scroll"><table id="lT"></table></div>
+    <p class="note" id="mvNote"></p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Where the money went</h2><p class="sub">Net estimated flow by stock since tracking began. The bar shows the buying share of each stock's flow.</p><div class="bars" id="lead"></div></div>
+  <div><h2>Sector pressure</h2><p class="sub">Net flow by NSE industry, ₹ Cr.</p><div class="bars" id="sect"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Setup</h2>
+  <div class="set" style="margin-top:12px">
+    <div><label for="file">Official Nifty 500 list</label>
+      <div class="drop" id="drop"><p style="margin:0 0 8px" id="uniMsg">Using the 500 most-traded stocks as a stand-in.</p>
+      <input type="file" id="file" accept=".csv,text/csv"><p class="note" style="margin:8px 0 0">Download <a href="https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv">ind_nifty500list.csv</a> from NSE, then drop it here. It also adds the sector view.</p></div></div>
+    <div><label for="mult">Spike: minute volume at least × normal</label><input type="number" id="mult" min="2" max="50" step="1" value="5">
+      <label for="minv" style="margin-top:12px">Ignore minutes below ₹ lakh</label><input type="number" id="minv" min="0" step="10" value="50"></div>
+    <div><label for="big">Always show minutes above ₹ Cr</label><input type="number" id="big" min="1" step="1" value="10">
+      <p class="note">Flows are kept in this browser for the day.</p><button id="reset">Clear today's flows</button></div>
+  </div>
+  <details><summary>How the estimate works, and its limits</summary>
+    <p>NSE's public feed gives each stock's last price and total volume so far today; it does not show individual orders. Each time the feed moves, the page takes the new volume since the previous snapshot. If the price rose over that interval, the volume counts as buying pressure; if it fell, as selling; if unchanged, it follows the last direction (the tick rule). ₹ value is new shares × last price.</p>
+    <p>This is an estimate. Every trade has a buyer and a seller; the rule only guesses which side was more urgent. A spike is a minute whose volume is at least your multiple of the stock's average per-minute volume so far today. Gaps over 10 minutes (page closed, feed paused) are skipped, not counted.</p>
+  </details>
+  <details><summary>Feed diagnostics</summary><pre id="diag">No data yet.</pre></details>
+  <p class="note" style="margin-top:18px">For education and research only. Not investment advice. Consult a SEBI-registered adviser before investing. Data from the NSE server connector, as published by NSE.</p>
+</div></section>
+
+<script>
+{
+const SRV="Nse server",$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>v==null||v===""?NaN:typeof v==="number"?v:parseFloat(String(v).replace(/[,₹%\s]/g,""));
+const cr=v=>(v/1e7).toLocaleString("en-IN",{maximumFractionDigits:v>=1e9?0:1});
+const qty=n=>!isFinite(n)?"–":n>=1e7?(n/1e7).toFixed(2)+" Cr":n>=1e5?(n/1e5).toFixed(1)+" L":Math.round(n).toLocaleString("en-IN");
+const pc=v=>isFinite(v)?(v>0?"+":"")+v.toFixed(2)+"%":"–";
+const ist=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const nowI=()=>{const p=ist();return{day:p.year+"-"+p.month+"-"+p.day,min:(+p.hour)*60+(+p.minute)}};
+const OPEN=555,CLOSE=930,hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const today=nowI().day,KEY="flow-"+today;
+let D=store.get(KEY)||{S:{},M:{},feed:[]};          // S: per stock, M: minute buckets, feed: tape
+let UNI=store.get("n500");                            // {SYM:{ind,name}}
+const cfg=Object.assign({mult:5,minv:50,big:10},store.get("flowcfg")||{});
+["mult","minv","big"].forEach(k=>{$(k).value=cfg[k];$(k).addEventListener("change",()=>{cfg[k]=+$(k).value||cfg[k];store.set("flowcfg",cfg)})});
+
+// --- tolerant row reading: field names of the live feed are matched loosely
+const rowsOf=p=>{if(!p)return[];if(Array.isArray(p))return p;for(const k of["stocks","data","items","results","securities","equities","rows"])if(Array.isArray(p[k]))return p[k];
+  for(const v of Object.values(p))if(Array.isArray(v)&&v.length&&typeof v[0]==="object")return v;return[]};
+const pick=(L,ks)=>{for(const k of ks)if(L[k]!=null&&L[k]!=="")return L[k]};
+function norm(o){const L={};for(const[k,v]of Object.entries(o))L[k.toLowerCase().replace(/[^a-z]/g,"")]=v;
+  const sym=pick(L,["symbol","sym","tradingsymbol"]);const ltp=num(pick(L,["ltp","lastprice","last","lasttradedprice","close"]));
+  const vol=num(pick(L,["volume","totaltradedvolume","tradequantity","totaltradedquantity","tradedvolume","qty"]));
+  const prev=num(pick(L,["prevclose","previousclose","prevprice","pclose"]));let pct=num(pick(L,["pchange","perchange","percentchange","pctchange","percchange","changepercent","changepct"]));
+  if(!isFinite(pct)&&isFinite(prev)&&prev>0)pct=(ltp-prev)/prev*100;
+  if(!isFinite(pct)){const ch=num(pick(L,["change","netprice","netchange"]));if(isFinite(ch)&&ltp-ch>0)pct=ch/(ltp-ch)*100}
+  return{sym:sym&&String(sym).toUpperCase(),ltp,vol,pct,series:String(pick(L,["series"])||"EQ").toUpperCase()}}
+
+// --- universe
+function setUni(text){const lines=text.trim().split(/\r?\n/),h=lines[0].split(",").map(s=>s.trim().toLowerCase());
+  const iS=h.indexOf("symbol"),iI=h.indexOf("industry"),iN=h.indexOf("company name");if(iS<0){$("uniMsg").textContent="That file has no Symbol column. Use NSE's ind_nifty500list.csv.";return}
+  const u={};for(const l of lines.slice(1)){const c=l.split(",");if(c[iS])u[c[iS].trim().toUpperCase()]={ind:(c[iI]||"").trim(),name:(c[iN]||"").trim()}}
+  UNI=u;store.set("n500",u);uniMsg();render()}
+const uniMsg=()=>$("uniMsg").textContent=UNI?"Official list loaded: "+Object.keys(UNI).length+" stocks.":"Using the 500 most-traded stocks as a stand-in.";
+$("file").addEventListener("change",e=>{const f=e.target.files[0];f&&f.text().then(setUni)});
+const dz=$("drop");dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("over")});dz.addEventListener("dragleave",()=>dz.classList.remove("over"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("over");const f=e.dataTransfer.files[0];f&&f.text().then(setUni)});
+$("reset").addEventListener("click",()=>{D={S:{},M:{},feed:[]};store.set(KEY,D);render()});
+uniMsg();
+
+// --- snapshots: one watch per symbol prefix, since the tool returns at most 500 rows a call
+const PRE="ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789".split(""),parts={},errs={};let LIVE={},timer=0,diag={fields:null,trunc:[]};
+function ingest(){LIVE={};for(const p of PRE)for(const r of parts[p]||[]){const n=norm(r);if(n.sym&&isFinite(n.ltp)&&["EQ","BE","BZ"].includes(n.series))LIVE[n.sym]=n}process()}
+function universe(){if(UNI)return new Set(Object.keys(UNI));
+  return new Set(Object.values(LIVE).filter(s=>s.series==="EQ"&&isFinite(s.vol)).sort((a,b)=>b.vol*b.ltp-a.vol*a.ltp).slice(0,500).map(s=>s.sym))}
+function process(){const t=nowI(),U=universe();
+  for(const s of Object.values(LIVE)){if(!isFinite(s.vol))continue;const o=D.S[s.sym];
+    if(!o||s.vol<o.vol||t.min-o.t>10){D.S[s.sym]=Object.assign(o||{buy:0,sell:0,dir:0},{ltp:s.ltp,vol:s.vol,t:t.min});continue}
+    if(s.vol===o.vol){o.ltp=s.ltp;continue}
+    const dv=s.vol-o.vol,dp=s.ltp-o.ltp,dir=dp>0?1:dp<0?-1:o.dir,val=dv*s.ltp,gap=Math.max(1,t.min-o.t);
+    if(dir>0)o.buy+=val;else if(dir<0)o.sell+=val;
+    if(U.has(s.sym)&&t.min>=OPEN&&t.min<=CLOSE){const m=D.M[t.min]||(D.M[t.min]=[0,0]);if(dir>0)m[0]+=val;else if(dir<0)m[1]+=val;
+      const el=Math.max(1,o.t-OPEN),base=o.vol/el,rate=dv/gap,x=base>0?rate/base:0;
+      if(val>=cfg.minv*1e5&&(x>=cfg.mult||val>=cfg.big*1e7))D.feed.unshift({t:t.min,s:s.sym,d:dir,q:dv,v:val,p:o.ltp>0?dp/o.ltp*100:0,x})}
+    Object.assign(o,{ltp:s.ltp,vol:s.vol,t:t.min,dir})}
+  D.feed=D.feed.slice(0,150);store.set(KEY,D);render()}
+
+// --- rendering
+let MV=null,mode="u";
+function render(){const U=universe(),tot=[0,0];for(const k of U){const o=D.S[k];if(o){tot[0]+=o.buy;tot[1]+=o.sell}}
+  const net=tot[0]-tot[1],live=Object.values(LIVE).filter(s=>U.has(s.sym));
+  $("fBuy").textContent=tot[0]?cr(tot[0]):"–";$("fSell").textContent=tot[1]?cr(tot[1]):"–";
+  $("fNet").textContent=tot[0]+tot[1]?(net>=0?"+":"−")+cr(Math.abs(net)):"–";$("fNet").className=net>=0?"up":"dn";
+  const adv=live.filter(s=>s.pct>0).length,dec=live.filter(s=>s.pct<0).length;$("fBr").textContent=live.length?adv+" / "+dec:"–";
+  $("fN").textContent=live.length||"–";$("fNL").textContent=UNI?"Nifty 500 stocks live":"Most-traded stocks live";
+  const mins=Object.keys(D.M).map(Number),since=mins.length?hm(Math.min(...mins)):"";
+  $("finding").textContent=tot[0]+tot[1]===0?"Waiting for the first two market snapshots":
+    (net>=0?"Buyers lead: ₹"+cr(tot[0])+" Cr bought vs ₹"+cr(tot[1])+" Cr sold":"Sellers lead: ₹"+cr(tot[1])+" Cr sold vs ₹"+cr(tot[0])+" Cr bought")+(since?" since "+since:"");
+  tape();movers(live);lead(U);sectors(U);draw();
+  diag.counts=PRE.map(p=>p+":"+(parts[p]?parts[p].length:"–")).join(" ");
+  $("diag").textContent=JSON.stringify({fieldsSeen:diag.fields,rowsPerPrefix:diag.counts,possiblyTruncated:diag.trunc,errors:errs,tracked:Object.keys(D.S).length},null,1)}
+function tape(){const f=D.feed;$("tapeEmpty").hidden=f.length>0;
+  $("tape").innerHTML=f.map(e=>`<li><time>${hm(e.t)}</time><span><b>${esc(e.s)}</b><span class="tag ${e.d>0?"b":"s"}">${e.d>0?"buying":e.d<0?"selling":"flat"}</span>${e.x>=cfg.mult?`<span class="tag ${e.d>0?"b":"s"}">${e.x.toFixed(0)}× normal</span>`:""}<br><span class="note">${qty(e.q)} shares, price ${pc(e.p)}</span></span><span class="v">₹${cr(e.v)} Cr</span></li>`).join("")}
+const head="<tr><th>#</th><th>Stock</th><th>LTP</th><th>% chg</th><th>Volume</th><th>₹ Cr</th></tr>";
+const trow=(s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.sym)}</b></td><td>${isFinite(s.ltp)?s.ltp.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"–"}</td><td style="color:var(--${s.pct>=0?"buy":"sell"})">${pc(s.pct)}</td><td>${qty(s.vol)}</td><td>${isFinite(s.val)?cr(s.val):"–"}</td></tr>`;
+function movers(live){let g,l,note="";
+  if(mode==="u"){const r=live.filter(s=>isFinite(s.pct)).map(s=>Object.assign({},s,{val:s.vol*s.ltp}));g=r.filter(s=>s.pct>0).sort((a,b)=>b.pct-a.pct).slice(0,10);l=r.filter(s=>s.pct<0).sort((a,b)=>a.pct-b.pct).slice(0,10);
+    note=UNI?"Ranked within the Nifty 500.":"Ranked within the 500 most-traded stocks. Load the official list for the exact Nifty 500.";}
+  else{g=MV?MV.g:[];l=MV?MV.l:[];note=MV&&MV.err?"NSE ranking: "+MV.err:"NSE's own top 10 across all listed securities, refreshed every 5 minutes.";}
+  const empty='<tr><td colspan="6" class="note" style="text-align:left">No data yet.</td></tr>';
+  $("gT").innerHTML=head+(g.length?g.map(trow).join(""):empty);$("lT").innerHTML=head+(l.length?l.map(trow).join(""):empty);$("mvNote").textContent=note}
+function barRows(list){return list.map(([k,b,s])=>{const n=b-s,t=b+s||1,w=Math.min(50,Math.abs(n)/t*50);
+  return`<div class="r"><span>${esc(k)}</span><span class="track"><i style="${n>=0?"left:50%":"right:50%"};width:${w}%;background:var(--${n>=0?"buy":"sell"})"></i></span><span class="n" style="color:var(--${n>=0?"buy":"sell"})">${n>=0?"+":"−"}${cr(Math.abs(n))}</span></div>`}).join("")}
+function lead(U){const a=[...U].map(k=>D.S[k]&&[k,D.S[k].buy,D.S[k].sell]).filter(x=>x&&x[1]+x[2]>0).sort((x,y)=>(y[1]-y[2])-(x[1]-x[2]));
+  $("lead").innerHTML=a.length?barRows([...a.slice(0,8),...a.slice(-8).filter(x=>!a.slice(0,8).includes(x))]):'<p class="note">Builds up as the market trades.</p>'}
+function sectors(U){if(!UNI){$("sect").innerHTML='<p class="note">Load the official Nifty 500 list (Setup, below) to group flows by NSE industry.</p>';return}
+  const m={};for(const k of U){const o=D.S[k],ind=UNI[k]&&UNI[k].ind;if(o&&ind){m[ind]=m[ind]||[ind,0,0];m[ind][1]+=o.buy;m[ind][2]+=o.sell}}
+  const a=Object.values(m).filter(x=>x[1]+x[2]>0).sort((x,y)=>(y[1]-y[2])-(x[1]-x[2]));$("sect").innerHTML=a.length?barRows(a):'<p class="note">Builds up as the market trades.</p>'}
+const s=$("chart");
+function draw(){const W=s.clientWidth,H=s.clientHeight,ks=Object.keys(D.M).map(Number);$("chEmpty").hidden=ks.length>0;if(!W||!ks.length){s.innerHTML="";return}
+  const pl=W<520?34:48,pr=8,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb,mid=pt+ih/2,mx=Math.max(1,...ks.map(k=>Math.max(...D.M[k])));
+  const x=m=>pl+(m-OPEN)/(CLOSE-OPEN)*iw,bw=Math.max(1,iw/(CLOSE-OPEN)-0.5),y=v=>v/mx*(ih/2);let o="";
+  for(const k of ks){const[b,se]=D.M[k];if(b)o+=`<rect x="${x(k)}" y="${mid-y(b)}" width="${bw}" height="${y(b)}" fill="#c6f26b"/>`;if(se)o+=`<rect x="${x(k)}" y="${mid}" width="${bw}" height="${y(se)}" fill="#ff8a73"/>`}
+  const tk=W<520?[555,720,930]:[555,600,660,720,780,840,900,930];
+  o+=`<line x1="${pl}" x2="${W-pr}" y1="${mid}" y2="${mid}" stroke="#b9d6c8" stroke-width="1"/>`+tk.map(m=>`<text x="${x(m)}" y="${H-6}" fill="#b9d6c8" font-size="12" text-anchor="${m===555?"start":m===930?"end":"middle"}">${hm(m)}</text>`).join("");
+  o+=`<text x="${pl-6}" y="${pt+10}" fill="#c6f26b" font-size="12" text-anchor="end">${cr(mx)}</text><text x="${pl-6}" y="${H-pb}" fill="#ff8a73" font-size="12" text-anchor="end">${cr(mx)}</text><text x="${pl+6}" y="${pt+10}" fill="#b9d6c8" font-size="12">₹ Cr bought per minute ↑ · sold ↓</text>`;
+  s.innerHTML=o}
+const ro=new ResizeObserver(draw);ro.observe(s);
+$("tU").addEventListener("click",()=>{mode="u";$("tU").setAttribute("aria-pressed","true");$("tA").setAttribute("aria-pressed","false");render()});
+$("tA").addEventListener("click",()=>{mode="a";$("tA").setAttribute("aria-pressed","true");$("tU").setAttribute("aria-pressed","false");render()});
+
+// --- status and connector
+function status(txt,cls){$("stat").textContent=txt;$("dot").className="dot "+(cls||"")}
+const FIX={needs_reauth:"Reconnect the NSE server connector in claude.ai Settings → Connectors.",server_not_connected:"Add the NSE server connector in claude.ai Settings → Connectors.",
+  selection_required:"Choose which NSE server connector to use when claude.ai asks.",not_in_manifest:"The NSE connector is turned off for this page.",blocked_by_policy:"Your organisation blocks this connector.",approval_required:"The NSE connector needs your approval."};
+function onErr(e,key){errs[key]=e.code;if(FIX[e.code]){status(FIX[e.code],"bad");if(e.code==="approval_required")askBtn();if(e.code!=="approval_required"){LIVE={};render()}}
+  else status("NSE feed unreachable for now ("+e.code+"); keeping the last data.","bad")}
+function askBtn(){if($("ask"))return;const b=document.createElement("button");b.id="ask";b.textContent="Allow NSE connector";b.style.marginLeft="10px";
+  b.addEventListener("click",()=>MC.callTool(SRV,"cm_get_allstocks_status",null).then(()=>{b.remove();status("Allowed. Waiting for the next refresh…","on")}).catch(e=>onErr(e,"allow")));$("stat").after(b)}
+function marketMsg(){const t=nowI(),d=new Date().toLocaleDateString("en-US",{timeZone:"Asia/Kolkata",weekday:"short"});
+  return["Sat","Sun"].includes(d)||t.min<OPEN||t.min>CLOSE?"Market closed (09:15–15:30 IST). Showing the last published data.":""}
+let MC=null;
+(window.claude?claude.use("mcp"):Promise.resolve(null)).then(mcp=>{if(!mcp){status("Open this page on claude.ai with the NSE server connector added to see live data.","bad");return}MC=mcp;
+  const opts={refetchInterval:60000,cache:{staleTime:50000,gcTime:600000}};
+  for(const p of PRE)mcp.watchTool(SRV,"cm_get_equity_stocks",{limit:500,symbolFilter:p},ev=>{
+    if(ev.type==="error")return onErr(ev.error,p);const pl=ev.result.payload;
+    if(pl&&pl.error){errs[p]=String(pl.error);status(marketMsg()||"NSE feed: "+String(pl.error),"bad");return render()}
+    delete errs[p];const r=rowsOf(pl);parts[p]=r;if(r.length>=500&&!diag.trunc.includes(p))diag.trunc.push(p);if(r[0]&&!diag.fields)diag.fields=Object.keys(r[0]);
+    const at=ev.result.cache?new Date(ev.result.cache.storedAt):new Date();
+    status((marketMsg()||"Live")+" · updated "+at.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"})+" IST","on");
+    clearTimeout(timer);timer=setTimeout(ingest,1500)},opts);
+  mcp.watchTool(SRV,"nse_get_market_movers",{indexName:"",limit:10},ev=>{
+    if(ev.type==="error"){MV={g:[],l:[],err:ev.error.code};return render()}const pl=ev.result.payload||{};
+    if(pl.error){MV={g:[],l:[],err:String(pl.error)};return render()}
+    const f=a=>rowsOf(a).map(o=>({sym:String(o.symbol||""),ltp:num(o.ltp),pct:num(o.perChange),vol:num(o.trade_quantity),val:num(o.ltp)*num(o.trade_quantity)}));
+    const keys=Object.keys(pl),gk=keys.find(k=>/gain/i.test(k)),lk=keys.find(k=>/los/i.test(k));
+    MV={g:gk?f(pl[gk]).slice(0,10):[],l:lk?f(pl[lk]).slice(0,10):[]};render()},{refetchInterval:300000,cache:{staleTime:240000,gcTime:600000}});
+  mcp.watchTool(SRV,"cm_get_index_quote",{indexName:"NIFTY 500"},ev=>{if(ev.type!=="data")return;const p=ev.result.payload||{},L={};
+    for(const[k,v]of Object.entries(p.data||p))L[k.toLowerCase()]=v;const last=num(L.last),pct=num(L.percchange??L.pchange);
+    if(isFinite(last)){$("fIdx").textContent=last.toLocaleString("en-IN",{maximumFractionDigits:0});$("fIdxL").textContent="Nifty 500, "+pc(pct)}},opts);
+});
+render();
+}
+</script>
+</body></html>
