@@ -7,3 +7,5 @@ dist
 out
 sip/dl/
 sip/tts.txt
+rbi/tts.txt
+rbi/dl/
