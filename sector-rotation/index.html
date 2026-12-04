@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sector Rotation Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a fund desk's morning sheet: which sectors lead the Nifty, which are fading, plainly.
+   IDEA: a rotation clock: sectors travel Improving → Leading → Weakening → Lagging and round again.
+   PICTURE: a four-quadrant map, trend against momentum, every sector a labelled dot.
+   COLOUR and TYPE: deep green board with lime, sky, sand and coral quadrants; Inter Tight + Inter.
+   LAYOUT: finding and figures on top, the map wide, then the returns table beside today's moves. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#10231e,#e6f0ec);--mut:light-dark(#5b6d67,#93a8a0);--rule:light-dark(#dfe7e3,#22332d);
+--board:#00463c;--lime:#e6f5c8;--up:light-dark(#17855a,#6fdc9e);--dn:light-dark(#d2432d,#ff7a63);--chip:light-dark(#f2f6f4,#13211c);
+--qL:#c6f26b;--qW:#f0d48a;--qG:#ff8a73;--qI:#9fd8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.board{background:var(--board);color:var(--lime)}
+h1{font:700 clamp(28px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:6px 0 8px;text-wrap:balance}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}.board .sub{color:#b9d6c8}
+.status{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:#0b5a4d;border-radius:99px;padding:5px 12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8fb3a6}.dot.on{background:var(--qL)}.dot.bad{background:var(--qG)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #2f6f62;margin-top:16px}
+.figs div{padding:12px 14px 4px 0;border-bottom:1px solid #2f6f62}.figs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:#b9d6c8}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:end}.ctl label{display:block;font-size:13px;color:#b9d6c8;margin-bottom:4px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #2f6f62;background:#0b5a4d;color:var(--lime)}
+.fig{position:relative;min-height:clamp(380px,56vw,560px);margin-top:16px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#b9d6c8;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mut)}th button{all:unset;cursor:pointer;padding:6px 2px}th button:focus-visible{outline:3px solid #7cc4a6}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.q{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.bars .r{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.track{position:relative;height:14px;background:var(--chip);border-radius:3px}.track i{position:absolute;top:0;bottom:0;border-radius:3px}.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
+.r .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:14px}.scroll{overflow-x:auto}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}button.t{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer}
+button.t[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.t:focus-visible{outline:3px solid #7cc4a6;outline-offset:2px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}pre{overflow-x:auto;font-size:13px;background:var(--chip);padding:10px;border-radius:8px}
+@media(max-width:600px){table{font-size:13px}}
+</style></head><body>
+
+<section class="band board"><div class="wrap">
+  <div class="status"><span class="pill"><i class="dot" id="dH"></i><span id="sH">Loading index history…</span></span><span class="pill"><i class="dot" id="dL"></i><span id="sL">Connecting to the live index feed…</span></span></div>
+  <h1 id="finding">Reading the sector map</h1>
+  <p class="sub" id="lede">36 NSE sector and theme indices, measured against the benchmark. Top right leads the market, bottom left lags it.</p>
+  <div class="figs">
+    <div><b id="fB">–</b><span id="fBL">Nifty 50 today</span></div>
+    <div><b id="f5">–</b><span id="f5L">Nifty 500 today</span></div>
+    <div><b id="fLead" style="color:var(--qL)">–</b><span>Sectors leading</span></div>
+    <div><b id="fLag" style="color:var(--qG)">–</b><span>Sectors lagging</span></div>
+    <div><b id="fDate">–</b><span>History as of close</span></div>
+  </div>
+  <div class="ctl">
+    <div><label for="xP">Trend (across)</label><select id="xP"><option value="1M">1 month</option><option value="3M">3 months</option><option value="6M">6 months</option><option value="1Y">1 year</option></select></div>
+    <div><label for="yP">Momentum (up)</label><select id="yP"><option value="T">Today (live)</option><option value="1W" selected>1 week</option><option value="1M">1 month</option></select></div>
+    <div><label for="bm">Measured against</label><select id="bm"><option value="Nifty 50">Nifty 50</option><option value="Nifty 500">Nifty 500</option></select></div>
+  </div>
+  <div class="fig"><svg id="map" role="img" aria-label="Sector rotation map"></svg><div class="empty" id="mapEmpty">Loading sector history from the NSE Bhavcopy connector…</div></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>Returns by sector</h2><p class="sub" id="tSub">Percentage-point lead or lag against the Nifty 50. Click a heading to sort.</p>
+    <div class="seg" role="group" aria-label="Show"><button class="t" id="mRel" aria-pressed="true">Against benchmark</button><button class="t" id="mAbs" aria-pressed="false">Plain returns</button></div>
+    <div class="scroll"><table id="tbl"></table></div></div>
+  <div><h2>Today so far</h2><p class="sub" id="todaySub">Live % change, refreshed every minute in market hours.</p><div class="bars" id="today"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>How to read the map</summary>
+    <p><b style="color:var(--up)">Leading</b> (top right): beating the benchmark over the trend period and still gaining on it. <b>Weakening</b> (bottom right): ahead over the trend period but losing ground lately. <b style="color:var(--dn)">Lagging</b> (bottom left): behind on both. <b>Improving</b> (top left): behind over the trend period but catching up lately. Sectors tend to move round in that order, but not always.</p>
+    <p>Returns are close-to-close price changes from NSE Bhavcopy, dividends excluded. "Today" is NSE's live index feed during market hours; before it arrives, the last close's 1-day change is used and marked.</p>
+  </details>
+  <details><summary>Feed diagnostics</summary><pre id="diag">No data yet.</pre></details>
+  <p class="note" style="margin-top:18px">For education and research only. Not investment advice. Consult a SEBI-registered adviser before investing. Data from the NSE Bhavcopy and NSE live connectors, as published by NSE.</p>
+</div></section>
+
+<script>
+{
+const HS="Nse bhav mcp",LS="Nse server",$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>v==null||v===""?NaN:typeof v==="number"?v:parseFloat(String(v).replace(/[,%\s]/g,""));
+const nk=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const pp=v=>isFinite(v)?(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1):"–";
+const SECT=[["Bank","Nifty Bank"],["Private Bank","Nifty Private Bank",["NIFTY PVT BANK"]],["PSU Bank","Nifty PSU Bank"],["Financial Services","Nifty Financial Services",["NIFTY FIN SERVICE"]],
+ ["Fin ex-Bank","Nifty Financial Services Ex-Bank",["NIFTY FINSEREXBNK","NIFTY FIN SERVICES EX BANK"]],["Capital Markets","Nifty Capital Markets",["NIFTY CAPITAL MKT"]],["Insurance","Nifty Insurance"],
+ ["IT","Nifty IT"],["Telecom","Nifty Telecommunications",["NIFTY TELECOM"]],["Digital","Nifty India Digital",["NIFTY IND DIGITAL"]],["Pharma","Nifty Pharma"],["Healthcare","Nifty Healthcare Index",["NIFTY HEALTHCARE"]],
+ ["Hospitals","Nifty Hospitals"],["FMCG","Nifty FMCG"],["Cons Durables","Nifty Consumer Durables",["NIFTY CONSR DURBL"]],["Consumption","Nifty India Consumption",["NIFTY CONSUMPTION"]],
+ ["Tourism","Nifty India Tourism",["NIFTY IND TOURISM"]],["Media","Nifty Media"],["Auto","Nifty Auto"],["EV & New Auto","Nifty EV & New Age Automotive",["NIFTY EV"]],["Metal","Nifty Metal"],
+ ["Commodities","Nifty Commodities"],["Chemicals","Nifty Chemicals"],["Cement","Nifty Cement"],["Realty","Nifty Realty"],["Oil & Gas","Nifty Oil & Gas",["NIFTY OIL AND GAS"]],["Energy","Nifty Energy"],
+ ["Power","Nifty Power"],["Infra","Nifty Infrastructure",["NIFTY INFRA"]],["Capital Goods","Nifty Capital Goods"],["Defence","Nifty India Defence",["NIFTY IND DEFENCE"]],
+ ["Railways PSU","Nifty India Railways PSU",["NIFTY RAILWAYSPSU","NIFTY IND RAILWAYS PSU"]],["Logistics","Nifty Transportation & Logistics",["NIFTY TRANS LOGIS"]],["CPSE","Nifty CPSE"],["PSE","Nifty PSE"]]
+ .filter(s=>s[1]).map(([n,b,l])=>({n,b,keys:[nk(b),...(l||[]).map(nk)],perf:null,live:null}));
+const BM=[{n:"Nifty 50",b:"Nifty 50",keys:["NIFTY50"],perf:null,live:null},{n:"Nifty 500",b:"Nifty 500",keys:["NIFTY500"],perf:null,live:null}];
+const ALL=[...SECT,...BM],Q={L:["Leading","var(--qL)"],W:["Weakening","var(--qW)"],G:["Lagging","var(--qG)"],I:["Improving","var(--qI)"]};
+let rel=true,sortK="score",sortD=-1,LIVEROWS=[],liveAt="",diag={unmatched:[],errors:{}};
+
+const ret=(x,p)=>{if(!x)return NaN;if(p==="T")return x.live&&isFinite(x.live.pct)?x.live.pct:x.perf?num(x.perf.returns?.["1D"]?.return_pct):NaN;return x.perf?num(x.perf.returns?.[p]?.return_pct):NaN};
+const bench=()=>BM.find(b=>b.n===$("bm").value);
+const rv=(x,p)=>{const v=ret(x,p);return rel?v-ret(bench(),p):v};
+const relv=(x,p)=>ret(x,p)-ret(bench(),p);
+function quad(x){const a=relv(x,$("xP").value),b=relv(x,$("yP").value);if(!isFinite(a)||!isFinite(b))return null;return a>=0?(b>=0?"L":"W"):(b>=0?"I":"G")}
+const liveUsed=()=>SECT.some(s=>s.live&&isFinite(s.live.pct));
+
+function render(){const xp=$("xP").value,yp=$("yP").value,have=SECT.filter(s=>s.perf);
+  const loaded=ALL.filter(s=>s.perf).length;
+  $("sH").textContent=loaded<ALL.length?"Loading index history: "+loaded+" of "+ALL.length:"Index history loaded";$("dH").className="dot "+(loaded?"on":"");
+  const d=have[0]&&have[0].perf.date;$("fDate").textContent=d?new Date(d+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"–";
+  for(const[b,id,lab]of[[BM[0],"fB","Nifty 50"],[BM[1],"f5","Nifty 500"]]){const v=ret(b,"T"),isL=b.live&&isFinite(b.live.pct);$(id).textContent=isFinite(v)?pp(v)+"%":"–";$(id).style.color=v>=0?"var(--qL)":"var(--qG)";$(id+"L").textContent=lab+(isL?" today":" at last close")}
+  const qs=SECT.map(s=>[s,quad(s)]).filter(x=>x[1]);$("fLead").textContent=qs.length?qs.filter(x=>x[1]==="L").length:"–";$("fLag").textContent=qs.length?qs.filter(x=>x[1]==="G").length:"–";
+  const sc=s=>relv(s,xp)+relv(s,yp),lead=qs.filter(x=>x[1]==="L").map(x=>x[0]).sort((a,b)=>sc(b)-sc(a)),lag=qs.filter(x=>x[1]==="G").map(x=>x[0]).sort((a,b)=>sc(a)-sc(b));
+  const list=a=>a.slice(0,3).map(s=>s.n).join(", ").replace(/, ([^,]*)$/," and $1");
+  if(qs.length){$("finding").textContent=lead.length?"Leading the "+bench().n+": "+list(lead):"No sector is leading the "+bench().n+" on both counts";
+    $("lede").textContent=(lag.length?"Lagging: "+list(lag)+". ":"")+(qs.filter(x=>x[1]==="I").length?"Catching up: "+list(qs.filter(x=>x[1]==="I").map(x=>x[0]).sort((a,b)=>relv(b,yp)-relv(a,yp)))+".":"")}
+  if(yp==="T"&&!liveUsed())$("lede").textContent+=" Momentum uses the last close's 1-day change until the live feed arrives.";
+  map();table();today();
+  $("diag").textContent=JSON.stringify({liveRows:LIVEROWS.length,liveFieldsSeen:LIVEROWS[0]?Object.keys(LIVEROWS[0]):null,sectorsWithoutLiveMatch:SECT.filter(s=>!s.live).map(s=>s.b),
+    liveNamesSeen:LIVEROWS.slice(0,200).map(r=>r._name),errors:diag.errors},null,1)}
+
+const svg=$("map");
+function map(){const W=svg.clientWidth,H=svg.clientHeight,xp=$("xP").value,yp=$("yP").value;
+  const pts=SECT.map(s=>({s,x:relv(s,xp),y:relv(s,yp),q:quad(s)})).filter(p=>p.q);$("mapEmpty").hidden=pts.length>0;if(!W||!pts.length){svg.innerHTML="";return}
+  const sm=W<520,pl=sm?8:16,pr=sm?8:16,pt=26,pb=30,iw=W-pl-pr,ih=H-pt-pb;
+  const mx=Math.max(1,...pts.map(p=>Math.abs(p.x)))*1.12,my=Math.max(.5,...pts.map(p=>Math.abs(p.y)))*1.15;
+  const X=v=>pl+(v+mx)/(2*mx)*iw,Y=v=>pt+(my-v)/(2*my)*ih,cx=X(0),cy=Y(0);let o="";
+  const fill=[["L",cx,pt,W-pr-cx,cy-pt],["W",cx,cy,W-pr-cx,pt+ih-cy],["G",pl,cy,cx-pl,pt+ih-cy],["I",pl,pt,cx-pl,cy-pt]];
+  for(const[q,x,y,w,h]of fill)o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${Q[q][1]}" opacity=".08"/>`;
+  o+=`<line x1="${pl}" x2="${W-pr}" y1="${cy}" y2="${cy}" stroke="#b9d6c8" opacity=".6"/><line x1="${cx}" x2="${cx}" y1="${pt}" y2="${pt+ih}" stroke="#b9d6c8" opacity=".6"/>`;
+  const cl=[["Improving",pl+6,pt-8,"start","I"],["Leading",W-pr-6,pt-8,"end","L"],["Lagging",pl+6,H-10,"start","G"],["Weakening",W-pr-6,H-10,"end","W"]];
+  for(const[t,x,y,a,q]of cl)o+=`<text x="${x}" y="${y}" fill="${Q[q][1]}" font-size="13" font-weight="600" text-anchor="${a}">${t}</text>`;
+  if(!sm)o+=`<text x="${(pl+W-pr)/2}" y="${H-10}" fill="#b9d6c8" font-size="12" text-anchor="middle">${esc($("xP").selectedOptions[0].text)} vs ${esc(bench().n)}, pp →</text>`;
+  const boxes=[],lab=[];pts.sort((a,b)=>Math.abs(b.x)+Math.abs(b.y)-Math.abs(a.x)-Math.abs(a.y));
+  for(const p of pts){const px=X(p.x),py=Y(p.y);o+=`<circle cx="${px}" cy="${py}" r="${sm?5:6}" fill="${Q[p.q][1]}" stroke="#00463c" stroke-width="1.5"><title>${esc(p.s.n)}: trend ${pp(p.x)} pp, momentum ${pp(p.y)} pp</title></circle>`;
+    const w=p.s.n.length*(sm?6.2:7)+4,h=15;
+    for(const[dx,dy,a]of[[9,4,"start"],[-9,4,"end"],[0,-10,"middle"],[0,18,"middle"]]){const bx=a==="start"?px+dx:a==="end"?px+dx-w:px-w/2,by=py+dy-12;
+      if(bx<pl||bx+w>W-pr||by<pt-14||by+h>H-pb+6)continue;if(boxes.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]&&by+h>b[1]))continue;
+      boxes.push([bx,by,w,h]);lab.push(`<text x="${px+dx}" y="${py+dy}" fill="#e6f5c8" font-size="${sm?11:12}" text-anchor="${a}">${esc(p.s.n)}</text>`);break}
+    boxes.push([px-6,py-6,12,12])}
+  svg.innerHTML=o+lab.join("")}
+const ro=new ResizeObserver(map);ro.observe(svg);
+
+const COLS=[["T","Today"],["1W","1W"],["1M","1M"],["3M","3M"],["6M","6M"],["1Y","1Y"],["hi","From 52w high"]];
+function cell(v,k){if(!isFinite(v))return"<td>–</td>";if(k==="hi")return`<td>${v.toFixed(1)}%</td>`;const a=Math.min(1,Math.abs(v)/(k==="T"?2:k==="1W"?4:10))*.32;
+  return`<td style="background:color-mix(in srgb,var(--${v>=0?"up":"dn"}) ${Math.round(a*100)}%,transparent)">${pp(v)}</td>`}
+function table(){const xp=$("xP").value,yp=$("yP").value,val=(s,k)=>k==="hi"?-num(s.perf?.high_low_52w?.pct_below_high):k==="score"?relv(s,xp)+relv(s,yp):k==="n"?s.n:rv(s,k);
+  const rows=SECT.filter(s=>s.perf).sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return typeof x==="string"?sortD*x.localeCompare(y):sortD*((isFinite(x)?x:-1e9)-(isFinite(y)?y:-1e9))});
+  $("tSub").textContent=rel?"Percentage-point lead or lag against the "+bench().n+". Click a heading to sort.":"Plain % returns. Click a heading to sort.";
+  const th=(k,t)=>`<th><button data-k="${k}">${t}${sortK===k?(sortD<0?" ↓":" ↑"):""}</button></th>`;
+  $("tbl").innerHTML="<thead><tr>"+th("n","Sector")+COLS.map(([k,t])=>th(k,t)).join("")+"</tr></thead><tbody>"+(rows.length?rows.map(s=>{const q=quad(s);
+    return`<tr><td><span class="q" style="background:${q?Q[q][1]:"var(--mut)"}" title="${q?Q[q][0]:""}"></span>${esc(s.n)}</td>`+COLS.map(([k])=>k==="hi"?cell(-num(s.perf?.high_low_52w?.pct_below_high),"hi"):cell(rv(s,k),k)).join("")+"</tr>"}).join(""):`<tr><td colspan="8" class="note">Loading…</td></tr>`)+"</tbody>"}
+$("tbl").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;table()});
+function today(){const a=SECT.map(s=>[s,ret(s,"T")]).filter(x=>isFinite(x[1])).sort((x,y)=>y[1]-x[1]),mx=Math.max(.5,...a.map(x=>Math.abs(x[1])));
+  $("todaySub").textContent=liveUsed()?"Live % change"+(liveAt?" as of "+liveAt:"")+", refreshed every minute in market hours.":"Last close's % change. Live values replace these when NSE's live index feed has data.";
+  $("today").innerHTML=a.length?a.map(([s,v])=>`<div class="r"><span>${esc(s.n)}</span><span class="track"><i style="${v>=0?"left:50%":"right:50%"};width:${Math.abs(v)/mx*50}%;background:var(--${v>=0?"up":"dn"})"></i></span><span class="n" style="color:var(--${v>=0?"up":"dn"})">${pp(v)}%</span></div>`).join(""):'<p class="note">Loading…</p>'}
+
+for(const id of["xP","yP","bm"])$(id).addEventListener("change",render);
+const mode=r=>{rel=r;$("mRel").setAttribute("aria-pressed",String(r));$("mAbs").setAttribute("aria-pressed",String(!r));table()};
+$("mRel").addEventListener("click",()=>mode(true));$("mAbs").addEventListener("click",()=>mode(false));
+
+const FIX={needs_reauth:"Reconnect it in claude.ai Settings → Connectors",server_not_connected:"Add it in claude.ai Settings → Connectors",selection_required:"Choose which connector to use when claude.ai asks",
+  not_in_manifest:"Turned off for this page",blocked_by_policy:"Blocked by your organisation",approval_required:"Needs your approval"};
+const say=(w,t,c)=>{$(w==="H"?"sH":"sL").textContent=t;$(w==="H"?"dH":"dL").className="dot "+(c||"")};
+function err(w,e,srv){diag.errors[srv+(w==="H"?" history":" live")]=e.code;say(w,(w==="H"?"NSE Bhavcopy: ":"NSE live: ")+(FIX[e.code]||"unreachable for now ("+e.code+")"),"bad")}
+function flat(p,out=[]){if(Array.isArray(p)){for(const r of p)if(r&&typeof r==="object"&&!Array.isArray(r))out.push(r);else flat(r,out)}else if(p&&typeof p==="object")for(const v of Object.values(p))if(v&&typeof v==="object")flat(v,out);return out}
+function onLive(pl){if(pl&&pl.error&&!Array.isArray(pl)){say("L","NSE live: "+String(pl.error).split(".")[0],"bad");return}
+  const rows=flat(pl).map(r=>{const L={};for(const[k,v]of Object.entries(r))L[k.toLowerCase()]=v;const name=L.index??L.indexname??L.name??L.indexsymbol;
+    let pct=num(L.percchange??L.pchange??L.perchange??L.percentchange??L.changepct);const last=num(L.last??L.lastprice??L.value),prev=num(L.previousclose??L.prevclose);
+    if(!isFinite(pct)&&isFinite(last)&&prev>0)pct=(last-prev)/prev*100;return{_name:String(name||""),_keys:[nk(L.index),nk(L.indexsymbol),nk(L.indexname),nk(L.name)].filter(Boolean),pct,last,ts:L.nsetimestamp??L.timestamp}}).filter(r=>r._name);
+  LIVEROWS=rows;const byKey={};for(const r of rows)for(const k of r._keys)byKey[k]=r;
+  for(const s of ALL){s.live=null;for(const k of s.keys)if(byKey[k]){s.live=byKey[k];break}}
+  liveAt=rows.find(r=>r.ts)?.ts||"";say("L",rows.length?"Live indices"+(liveAt?" · "+liveAt:""):"Live feed empty right now",rows.length?"on":"bad");render()}
+
+(window.claude?claude.use("mcp"):Promise.resolve(null)).then(mcp=>{
+  if(!mcp){say("H","Open this page on claude.ai with the NSE Bhavcopy connector added.","bad");say("L","Live feed needs the NSE server connector.","bad");return}
+  for(const s of ALL)mcp.watchTool(HS,"get_index_performance",{indexName:s.b,date:"today"},ev=>{
+    if(ev.type==="error")return err("H",ev.error,s.b);const p=ev.result.payload;
+    if(!p||p.error||!p.returns){diag.errors[s.b]=p&&p.error?String(p.error).slice(0,120):"no returns";return render()}s.perf=p;render()},
+    {refetchInterval:1800000,cache:{staleTime:3*3600000,gcTime:24*3600000}});
+  mcp.watchTool(LS,"cm_get_live_indices",{group:"",nameFilter:""},ev=>ev.type==="error"?err("L",ev.error,LS):onLive(ev.result.payload),{refetchInterval:60000,cache:{staleTime:50000,gcTime:600000}});
+});
+render();
+}
+</script>
+</body></html>
