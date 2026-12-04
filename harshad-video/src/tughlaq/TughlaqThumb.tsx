@@ -32,7 +32,8 @@ const MeltingRupee: React.FC<{ size: number }> = ({ size }) => (
   </div>
 );
 
-export const TughlaqThumb: React.FC = () => (
+export type ThumbVariant = "chhapo" | "atm" | "lakh";
+export const TughlaqThumb: React.FC<{ variant: ThumbVariant }> = ({ variant }) => (
   <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
     {/* left: 1329 */}
     <div style={{ position: "absolute", left: 0, top: 0, width: 980, height: 1080, overflow: "hidden" }}>
@@ -62,21 +63,33 @@ export const TughlaqThumb: React.FC = () => (
       <div style={{ position: "absolute", left: 230, top: 360 }}>
         <MeltingRupee size={480} />
       </div>
-      <div style={{ position: "absolute", right: 40, top: 300 }}>
+      <div style={{ position: "absolute", right: 40, top: 300, display: variant === "lakh" ? "none" : "block" }}>
         <div style={{ rotate: "12deg", background: "#ff3355", color: "#fff", fontFamily: "Anton", fontSize: 130, lineHeight: 1.1, padding: "4px 34px", borderRadius: 24, border: "8px solid #fff", boxShadow: "0 0 50px #ff3355, 0 20px 40px #000a", ...Outline("#5a0010", 6) }}>-33%</div>
       </div>
     </div>
     {/* split */}
     <div style={{ position: "absolute", left: 968, top: 0, width: 24, height: 1080, background: P.gold, boxShadow: `0 0 60px ${P.gold}, 0 0 120px ${P.gold}` }} />
     {/* headline */}
-    <div style={{ position: "absolute", left: 0, right: 0, top: 40, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 40, fontFamily: "Anton", fontSize: 230, lineHeight: 1 }}>
-      <span style={{ color: "#fff", ...Outline("#2b1408", 14), textShadow: "0 12px 40px #000c" }}>1329</span>
-      <span style={{ color: P.gold, ...Outline("#000", 14), textShadow: "0 12px 40px #000c" }}>=</span>
-      <span style={{ color: "#fff", ...Outline("#12030a", 14), textShadow: "0 12px 40px #000c" }}>2026?</span>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 36, textAlign: "center", fontFamily: "Anton", lineHeight: 1, textShadow: "0 12px 40px #000c" }}>
+      {variant === "chhapo" && (
+        <div style={{ fontSize: 196, color: "#fff", ...Outline("#1a0804", 16) }}>
+          GHAR PE <span style={{ color: P.gold }}>PAISA</span> CHHAPO?
+        </div>
+      )}
+      {variant === "atm" && (
+        <div style={{ fontSize: 230, color: "#fff", ...Outline("#1a0804", 16) }}>
+          HAR GHAR = <span style={{ color: P.gold }}>ATM?</span>
+        </div>
+      )}
+      {variant === "lakh" && (
+        <div style={{ fontSize: 210, color: "#fff", ...Outline("#1a0804", 16) }}>
+          ₹1 LAKH <span style={{ color: "#fff" }}>→</span> <span style={{ color: "#ff3355" }}>₹67K</span>
+        </div>
+      )}
     </div>
     {/* sub labels */}
-    <div style={{ position: "absolute", left: 60, bottom: 50, fontFamily: "Anton", fontSize: 92, color: P.gold, ...Outline("#2b1408", 10) }}>NAKLI SIKKE</div>
-    <div style={{ position: "absolute", right: 60, bottom: 50, fontFamily: "Anton", fontSize: 92, color: "#fff", ...Outline("#000", 10) }}>MEHNGAI</div>
+    <div style={{ position: "absolute", left: 60, bottom: 50, fontFamily: "Anton", fontSize: 88, color: P.gold, ...Outline("#2b1408", 10) }}>{variant === "lakh" ? "1329 KI GALTI..." : "1329, DELHI"}</div>
+    <div style={{ position: "absolute", right: 60, bottom: 50, fontFamily: "Anton", fontSize: 88, color: "#fff", ...Outline("#000", 10) }}>{variant === "lakh" ? "AAJ BHI JAARI" : "AAJ AAPKI JEB"}</div>
     {/* channel */}
     <div style={{ position: "absolute", left: 1010, top: 300, display: "flex", alignItems: "center", gap: 12, padding: "8px 22px 8px 8px", borderRadius: 999, background: "rgba(10,14,30,0.75)", border: "2px solid #ffffff33" }}>
       <div style={{ width: 46, height: 46, borderRadius: 23, background: P.gold, color: P.ink, fontFamily: "Anton", fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center" }}>₹</div>

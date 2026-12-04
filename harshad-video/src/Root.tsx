@@ -21,7 +21,9 @@ export const RemotionRoot: React.FC = () => {
       <RbiComposition />
       <KakeiboComposition />
       <TughlaqComposition />
-      <Still id="TughlaqThumb" component={TughlaqThumb} width={1920} height={1080} />
+      {(["chhapo", "atm", "lakh"] as const).map((v) => (
+        <Still key={v} id={`TughlaqThumb-${v}`} component={TughlaqThumb} defaultProps={{ variant: v }} width={1920} height={1080} />
+      ))}
       <Still id="CharSheet" component={CharSheet} width={1920} height={1080} />
       <Still id="FullBody1" component={FullBodySheet} defaultProps={{ page: 1 as const }} width={1920} height={1080} />
       <Still id="FullBody2" component={FullBodySheet} defaultProps={{ page: 2 as const }} width={1920} height={1080} />
