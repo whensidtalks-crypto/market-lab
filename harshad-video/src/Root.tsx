@@ -10,6 +10,7 @@ import { FullBodySheet } from "./kakeibo/FullBody";
 import { AdvancedSheet } from "./kakeibo/Advanced";
 import { KakeiboComposition } from "./kakeibo/KakeiboStory";
 import { TughlaqComposition } from "./tughlaq/TughlaqStory";
+import { TughlaqThumb } from "./tughlaq/TughlaqThumb";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -20,6 +21,7 @@ export const RemotionRoot: React.FC = () => {
       <RbiComposition />
       <KakeiboComposition />
       <TughlaqComposition />
+      <Still id="TughlaqThumb" component={TughlaqThumb} width={1920} height={1080} />
       <Still id="CharSheet" component={CharSheet} width={1920} height={1080} />
       <Still id="FullBody1" component={FullBodySheet} defaultProps={{ page: 1 as const }} width={1920} height={1080} />
       <Still id="FullBody2" component={FullBodySheet} defaultProps={{ page: 2 as const }} width={1920} height={1080} />
