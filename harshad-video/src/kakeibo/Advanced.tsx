@@ -153,7 +153,8 @@ export const Character: React.FC<{
   id: string;
   viewBox?: string;
   armAngle?: number;
-}> = ({ who, expr = "neutral", talk = 0, blink = 1, pose, tilt = 0, breath = 0, width = 300, id, viewBox = "0 0 400 1000" }) => {
+  noProps?: boolean;
+}> = ({ noProps, who, expr = "neutral", talk = 0, blink = 1, pose, tilt = 0, breath = 0, width = 300, id, viewBox = "0 0 400 1000" }) => {
   const sp = SPEC[who];
   const ex = EXPR[expr];
   const [vx, vy, vw, vh] = viewBox.split(" ").map(Number);
@@ -383,8 +384,8 @@ export const Character: React.FC<{
   );
 
   /* hand props per character */
-  const leftProp = who === "priya" ? bags : null;
-  const rightProp = who === "rohan" ? phone : who === "tanaka" ? notebook : null;
+  const leftProp = !noProps && who === "priya" ? bags : null;
+  const rightProp = noProps ? null : who === "rohan" ? phone : who === "tanaka" ? notebook : null;
 
   return (
     <svg viewBox={viewBox} width={width} height={(width * vh) / vw} style={{ overflow: vx === 0 ? "visible" : "hidden" }}>
