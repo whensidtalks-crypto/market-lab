@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sector Leaders and Laggards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dealing-room screen: the three strongest and three weakest sectors, and the stocks driving them.
+   IDEA: a race: sectors run against each other through the session; the leaders and stragglers are named.
+   PICTURE: the sector race, each Nifty 500 sector's average move through the day (a ranked bar board before the race starts).
+   COLOUR and TYPE: deep green board, lime for bullish, coral for bearish; Inter Tight + Inter.
+   LAYOUT: finding and race on top, bullish cards | bearish cards, then all sectors and a rank-change log. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#10231e,#e6f0ec);--mut:light-dark(#5b6d67,#93a8a0);--rule:light-dark(#dfe7e3,#22332d);
+--board:#00463c;--lime:#e6f5c8;--bl:#c6f26b;--br:#ff8a73;--up:light-dark(#17855a,#6fdc9e);--dn:light-dark(#d2432d,#ff7a63);--chip:light-dark(#f2f6f4,#13211c);--card:light-dark(#f7faf8,#101d19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.board{background:var(--board);color:var(--lime)}
+h1{font:700 clamp(28px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:6px 0 8px;text-wrap:balance}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 4px}h3{font:700 19px/1.2 "Inter Tight",Inter,sans-serif;margin:0}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}.board .sub{color:#b9d6c8}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:#0b5a4d;border-radius:99px;padding:5px 12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8fb3a6}.dot.on{background:var(--bl);animation:pulse 2s infinite}.dot.old{background:#f0d48a}.dot.bad{background:var(--br)}
+@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #2f6f62;margin-top:16px}
+.figs div{padding:12px 14px 4px 0;border-bottom:1px solid #2f6f62}.figs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}.figs span{font-size:13px;color:#b9d6c8}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:end}.ctl label{display:block;font-size:13px;color:#b9d6c8;margin-bottom:4px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #2f6f62;background:#0b5a4d;color:var(--lime)}
+.fig{position:relative;min-height:clamp(320px,42vw,460px);margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#b9d6c8;padding:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.colh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;border-bottom:3px solid;padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.big{font:700 26px/1 "Inter Tight",sans-serif;white-space:nowrap}
+.rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:600;margin-right:8px;vertical-align:2px}
+.meta{font-size:14px;color:var(--mut);margin:6px 0 8px}
+.brd{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--chip);margin-bottom:8px}.brd i{display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:6px 5px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:12px;font-weight:600;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+td small{display:block;color:var(--mut);font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+button.t,.more{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer}
+.more{margin-top:10px;width:100%}button:focus-visible,select:focus-visible{outline:3px solid #7cc4a6;outline-offset:2px}
+.sel{all:unset;cursor:pointer;font-weight:600;padding:6px 0}.sel:focus-visible{outline:3px solid #7cc4a6}
+tr.on td{background:var(--chip)}
+.log{list-style:none;margin:0;padding:0}.log li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}.log time{color:var(--mut);margin-right:10px;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:14px}.scroll{overflow-x:auto}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}pre{overflow-x:auto;font-size:13px;background:var(--chip);padding:10px;border-radius:8px}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}}
+</style></head><body>
+
+<section class="band board"><div class="wrap">
+  <span class="pill"><i class="dot" id="dot"></i><span id="stat">Connecting to the NSE connectors…</span></span>
+  <h1 id="finding">Finding today's strongest and weakest sectors</h1>
+  <p class="sub" id="lede">Nifty 500 stocks grouped by NSE industry. A sector's move is the average % change of its stocks.</p>
+  <div class="figs">
+    <div><b id="fA" style="color:var(--bl)">–</b><span>Nifty 500 stocks up</span></div>
+    <div><b id="fD" style="color:var(--br)">–</b><span>Nifty 500 stocks down</span></div>
+    <div><b id="fT">–</b><span id="fTL">Strongest sector</span></div>
+    <div><b id="fW">–</b><span id="fWL">Weakest sector</span></div>
+    <div><b id="fS">–</b><span>Sectors up</span></div>
+  </div>
+  <div class="ctl"><div><label for="by">Rank sectors by</label><select id="by"><option value="avg">Average move of its stocks</option><option value="idx">Its NSE sector index</option></select></div></div>
+  <div class="fig"><svg id="race" role="img" aria-label="Sector moves through the day"></svg><div class="empty" id="raceEmpty">Loading stock prices…</div></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div><div class="colh" style="border-color:var(--up)"><h2>Top 3 bullish sectors</h2></div><div id="bull"></div></div>
+  <div><div class="colh" style="border-color:var(--dn)"><h2>Top 3 bearish sectors</h2></div><div id="bear"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2>All sectors</h2><p class="sub">Select a sector to see its stocks.</p><div class="scroll"><table id="all"></table></div><div id="pick" style="margin-top:16px"></div></div>
+  <div><h2>Rank changes today</h2><p class="sub">When a sector enters or leaves the top or bottom three. Recorded while this page is open in market hours.</p><ul class="log" id="log"></ul><p class="note" id="logEmpty">No changes recorded yet.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>How it works</summary>
+    <p>Each Nifty 500 stock is placed in its NSE industry from the index's official list; banks are split out of Financial Services. A sector's move is the plain average of its stocks' % change today, so a small stock counts as much as a large one. Switch to "NSE sector index" to rank by the matching index instead (sectors without an index then drop out). Sectors with fewer than three stocks are left out.</p>
+    <p>"5 min" is the stock's move over roughly the last five minutes, and the small line is its price since you opened the page, both from this page's own snapshots. During market hours prices come from NSE's live feed about once a minute. When that feed has no data, the page shows the last close from NSE Bhavcopy and says so.</p>
+  </details>
+  <details><summary>Feed diagnostics</summary><pre id="diag">No data yet.</pre></details>
+  <p class="note" style="margin-top:18px">For education and research only. Not investment advice. Consult a SEBI-registered adviser before investing. Data from the NSE live and NSE Bhavcopy connectors, as published by NSE.</p>
+</div></section>
+
+<script>
+{
+// NSE's Nifty 500 list (ind_nifty500list.csv): symbol | industry | company
+const BI_IND=["Automobile and Auto Components", "Capital Goods", "Chemicals", "Construction", "Construction Materials", "Consumer Durables", "Consumer Services", "Diversified", "Fast Moving Consumer Goods", "Financial Services", "Healthcare", "Information Technology", "Media Entertainment & Publication", "Metals & Mining", "Oil Gas & Consumable Fuels", "Power", "Realty", "Services", "Telecommunication", "Textiles"];
+const BUILTIN=Object.fromEntries("360ONE|9|360 ONE WAM Ltd.;ABB|1|ABB India Ltd.;ACC|4|ACC Ltd.;ACMESOLAR|15|ACME Solar Holdings Ltd.;AIAENG|1|AIA Engineering Ltd.;APLAPOLLO|1|APL Apollo Tubes Ltd.;AUBANK|9|AU Small Finance Bank Ltd.;AWL|8|AWL Agri Business Ltd.;AADHARHFC|9|Aadhar Housing Finance Ltd.;AARTIIND|2|Aarti Industries Ltd.;AAVAS|9|Aavas Financiers Ltd.;ABBOTINDIA|10|Abbott India Ltd.;ACE|1|Action Construction Equipment Ltd.;ACUTAAS|10|Acutaas Chemicals Ltd.;ADANIENSOL|15|Adani Energy Solutions Ltd.;ADANIENT|13|Adani Enterprises Ltd.;ADANIGREEN|15|Adani Green Energy Ltd.;ADANIPORTS|17|Adani Ports and Special Economic Zone Ltd.;ADANIPOWER|15|Adani Power Ltd.;ATGL|14|Adani Total Gas Ltd.;ABCAPITAL|9|Aditya Birla Capital Ltd.;ABREL|16|Aditya Birla Real Estate Ltd.;ABSLAMC|9|Aditya Birla Sun Life AMC Ltd.;CPPLUS|1|Aditya Infotech Ltd.;AEGISLOG|14|Aegis Logistics Ltd.;AEGISVOPAK|14|Aegis Vopak Terminals Ltd.;AETHER|2|Aether Industries Ltd.;AFCONS|3|Afcons Infrastructure Ltd.;AFFLE|11|Affle 3i Ltd.;AJANTPHARM|10|Ajanta Pharmaceuticals Ltd.;ALKEM|10|Alkem Laboratories Ltd.;ABDL|8|Allied Blenders and Distillers Ltd.;ARE&M|0|Amara Raja Energy & Mobility Ltd.;AMBER|5|Amber Enterprises India Ltd.;AMBUJACEM|4|Ambuja Cements Ltd.;ANANDRATHI|9|Anand Rathi Wealth Ltd.;ANANTRAJ|16|Anant Raj Ltd.;ANGELONE|9|Angel One Ltd.;ANTHEM|10|Anthem Biosciences Ltd.;ANURAS|2|Anupam Rasayan India Ltd.;APARINDS|1|Apar Industries Ltd.;APOLLOHOSP|10|Apollo Hospitals Enterprise Ltd.;APOLLOTYRE|0|Apollo Tyres Ltd.;APTUS|9|Aptus Value Housing Finance India Ltd.;ASAHIINDIA|0|Asahi India Glass Ltd.;ASHOKLEY|1|Ashok Leyland Ltd.;ASIANPAINT|5|Asian Paints Ltd.;ASTERDM|10|Aster DM Quality Care Ltd.;ASTRAL|1|Astral Ltd.;ATHERENERG|0|Ather Energy Ltd.;ATUL|2|Atul Ltd.;AUROPHARMA|10|Aurobindo Pharma Ltd.;AIIL|9|Authum Investment & Infrastructure Ltd.;AVANTIFEED|8|Avanti Feeds Ltd.;DMART|6|Avenue Supermarts Ltd.;AXISBANK|9|Axis Bank Ltd.;AZAD|1|Azad Engineering Ltd.;BEML|1|BEML Ltd.;BLS|6|BLS International Services Ltd.;BSE|9|BSE Ltd.;BAGMANE|16|Bagmane Prime Office REIT;BAJAJ-AUTO|0|Bajaj Auto Ltd.;BAJFINANCE|9|Bajaj Finance Ltd.;BAJAJFINSV|9|Bajaj Finserv Ltd.;BAJAJHLDNG|9|Bajaj Holdings & Investment Ltd.;BAJAJHFL|9|Bajaj Housing Finance Ltd.;BALKRISIND|0|Balkrishna Industries Ltd.;BALRAMCHIN|8|Balrampur Chini Mills Ltd.;BANDHANBNK|9|Bandhan Bank Ltd.;BANKBARODA|9|Bank of Baroda;BANKINDIA|9|Bank of India;MAHABANK|9|Bank of Maharashtra;BATAINDIA|5|Bata India Ltd.;BELRISE|0|Belrise Industries Ltd.;BERGEPAINT|5|Berger Paints India Ltd.;BHARATCOAL|14|Bharat Coking Coal Ltd.;BDL|1|Bharat Dynamics Ltd.;BEL|1|Bharat Electronics Ltd.;BHARATFORG|0|Bharat Forge Ltd.;BHEL|1|Bharat Heavy Electricals Ltd.;BPCL|14|Bharat Petroleum Corporation Ltd.;BHARTIARTL|18|Bharti Airtel Ltd.;BHARTIHEXA|18|Bharti Hexacom Ltd.;GROWW|9|Billionbrains Garage Ventures Ltd.;BIOCON|10|Biocon Ltd.;BSOFT|11|Birlasoft Ltd.;BBOX|11|Black Box Ltd.;BLUESTARCO|5|Blue Star Ltd.;BOSCHLTD|0|Bosch Ltd.;FIRSTCRY|6|Brainbees Solutions Ltd.;BRIGADE|16|Brigade Enterprises Ltd.;BRITANNIA|8|Britannia Industries Ltd.;BIRET|16|Brookfield India Real Estate Trust;CCL|8|CCL Products (I) Ltd.;CESC|15|CESC Ltd.;CGPOWER|1|CG Power and Industrial Solutions Ltd.;CIEINDIA|0|CIE Automotive India Ltd.;CRISIL|9|CRISIL Ltd.;CANFINHOME|9|Can Fin Homes Ltd.;CANBK|9|Canara Bank;CANHLIFE|9|Canara HSBC Life Insurance Company Ltd.;CAPLIPOINT|10|Caplin Point Laboratories Ltd.;CGCL|9|Capri Global Capital Ltd.;CARBORUNIV|1|Carborundum Universal Ltd.;CARTRADE|6|Cartrade Tech Ltd.;CASTROLIND|14|Castrol India Ltd.;CEATLTD|0|Ceat Ltd.;CEMPRO|3|Cemindia Projects Ltd.;CENTRALBK|9|Central Bank of India;CDSL|9|Central Depository Services (India) Ltd.;CMPDI|17|Central Mine Planning & Design Institute Ltd.;CHAMBLFERT|2|Chambal Fertilizers & Chemicals Ltd.;CHENNPETRO|14|Chennai Petroleum Corporation Ltd.;CHOICEIN|9|Choice International Ltd.;CHOLAHLDNG|9|Cholamandalam Financial Holdings Ltd.;CHOLAFIN|9|Cholamandalam Investment and Finance Company Ltd.;CIPLA|10|Cipla Ltd.;CUB|9|City Union Bank Ltd.;CLEANMAX|15|Clean Max Enviro Energy Solutions Ltd.;CLEAN|2|Clean Science and Technology Ltd.;COALINDIA|14|Coal India Ltd.;COCHINSHIP|1|Cochin Shipyard Ltd.;COFORGE|11|Coforge Ltd.;COHANCE|10|Cohance Lifesciences Ltd.;COLPAL|8|Colgate Palmolive (India) Ltd.;CAMS|9|Computer Age Management Services Ltd.;CONCORDBIO|10|Concord Biotech Ltd.;CONCOR|17|Container Corporation of India Ltd.;COROMANDEL|2|Coromandel International Ltd.;CRAFTSMAN|0|Craftsman Automation Ltd.;CREDITACC|9|CreditAccess Grameen Ltd.;CROMPTON|5|Crompton Greaves Consumer Electricals Ltd.;CUMMINSIND|1|Cummins India Ltd.;CUPID|8|Cupid Ltd.;CYIENT|11|Cyient Ltd.;DLF|16|DLF Ltd.;DOMS|8|DOMS Industries Ltd.;DABUR|8|Dabur India Ltd.;DALBHARAT|4|Dalmia Bharat Ltd.;DATAPATTNS|1|Data Patterns (India) Ltd.;DEEPAKFERT|2|Deepak Fertilisers & Petrochemicals Corp. Ltd.;DEEPAKNTR|2|Deepak Nitrite Ltd.;DELHIVERY|17|Delhivery Ltd.;DEVYANI|6|Devyani International Ltd.;DIVISLAB|10|Divi's Laboratories Ltd.;DIXON|5|Dixon Technologies (India) Ltd.;LALPATHLAB|10|Dr. Lal Path Labs Ltd.;DRREDDY|10|Dr. Reddy's Laboratories Ltd.;EIDPARRY|8|E.I.D. Parry (India) Ltd.;EIHOTEL|6|EIH Ltd.;EMBASSY|16|EMBASSY OFFICE PARKS REIT;EICHERMOT|0|Eicher Motors Ltd.;ELECON|1|Elecon Engineering Co. Ltd.;ELGIEQUIP|1|Elgi Equipments Ltd.;EMAMILTD|8|Emami Ltd.;EMCURE|10|Emcure Pharmaceuticals Ltd.;EMMVEE|1|Emmvee Photovoltaic Power Ltd.;ENDURANCE|0|Endurance Technologies Ltd.;ENGINERSIN|3|Engineers India Ltd.;ESCORTS|1|Escorts Kubota Ltd.;ETERNAL|6|Eternal Ltd.;EXIDEIND|0|Exide Industries Ltd.;NYKAA|6|FSN E-Commerce Ventures Ltd.;FEDERALBNK|9|Federal Bank Ltd.;FACT|2|Fertilisers and Chemicals Travancore Ltd.;FINCABLES|1|Finolex Cables Ltd.;FSL|17|Firstsource Solutions Ltd.;FIVESTAR|9|Five-Star Business Finance Ltd.;FORCEMOT|0|Force Motors Ltd.;FORTIS|10|Fortis Healthcare Ltd.;FRACTAL|11|Fractal Analytics Ltd.;GAIL|14|GAIL (India) Ltd.;GVT&D|1|GE Vernova T&D India Ltd.;GMRAIRPORT|17|GMR Airports Ltd.;GABRIEL|0|Gabriel India Ltd.;GALLANTT|1|Gallantt Ispat Ltd.;GRSE|1|Garden Reach Shipbuilders & Engineers Ltd.;GICRE|9|General Insurance Corporation of India;GILLETTE|8|Gillette India Ltd.;GLAND|10|Gland Pharma Ltd.;GLAXO|10|Glaxosmithkline Pharmaceuticals Ltd.;GLENMARK|10|Glenmark Pharmaceuticals Ltd.;MEDANTA|10|Global Health Ltd.;GPIL|1|Godawari Power & Ispat Ltd.;GODFRYPHLP|8|Godfrey Phillips India Ltd.;GODREJCP|8|Godrej Consumer Products Ltd.;GODREJIND|7|Godrej Industries Ltd.;GODREJPROP|16|Godrej Properties Ltd.;GRANULES|10|Granules India Ltd.;GRAPHITE|1|Graphite India Ltd.;GRASIM|4|Grasim Industries Ltd.;GRAVITA|13|Gravita India Ltd.;GESHIP|17|Great Eastern Shipping Co. Ltd.;FLUOROCHEM|2|Gujarat Fluorochemicals Ltd.;GMDCLTD|13|Gujarat Mineral Development Corporation Ltd.;HBLENGINE|1|HBL Engineering Ltd.;HCLTECH|11|HCL Technologies Ltd.;HDBFS|9|HDB Financial Services Ltd.;HDFCAMC|9|HDFC Asset Management Company Ltd.;HDFCBANK|9|HDFC Bank Ltd.;HDFCLIFE|9|HDFC Life Insurance Company Ltd.;HEGAM|1|HEG Advanced Materials Ltd.;HEGRAPHITE|1|HEG Ltd.;HFCL|18|HFCL Ltd.;HAVELLS|5|Havells India Ltd.;HEROMOTOCO|0|Hero MotoCorp Ltd.;HEXT|11|Hexaware Technologies Ltd.;HSCL|2|Himadri Speciality Chemical Ltd.;HINDALCO|13|Hindalco Industries Ltd.;HAL|1|Hindustan Aeronautics Ltd.;HINDCOPPER|13|Hindustan Copper Ltd.;HINDPETRO|14|Hindustan Petroleum Corporation Ltd.;HINDUNILVR|8|Hindustan Unilever Ltd.;HINDZINC|13|Hindustan Zinc Ltd.;POWERINDIA|1|Hitachi Energy India Ltd.;HOMEFIRST|9|Home First Finance Company India Ltd.;HONASA|8|Honasa Consumer Ltd.;HONAUT|1|Honeywell Automation India Ltd.;HUDCO|9|Housing & Urban Development Corporation Ltd.;HYUNDAI|0|Hyundai Motor India Ltd.;ICICIBANK|9|ICICI Bank Ltd.;ICICILIFE|9|ICICI Life Insurance Ltd.;ICICIGI|9|ICICI Lombard General Insurance Company Ltd.;ICICIAMC|9|ICICI Prudential Asset Management Company Ltd.;IDBI|9|IDBI Bank Ltd.;IDFCFIRSTB|9|IDFC First Bank Ltd.;IFCI|9|IFCI Ltd.;IIFL|9|IIFL Finance Ltd.;INOXINDIA|1|INOX India Ltd.;IRB|3|IRB Infrastructure Developers Ltd.;IRCON|3|IRCON International Ltd.;ITCHOTELS|6|ITC Hotels Ltd.;ITC|8|ITC Ltd.;ITI|18|ITI Ltd.;INDIACEM|4|India Cements Ltd.;INDIAMART|6|Indiamart Intermesh Ltd.;INDIANB|9|Indian Bank;IEX|9|Indian Energy Exchange Ltd.;INDHOTEL|6|Indian Hotels Co. Ltd.;IOC|14|Indian Oil Corporation Ltd.;IOB|9|Indian Overseas Bank;IRCTC|6|Indian Railway Catering And Tourism Corporation Ltd.;IRFC|9|Indian Railway Finance Corporation Ltd.;IREDA|9|Indian Renewable Energy Development Agency Ltd.;IGL|14|Indraprastha Gas Ltd.;INDUSTOWER|18|Indus Towers Ltd.;INDUSINDBK|9|IndusInd Bank Ltd.;NAUKRI|6|Info Edge (India) Ltd.;INFY|11|Infosys Ltd.;INOXWIND|1|Inox Wind Ltd.;INTELLECT|11|Intellect Design Arena Ltd.;INDIGO|17|InterGlobe Aviation Ltd.;IGIL|17|International Gemological Institute Ltd.;IKS|11|Inventurus Knowledge Solutions Ltd.;IPCALAB|10|Ipca Laboratories Ltd.;JKCEMENT|4|J.K. Cement Ltd.;JBMA|0|JBM Auto Ltd.;JKTYRE|0|JK Tyre & Industries Ltd.;JMFINANCIL|9|JM Financial Ltd.;JSWCEMENT|4|JSW Cement Ltd.;JSWENERGY|15|JSW Energy Ltd.;JSWINFRA|17|JSW Infrastructure Ltd.;JSWSTEEL|13|JSW Steel Ltd.;JAINREC|13|Jain Resource Recycling Ltd.;JPPOWER|15|Jaiprakash Power Ventures Ltd.;J&KBANK|9|Jammu & Kashmir Bank Ltd.;JINDALSAW|1|Jindal Saw Ltd.;JSL|13|Jindal Stainless Ltd.;JINDALSTEL|13|Jindal Steel Ltd.;JIOFIN|9|Jio Financial Services Ltd.;JUBLFOOD|6|Jubilant Foodworks Ltd.;JUBLINGREA|2|Jubilant Ingrevia Ltd.;JWL|1|Jupiter Wagons Ltd.;JYOTICNC|1|Jyoti CNC Automation Ltd.;KPRMILL|19|K.P.R. Mill Ltd.;KEI|1|KEI Industries Ltd.;KPITTECH|11|KPIT Technologies Ltd.;KSB|1|KSB Ltd.;KAJARIACER|5|Kajaria Ceramics Ltd.;KPIL|3|Kalpataru Projects International Ltd.;KALYANKJIL|5|Kalyan Jewellers India Ltd.;KARURVYSYA|9|Karur Vysya Bank Ltd.;KAYNES|1|Kaynes Technology India Ltd.;KEC|3|Kec International Ltd.;KFINTECH|9|Kfin Technologies Ltd.;KIRLOSBROS|1|Kirloskar Brothers Ltd.;KIRLOSENG|1|Kirloskar Oil Eng Ltd.;KOTAKBANK|9|Kotak Mahindra Bank Ltd.;KIMS|10|Krishna Institute of Medical Sciences Ltd.;LTF|9|L&T Finance Ltd.;LTTS|11|L&T Technology Services Ltd.;LGEINDIA|5|LG Electronics India Ltd.;LICHSGFIN|9|LIC Housing Finance Ltd.;LTFOODS|8|LT Foods Ltd.;LTM|11|LTM Ltd.;LT|3|Larsen & Toubro Ltd.;LAURUSLABS|10|Laurus Labs Ltd.;LEMONTREE|6|Lemon Tree Hotels Ltd.;LENSKART|6|Lenskart Solutions Ltd.;LICI|9|Life Insurance Corporation of India;LINDEINDIA|2|Linde India Ltd.;LLOYDSME|13|Lloyds Metals And Energy Ltd.;LODHA|16|Lodha Developers Ltd.;LUPIN|10|Lupin Ltd.;MMTC|17|MMTC Ltd.;MRF|0|MRF Ltd.;MTARTECH|1|MTAR Technologies Ltd.;MGL|14|Mahanagar Gas Ltd.;M&MFIN|9|Mahindra & Mahindra Financial Services Ltd.;M&M|0|Mahindra & Mahindra Ltd.;MANAPPURAM|9|Manappuram Finance Ltd.;MRPL|14|Mangalore Refinery & Petrochemicals Ltd.;MANKIND|10|Mankind Pharma Ltd.;MARICO|8|Marico Ltd.;MARUTI|0|Maruti Suzuki India Ltd.;MFSL|9|Max Financial Services Ltd.;MAXHEALTH|10|Max Healthcare Institute Ltd.;MAZDOCK|1|Mazagoan Dock Shipbuilders Ltd.;MEESHO|6|Meesho Ltd.;MINDACORP|0|Minda Corporation Ltd.;MSUMI|0|Motherson Sumi Wiring India Ltd.;MOTILALOFS|9|Motilal Oswal Financial Services Ltd.;MPHASIS|11|MphasiS Ltd.;MCX|9|Multi Commodity Exchange of India Ltd.;MUTHOOTFIN|9|Muthoot Finance Ltd.;NATCOPHARM|10|NATCO Pharma Ltd.;NBCC|3|NBCC (India) Ltd.;NCC|3|NCC Ltd.;NHPC|15|NHPC Ltd.;NLCINDIA|15|NLC India Ltd.;NMDC|13|NMDC Ltd.;NSLNISP|13|NMDC Steel Ltd.;NTPCGREEN|15|NTPC Green Energy Ltd.;NTPC|15|NTPC Ltd.;NH|10|Narayana Hrudayalaya Ltd.;NATIONALUM|13|National Aluminium Co. Ltd.;NAVA|15|Nava Ltd.;NAVINFLUOR|2|Navin Fluorine International Ltd.;NESTLEIND|8|Nestle India Ltd.;NETWEB|11|Netweb Technologies India Ltd.;NEULANDLAB|10|Neuland Laboratories Ltd.;NAM-INDIA|9|Nippon Life India Asset Management Ltd.;NUVAMA|9|Nuvama Wealth Management Ltd.;NUVOCO|4|Nuvoco Vistas Corporation Ltd.;OBEROIRLTY|16|Oberoi Realty Ltd.;ONGC|14|Oil & Natural Gas Corporation Ltd.;OIL|14|Oil India Ltd.;OLAELEC|0|Ola Electric Mobility Ltd.;OLECTRA|0|Olectra Greentech Ltd.;PAYTM|9|One 97 Communications Ltd.;ONESOURCE|10|Onesource Specialty Pharma Ltd.;OFSS|11|Oracle Financial Services Software Ltd.;POLICYBZR|9|PB Fintech Ltd.;PCBL|2|PCBL Chemical Ltd.;PGEL|5|PG Electroplast Ltd.;PIIND|2|PI Industries Ltd.;PNBHOUSING|9|PNB Housing Finance Ltd.;PTCIL|1|PTC Industries Ltd.;PVRINOX|12|PVR INOX Ltd.;PAGEIND|19|Page Industries Ltd.;PARADEEP|2|Paradeep Phosphates Ltd.;PATANJALI|8|Patanjali Foods Ltd.;PERSISTENT|11|Persistent Systems Ltd.;PETRONET|14|Petronet LNG Ltd.;PHOENIXLTD|16|Phoenix Mills Ltd.;PWL|6|Physicswallah Ltd.;PIDILITIND|2|Pidilite Industries Ltd.;PINELABS|9|Pine Labs Ltd.;PIRAMALFIN|9|Piramal Finance Ltd.;PPLPHARMA|10|Piramal Pharma Ltd.;POLYMED|10|Poly Medicure Ltd.;POLYCAB|1|Polycab India Ltd.;POONAWALLA|9|Poonawalla Fincorp Ltd.;PFC|9|Power Finance Corporation Ltd.;POWERGRID|15|Power Grid Corporation of India Ltd.;PREMIERENE|1|Premier Energies Ltd.;PRESTIGE|16|Prestige Estates Projects Ltd.;PFOCUS|12|Prime Focus Ltd.;PRIVISCL|2|Privi Speciality Chemicals Ltd.;PNB|9|Punjab National Bank;RRKABEL|1|R R Kabel Ltd.;RBLBANK|9|RBL Bank Ltd.;RECLTD|9|REC Ltd.;RHIM|1|RHI MAGNESITA INDIA LTD.;RITES|3|RITES Ltd.;RADICO|8|Radico Khaitan Ltd;RVNL|3|Rail Vikas Nigam Ltd.;RAILTEL|18|Railtel Corporation Of India Ltd.;RAINBOW|10|Rainbow Childrens Medicare Ltd.;RKFORGE|0|Ramkrishna Forgings Ltd.;REDINGTON|17|Redington Ltd.;RELIANCE|14|Reliance Industries Ltd.;RPOWER|15|Reliance Power Ltd.;RUBICON|10|Rubicon Research Ltd.;SBICARD|9|SBI Cards and Payment Services Ltd.;SBILIFE|9|SBI Life Insurance Company Ltd.;SJVN|15|SJVN Ltd.;SHRIPISTON|0|SPR Auto Technologies Ltd.;SRF|2|SRF Ltd.;SAGILITY|11|Sagility Ltd.;SAILIFE|10|Sai Life Sciences Ltd.;SAMMAANCAP|9|Sammaan Capital Ltd.;MOTHERSON|0|Samvardhana Motherson International Ltd.;SANSERA|0|Sansera Engineering Ltd.;SARDAEN|13|Sarda Energy and Minerals Ltd.;SCHAEFFLER|0|Schaeffler India Ltd.;SCHNEIDER|1|Schneider Electric Infrastructure Ltd.;SCI|17|Shipping Corporation of India Ltd.;SHREECEM|4|Shree Cement Ltd.;SHRIRAMFIN|9|Shriram Finance Ltd.;SHYAMMETL|1|Shyam Metalics and Energy Ltd.;ENRIN|1|Siemens Energy India Ltd.;SIEMENS|1|Siemens Ltd.;SIGNATURE|16|Signatureglobal (India) Ltd.;SOBHA|16|Sobha Ltd.;SOLARINDS|2|Solar Industries India Ltd.;SONACOMS|0|Sona BLW Precision Forgings Ltd.;STARHEALTH|9|Star Health and Allied Insurance Company Ltd.;SBIN|9|State Bank of India;SAIL|13|Steel Authority of India Ltd.;STLTECH|18|Sterlite Technologies Ltd.;SUMICHEM|2|Sumitomo Chemical India Ltd.;SUNPHARMA|10|Sun Pharmaceutical Industries Ltd.;SUNTV|12|Sun TV Network Ltd.;SUNDARMFIN|9|Sundaram Finance Ltd.;SUPREMEIND|1|Supreme Industries Ltd.;SUZLON|1|Suzlon Energy Ltd.;SWANCORP|2|Swan Corp Ltd.;SWIGGY|6|Swiggy Ltd.;SYNGENE|10|Syngene International Ltd.;SYRMA|1|Syrma SGS Technology Ltd.;TBOTEK|6|TBO Tek Ltd.;TDPOWERSYS|1|TD Power Systems Ltd.;TVSMOTOR|0|TVS Motor Company Ltd.;TATACAP|9|Tata Capital Ltd.;TATACHEM|2|Tata Chemicals Ltd.;TATACOMM|18|Tata Communications Ltd.;TCS|11|Tata Consultancy Services Ltd.;TATACONSUM|8|Tata Consumer Products Ltd.;TATAELXSI|11|Tata Elxsi Ltd.;TATAINVEST|9|Tata Investment Corporation Ltd.;TMCV|1|Tata Motors Ltd.;TMPV|0|Tata Motors Passenger Vehicles Ltd.;TATAPOWER|15|Tata Power Co. Ltd.;TATASTEEL|13|Tata Steel Ltd.;TATATECH|11|Tata Technologies Ltd.;TTML|18|Tata Teleservices (Maharashtra) Ltd.;TECHM|11|Tech Mahindra Ltd.;TECHNOE|3|Techno Electric & Engineering Company Ltd.;TEGA|1|Tega Industries Ltd.;TEJASNET|18|Tejas Networks Ltd.;TENNIND|0|Tenneco Clean Air India Ltd.;THANGAMAYL|5|Thangamayil Jewellery Ltd.;NIACL|9|The New India Assurance Company Ltd.;RAMCOCEM|4|The Ramco Cements Ltd.;THERMAX|1|Thermax Ltd.;TIMKEN|1|Timken India Ltd.;TITAGARH|1|Titagarh Rail Systems Ltd.;TITAN|5|Titan Company Ltd.;TORNTPHARM|10|Torrent Pharmaceuticals Ltd.;TORNTPOWER|15|Torrent Power Ltd.;TARIL|1|Transformers And Rectifiers (India) Ltd.;TRENT|6|Trent Ltd.;TRIDENT|19|Trident Ltd.;TRITURBINE|1|Triveni Turbine Ltd.;TIINDIA|0|Tube Investments of India Ltd.;UCOBANK|9|UCO Bank;UNOMINDA|0|UNO Minda Ltd.;UPL|2|UPL Ltd.;UTIAMC|9|UTI Asset Management Company Ltd.;ULTRACEMCO|4|UltraTech Cement Ltd.;UNIONBANK|9|Union Bank of India;UBL|8|United Breweries Ltd.;UNITDSPR|8|United Spirits Ltd.;URBANCO|6|Urban Company Ltd.;USHAMART|1|Usha Martin Ltd.;VTL|19|Vardhman Textiles Ltd.;VBL|8|Varun Beverages Ltd.;VAML|13|Vedanta Aluminium Metal Ltd.;VISL|13|Vedanta Iron and Steel Ltd.;VEDL|13|Vedanta Ltd.;VOGL|14|Vedanta Oil and Gas Ltd.;VEDPOWER|15|Vedanta Power Ltd.;VIJAYA|10|Vijaya Diagnostic Centre Ltd.;VMM|6|Vishal Mega Mart Ltd.;IDEA|18|Vodafone Idea Ltd.;VOLTAS|5|Voltas Ltd.;WAAREEENER|1|Waaree Energies Ltd.;WELCORP|1|Welspun Corp Ltd.;WELSPUNLIV|19|Welspun Living Ltd.;WHIRLPOOL|5|Whirlpool of India Ltd.;WIPRO|11|Wipro Ltd.;WOCKPHARMA|10|Wockhardt Ltd.;YESBANK|9|Yes Bank Ltd.;ZFCVINDIA|0|ZF Commercial Vehicle Control Systems India Ltd.;ZEEL|12|Zee Entertainment Enterprises Ltd.;ZENTEC|1|Zen Technologies Ltd.;ZENSARTECH|11|Zensar Technolgies Ltd.;ZYDUSLIFE|10|Zydus Lifesciences Ltd.;ZYDUSWELL|8|Zydus Wellness Ltd.;ECLERX|17|eClerx Services Ltd.".split(";").map(r=>{const[s,i,n]=r.split("|");return[s,{ind:BI_IND[+i],name:n}]}));
+const LS="Nse server",HS="Nse bhav mcp",$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>v==null||v===""?NaN:typeof v==="number"?v:parseFloat(String(v).replace(/[,₹%\s]/g,""));
+const nk=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const pc=v=>isFinite(v)?(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"%":"–";
+const qty=n=>!isFinite(n)?"–":n>=1e7?(n/1e7).toFixed(2)+" Cr":n>=1e5?(n/1e5).toFixed(1)+" L":Math.round(n).toLocaleString("en-IN");
+const crs=v=>isFinite(v)?"₹"+Math.round(v/1e7).toLocaleString("en-IN")+" Cr":"–";
+const px=v=>isFinite(v)?v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"–";
+const ist=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const nowI=()=>{const p=ist();return{day:p.year+"-"+p.month+"-"+p.day,min:(+p.hour)*60+(+p.minute),wd:p.weekday}};
+const OPEN=555,CLOSE=930,hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const open=()=>{const t=nowI();return!["Sat","Sun"].includes(t.wd)&&t.min>=OPEN&&t.min<=CLOSE};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+// sectors: NSE industry from the Nifty 500 file; banks split out of Financial Services
+const SHORT={"Automobile and Auto Components":"Auto","Fast Moving Consumer Goods":"FMCG","Oil Gas & Consumable Fuels":"Oil & Gas","Media Entertainment & Publication":"Media",
+  "Information Technology":"IT","Metals & Mining":"Metals","Construction Materials":"Cement & Materials","Telecommunication":"Telecom","Financial Services":"Finance ex-banks"};
+const IDX={"Banks":["NIFTY BANK"],"Finance ex-banks":["NIFTY FINSEREXBNK","Nifty Financial Services Ex-Bank"],"IT":["NIFTY IT"],"Healthcare":["NIFTY HEALTHCARE","Nifty Healthcare Index"],
+  "FMCG":["NIFTY FMCG"],"Auto":["NIFTY AUTO"],"Metals":["NIFTY METAL"],"Realty":["NIFTY REALTY"],"Oil & Gas":["NIFTY OIL AND GAS","Nifty Oil & Gas"],"Power":["NIFTY POWER"],
+  "Chemicals":["NIFTY CHEMICALS"],"Cement & Materials":["NIFTY CEMENT"],"Consumer Durables":["NIFTY CONSR DURBL","Nifty Consumer Durables"],"Media":["NIFTY MEDIA"],
+  "Capital Goods":["NIFTY CAPITAL GOODS"],"Telecom":["NIFTY TELECOMMUNICATIONS","NIFTY TELECOM"],"Consumer Services":["NIFTY CONSUMER SERVICES"],"Construction":["NIFTY CONSTRUCTION"]};
+const SECOF={};for(const[s,v]of Object.entries(BUILTIN)){let n=SHORT[v.ind]||v.ind;if(v.ind==="Financial Services"&&/\bbank\b/i.test(v.name))n="Banks";SECOF[s]=n}
+const SYMS=Object.keys(BUILTIN);
+
+const day=nowI().day,KEY="secstk-"+day;
+let D=store.get(KEY)||{sec:{},px:{},log:[],top:[],bot:[]};
+const ST={live:{},close:{},idxL:{},idxC:{},closeDate:"",liveAt:""},parts={},errs={},diag={fields:null,idxNames:[]};
+let by="avg",sel=null;const expanded=new Set();
+
+const norm=o=>{const L={};for(const[k,v]of Object.entries(o))L[k.toLowerCase().replace(/[^a-z]/g,"")]=v;const g=ks=>{for(const k of ks)if(L[k]!=null&&L[k]!=="")return L[k]};
+  const ltp=num(g(["ltp","lastprice","last","lasttradedprice","close"])),prev=num(g(["prevclose","previousclose","prevprice","pclose"]));let pct=num(g(["pchange","perchange","percentchange","pctchange","percchange","changepercent","changepct"]));
+  if(!isFinite(pct)&&prev>0)pct=(ltp-prev)/prev*100;if(!isFinite(pct)){const ch=num(g(["change","netprice","netchange"]));if(isFinite(ch)&&ltp-ch>0)pct=ch/(ltp-ch)*100}
+  return{sym:String(g(["symbol","sym","tradingsymbol"])||"").toUpperCase(),ltp,pct,vol:num(g(["volume","totaltradedvolume","tradequantity","totaltradedquantity","tradedvolume"]))}};
+const rowsOf=p=>{if(!p)return[];if(Array.isArray(p))return p;for(const v of Object.values(p))if(Array.isArray(v)&&v.length&&typeof v[0]==="object")return v;return[]};
+function flat(p,out=[]){if(Array.isArray(p)){for(const r of p)if(r&&typeof r==="object"&&!Array.isArray(r))out.push(r);else flat(r,out)}else if(p&&typeof p==="object")for(const v of Object.values(p))if(v&&typeof v==="object")flat(v,out);return out}
+
+const isLive=()=>Object.keys(ST.live).length>=50;
+const cur=s=>isLive()?ST.live[s]:ST.close[s];
+function sectors(){const m={};for(const s of SYMS){const q=cur(s),n=SECOF[s];(m[n]=m[n]||{name:n,all:[],st:[]}).all.push(s);if(q&&isFinite(q.pct))m[n].st.push(Object.assign({sym:s,name:BUILTIN[s].name},q))}
+  const im=isLive()?ST.idxL:ST.idxC;
+  return Object.values(m).map(x=>{const p=x.st.map(s=>s.pct);x.n=p.length;x.avg=p.length?p.reduce((a,b)=>a+b,0)/p.length:NaN;x.adv=p.filter(v=>v>0).length;x.dec=p.filter(v=>v<0).length;
+    x.val=x.st.reduce((a,s)=>a+(isFinite(s.vol*s.ltp)?s.vol*s.ltp:0),0);x.idx=NaN;x.idxName="";for(const k of IDX[x.name]||[])if(im[nk(k)]){x.idx=im[nk(k)].pct;x.idxName=im[nk(k)].name;break}
+    x.key=by==="idx"?x.idx:x.avg;x.ok=x.all.length>=3&&x.n>=3&&isFinite(x.key);return x})}
+function ranked(){const a=sectors(),r=a.filter(x=>x.ok).sort((x,y)=>y.key-x.key);return{a,r,top:r.slice(0,3),bot:r.length>=6?r.slice(-3).reverse():[]}}
+
+function record(R){if(!isLive()||!open())return;const t=nowI().min;
+  for(const x of R.r){(D.sec[x.name]=D.sec[x.name]||{})[t]=+x.avg.toFixed(3)}
+  for(const[s,q]of Object.entries(ST.live)){if(!SECOF[s]||!isFinite(q.ltp))continue;const a=D.px[s]=D.px[s]||[];if(a.length&&a[a.length-1][0]===t)a[a.length-1][1]=q.ltp;else a.push([t,q.ltp])}
+  const T=R.top.map(x=>x.name),B=R.bot.map(x=>x.name);
+  if(D.top.length){for(const n of T)if(!D.top.includes(n))D.log.unshift({t,m:n+" entered the top 3 bullish",c:"up"});for(const n of D.top)if(!T.includes(n))D.log.unshift({t,m:n+" left the top 3 bullish",c:""});
+    for(const n of B)if(!D.bot.includes(n))D.log.unshift({t,m:n+" entered the top 3 bearish",c:"dn"});for(const n of D.bot)if(!B.includes(n))D.log.unshift({t,m:n+" left the top 3 bearish",c:""})}
+  D.top=T;D.bot=B;D.log=D.log.slice(0,100);
+  if(!store.set(KEY,D))store.set(KEY,Object.assign({},D,{px:{}}))}
+const move5=s=>{const a=D.px[s],q=ST.live[s];if(!a||!q||!isLive())return NaN;const t=nowI().min;let p=NaN;for(const[m,v]of a)if(m<=t-5)p=v;return p>0?(q.ltp-p)/p*100:NaN};
+function spark(s){const a=(D.px[s]||[]).slice(-90);if(a.length<2||!isLive())return"";const v=a.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1,w=72,h=20;
+  const pts=a.map((x,i)=>(i/(a.length-1)*w).toFixed(1)+","+(h-2-(x[1]-lo)/r*(h-4)).toFixed(1)).join(" ");
+  return`<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--${v[v.length-1]>=v[0]?"up":"dn"})" stroke-width="1.5"/></svg>`}
+
+function card(x,rank,bull){const dir=bull?1:-1,list=[...x.st].sort((a,b)=>dir*(b.pct-a.pct)),open=expanded.has(x.name),show=open?list:list.slice(0,6),col=bull?"var(--up)":"var(--dn)";
+  const note=bull&&x.key<0?"Strongest today, but still down":!bull&&x.key>0?"Weakest today, but still up":"";const live=isLive();
+  return`<div class="card"><div class="ch"><h3><span class="rk" style="background:color-mix(in srgb,${col} 18%,transparent);color:${col}">${rank}</span>${esc(x.name)}</h3><span class="big" style="color:var(--${x.avg>=0?"up":"dn"})">${pc(x.avg)}</span></div>
+  <p class="meta">${x.adv} up · ${x.dec} down of ${x.n} · ${crs(x.val)} traded${isFinite(x.idx)?" · "+esc(x.idxName)+" "+pc(x.idx):""}${note?"<br>"+note:""}</p>
+  <div class="brd" aria-hidden="true"><i style="width:${x.adv/x.n*100}%;background:var(--up)"></i><i style="width:${(x.n-x.adv-x.dec)/x.n*100}%;background:var(--mut)"></i><i style="width:${x.dec/x.n*100}%;background:var(--dn)"></i></div>
+  <div class="scroll"><table><tr><th>Stock</th><th>LTP</th><th>% today</th>${live?'<th>5 min</th>':""}<th class="hide-s">Volume</th>${live?'<th class="hide-s">Since open</th>':""}</tr>
+  ${show.map(s=>{const m=move5(s.sym);return`<tr><td><b>${esc(s.sym)}</b><small>${esc(s.name)}</small></td><td>${px(s.ltp)}</td><td style="color:var(--${s.pct>=0?"up":"dn"});font-weight:600">${pc(s.pct)}</td>${live?`<td style="color:var(--${m>=0?"up":"dn"})">${isFinite(m)?(m>=0?"▲ ":"▼ ")+pc(m):"–"}</td>`:""}<td class="hide-s">${qty(s.vol)}</td>${live?`<td class="hide-s">${spark(s.sym)}</td>`:""}</tr>`}).join("")}</table></div>
+  ${list.length>6?`<button class="more" data-x="${esc(x.name)}">${open?"Show fewer":"Show all "+list.length+" stocks"}</button>`:""}</div>`}
+
+function render(){const R=ranked(),live=isLive(),U=SYMS.map(cur).filter(q=>q&&isFinite(q.pct));
+  $("fA").textContent=U.length?U.filter(q=>q.pct>0).length:"–";$("fD").textContent=U.length?U.filter(q=>q.pct<0).length:"–";
+  $("fS").textContent=R.r.length?R.r.filter(x=>x.key>0).length+" of "+R.r.length:"–";
+  const T=R.top[0],B=R.bot[0];$("fT").textContent=T?pc(T.key):"–";$("fT").style.color="var(--bl)";$("fTL").textContent=T?"Strongest: "+T.name:"Strongest sector";
+  $("fW").textContent=B?pc(B.key):"–";$("fW").style.color="var(--br)";$("fWL").textContent=B?"Weakest: "+B.name:"Weakest sector";
+  const when=live?"today":"at the last close ("+ST.closeDate+")";
+  if(T&&B){$("finding").textContent=T.name+" leads and "+B.name+" lags "+when;
+    $("lede").textContent="Bullish: "+R.top.map(x=>x.name+" "+pc(x.key)).join(", ")+". Bearish: "+R.bot.map(x=>x.name+" "+pc(x.key)).join(", ")+"."}
+  $("bull").innerHTML=R.top.length?R.top.map((x,i)=>card(x,i+1,true)).join(""):'<p class="note">Waiting for prices…</p>';
+  $("bear").innerHTML=R.bot.length?R.bot.map((x,i)=>card(x,i+1,false)).join(""):'<p class="note">Waiting for prices…</p>';
+  const rows=[...R.r,...R.a.filter(x=>!x.ok&&x.n)];
+  $("all").innerHTML=`<tr><th>Sector</th><th>Move</th><th class="hide-s">Index</th><th>Up / down</th><th class="hide-s">Best</th><th class="hide-s">Worst</th></tr>`+rows.map((x,i)=>{
+    const s=[...x.st].sort((a,b)=>b.pct-a.pct),b=s[0],w=s[s.length-1];
+    return`<tr class="${sel===x.name?"on":""}"><td><button class="sel" data-s="${esc(x.name)}">${x.ok?i+1+". ":""}${esc(x.name)}</button></td><td style="color:var(--${x.avg>=0?"up":"dn"})">${pc(x.avg)}</td><td class="hide-s">${pc(x.idx)}</td><td>${x.adv} / ${x.dec}</td><td class="hide-s">${b?esc(b.sym)+" "+pc(b.pct):"–"}</td><td class="hide-s">${w?esc(w.sym)+" "+pc(w.pct):"–"}</td></tr>`}).join("");
+  const sx=sel&&R.a.find(x=>x.name===sel);$("pick").innerHTML=sx&&sx.n?card(sx,R.r.indexOf(sx)+1||"–",sx.avg>=0):"";
+  $("log").innerHTML=D.log.map(e=>`<li><time>${hm(e.t)}</time><span style="${e.c?"color:var(--"+e.c+")":""}">${esc(e.m)}</span></li>`).join("");$("logEmpty").hidden=D.log.length>0;
+  race(R);
+  $("diag").textContent=JSON.stringify({mode:live?"live":"last close",liveStocks:Object.keys(ST.live).length,closeStocks:Object.keys(ST.close).length,liveFieldsSeen:diag.fields,
+    indexNamesSeen:diag.idxNames.slice(0,80),errors:errs},null,1)}
+
+const svg=$("race");
+function race(R){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sm=W<520;
+  const names=new Set([...R.top,...R.bot].map(x=>x.name)),series=Object.entries(D.sec).map(([n,o])=>[n,Object.entries(o).map(([m,v])=>[+m,v]).sort((a,b)=>a[0]-b[0])]).filter(s=>s[1].length>1);
+  const useRace=isLive()&&series.length>0;$("raceEmpty").hidden=R.r.length>0;if(!R.r.length){svg.innerHTML="";return}
+  let o="";
+  if(useRace){const pl=sm?34:44,pr=sm?96:150,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,vals=series.flatMap(s=>s[1].map(p=>p[1])),my=Math.max(.5,...vals.map(Math.abs))*1.1;
+    const X=m=>pl+(m-OPEN)/(CLOSE-OPEN)*iw,Y=v=>pt+(my-v)/(2*my)*ih;
+    for(const v of[my*.66,0,-my*.66])o+=`<line x1="${pl}" x2="${pl+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#b9d6c8" opacity="${v?.18:.5}"/><text x="${pl-6}" y="${Y(v)+4}" fill="#b9d6c8" font-size="12" text-anchor="end">${(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)}%</text>`;
+    for(const m of sm?[555,720,930]:[555,600,660,720,780,840,900,930])o+=`<text x="${X(m)}" y="${H-6}" fill="#b9d6c8" font-size="12" text-anchor="${m===555?"start":m===930?"end":"middle"}">${hm(m)}</text>`;
+    const top=new Set(R.top.map(x=>x.name)),labs=[];
+    for(const[n,p]of[...series].sort((a,b)=>names.has(a[0])-names.has(b[0]))){const hi=names.has(n),c=hi?(top.has(n)?"#c6f26b":"#ff8a73"):"#b9d6c8";
+      o+=`<polyline points="${p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="${hi?2.5:1}" opacity="${hi?1:.28}"/>`;
+      if(hi){const l=p[p.length-1];labs.push({y:Y(l[1]),x:X(l[0]),t:n+" "+pc(l[1]),c})}}
+    labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)labs[i].y=Math.max(labs[i].y,labs[i-1].y+15);
+    for(const l of labs)o+=`<text x="${l.x+6}" y="${l.y+4}" fill="${l.c}" font-size="${sm?11:12}" font-weight="600">${esc(sm?l.t.split(" ")[0]:l.t)}</text>`}
+  else{const r=R.r,pl=(sm?108:170)+56,pr=58,pt=4,rh=(H-pt-4)/r.length,mx=Math.max(.5,...r.map(x=>Math.abs(x.key))),cx=pl+(W-pl-pr)/2,hw=(W-pl-pr)/2,top=new Set(R.top.map(x=>x.name)),bot=new Set(R.bot.map(x=>x.name));
+    o+=`<line x1="${cx}" x2="${cx}" y1="${pt}" y2="${H-4}" stroke="#b9d6c8" opacity=".5"/>`;
+    r.forEach((x,i)=>{const y=pt+i*rh,w=Math.abs(x.key)/mx*hw,c=top.has(x.name)?"#c6f26b":bot.has(x.name)?"#ff8a73":"#7fa597",bh=Math.max(4,rh*.62);
+      o+=`<text x="${pl-64}" y="${y+rh/2+4}" fill="${top.has(x.name)||bot.has(x.name)?"#e6f5c8":"#b9d6c8"}" font-size="${sm?11:13}" text-anchor="end">${esc(x.name)}</text><rect x="${x.key>=0?cx:cx-w}" y="${y+(rh-bh)/2}" width="${w}" height="${bh}" fill="${c}" rx="2"/><text x="${x.key>=0?cx+w+5:cx-w-5}" y="${y+rh/2+4}" fill="${c}" font-size="12" text-anchor="${x.key>=0?"start":"end"}">${pc(x.key)}</text>`})}
+  svg.innerHTML=o}
+const ro=new ResizeObserver(()=>race(ranked()));ro.observe(svg);
+
+document.addEventListener("click",e=>{const m=e.target.closest(".more");if(m){const n=m.dataset.x;expanded.has(n)?expanded.delete(n):expanded.add(n);render();return}
+  const s=e.target.closest(".sel");if(s){sel=sel===s.dataset.s?null:s.dataset.s;render()}});
+$("by").addEventListener("change",()=>{by=$("by").value;render()});
+
+function status(t,c){$("stat").textContent=t;$("dot").className="dot "+(c||"")}
+function upd(){const live=isLive();if(live)status((open()?"Live":"Market closed, last live prices")+(ST.liveAt?" · updated "+ST.liveAt+" IST":""),open()?"on":"old");
+  else if(Object.keys(ST.close).length)status("Live feed has no data yet · showing the last close, "+ST.closeDate,"old");
+  const R=ranked();record(R);render()}
+let tm=0;const soon=()=>{clearTimeout(tm);tm=setTimeout(upd,1200)};
+const FIX={needs_reauth:"Reconnect the connector in claude.ai Settings → Connectors",server_not_connected:"Add the connector in claude.ai Settings → Connectors",
+  selection_required:"Choose which connector to use when claude.ai asks",not_in_manifest:"Connector turned off for this page",blocked_by_policy:"Blocked by your organisation",approval_required:"Connector needs your approval"};
+const onErr=(e,k)=>{errs[k]=e.code;if(!isLive()&&!Object.keys(ST.close).length)status((FIX[e.code]||"Connector unreachable for now ("+e.code+")"),"bad");render()};
+
+(window.claude?claude.use("mcp"):Promise.resolve(null)).then(mcp=>{
+  if(!mcp){status("Open this page on claude.ai with the NSE connectors added to see data.","bad");return}
+  const live={refetchInterval:60000,cache:{staleTime:50000,gcTime:600000}};
+  for(const p of"ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789")mcp.watchTool(LS,"cm_get_equity_stocks",{limit:500,symbolFilter:p},ev=>{
+    if(ev.type==="error")return onErr(ev.error,"live "+p);const pl=ev.result.payload;if(pl&&pl.error){errs["live "+p]=String(pl.error).slice(0,80);return soon()}
+    const r=rowsOf(pl);if(r[0]&&!diag.fields)diag.fields=Object.keys(r[0]);for(const s of Object.keys(ST.live))if(s[0]===p)delete ST.live[s];
+    for(const o of r){const n=norm(o);if(n.sym&&BUILTIN[n.sym]&&isFinite(n.ltp))ST.live[n.sym]=n}
+    const at=ev.result.cache?new Date(ev.result.cache.storedAt):new Date();ST.liveAt=at.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});soon()},live);
+  mcp.watchTool(LS,"cm_get_live_indices",{group:"",nameFilter:""},ev=>{if(ev.type==="error")return onErr(ev.error,"live indices");const pl=ev.result.payload;if(pl&&pl.error&&!Array.isArray(pl))return;
+    ST.idxL={};for(const r of flat(pl)){const L={};for(const[k,v]of Object.entries(r))L[k.toLowerCase()]=v;const name=L.index??L.indexname??L.name??L.indexsymbol;if(!name)continue;
+      let pct=num(L.percchange??L.pchange??L.perchange??L.percentchange);const last=num(L.last),prev=num(L.previousclose??L.prevclose);if(!isFinite(pct)&&prev>0)pct=(last-prev)/prev*100;
+      for(const k of[L.index,L.indexsymbol,L.indexname,L.name])if(k)ST.idxL[nk(k)]={name:String(name),pct}}diag.idxNames=Object.values(ST.idxL).map(x=>x.name);soon()},live);
+  const slow={refetchInterval:1800000,cache:{staleTime:3*3600000,gcTime:24*3600000}};
+  for(let i=0;i<SYMS.length;i+=50){const chunk=SYMS.slice(i,i+50);mcp.watchTool(HS,"get_bulk_quote",{symbols:chunk},ev=>{if(ev.type==="error")return onErr(ev.error,"close "+i);
+    for(const q of rowsOf(ev.result.payload)){const s=String(q.symbol||"").toUpperCase();if(BUILTIN[s])ST.close[s]={ltp:num(q.close),pct:num(q.pct_change),vol:num(q.volume)};if(q.date)ST.closeDate=new Date(q.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}soon()},slow)}
+  mcp.watchTool(HS,"get_index_snapshot",{date:"today",filter:""},ev=>{if(ev.type==="error")return onErr(ev.error,"close indices");
+    for(const r of rowsOf(ev.result.payload))if(r.indexName)ST.idxC[nk(r.indexName)]={name:r.indexName,pct:num(r.pctChange)};soon()},slow);
+});
+setInterval(()=>{if(isLive())render()},60000);
+render();
+}
+</script>
+</body></html>
