@@ -2,9 +2,9 @@
 
 - **Video:** `out/crypto-crash-reel.mp4`, 30 s, 1080×1920. Composition: `src/crypto/CryptoReel.tsx`.
 - **Cover:** `out/crypto-crash-cover.jpg` (frame 1).
-- **Voice (v2):** Gemini **Charon**, the same voice as v1, kept because you preferred it.
-  - New script take, trimmed at 5.72 s to cut the spoken style tag, pauses tightened, tempo ×1.06 (27.5 s).
-  - The Fenrir take was rejected; it is kept in `crypto/takes/Fenrir-trim.mp3`.
+- **Voice (v2):** Gemini **Algenib**, picked from the auditions in `crypto/audition/`.
+  - Style tag trimmed automatically, pauses lightly tightened, no extra tempo (28.3 s).
+  - Other takes kept in `crypto/takes/`: Charon-trim.mp3 (previous) and Fenrir-trim.mp3.
 - **v2 editing:**
   - Sid is a camera rig: hero close-up for the hook and the CTA, pop-up bottom-right, a circle (whole face) at top-right for the charts and Vicky, and a crash zoom on "Account? Zero!".
   - Colour-bar wipes on every cut, beat-synced camera punches, a sunburst hook with a live ticker, particles, and a glitch headline.
