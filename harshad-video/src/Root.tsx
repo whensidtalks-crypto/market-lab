@@ -11,6 +11,7 @@ import { AdvancedSheet } from "./kakeibo/Advanced";
 import { KakeiboComposition } from "./kakeibo/KakeiboStory";
 import { TughlaqComposition } from "./tughlaq/TughlaqStory";
 import { TughlaqThumb } from "./tughlaq/TughlaqThumb";
+import { AvatarTestComposition } from "./avatar/AvatarTest";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -21,6 +22,7 @@ export const RemotionRoot: React.FC = () => {
       <RbiComposition />
       <KakeiboComposition />
       <TughlaqComposition />
+      <AvatarTestComposition />
       {(["chhapo", "atm", "lakh"] as const).map((v) => (
         <Still key={v} id={`TughlaqThumb-${v}`} component={TughlaqThumb} defaultProps={{ variant: v }} width={1920} height={1080} />
       ))}
