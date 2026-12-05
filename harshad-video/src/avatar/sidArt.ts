@@ -32,18 +32,19 @@ function strands(pathStr,n,bb,gen){const p=new Path2D(pathStr),b={};let made=0,t
 const DARK=['#0a0807','#14100e','#1f1916','#2b2320'],GREY=['#8c8681','#a8a29c','#77716c'];
 
 /* ---------- head ---------- */
-function eyeSVG(cx,s,id){const P=(dx,y)=>`${cx+s*dx} ${y}`;return `
-<ellipse cx="${cx}" cy="844" rx="46" ry="13" fill="#9a6444" opacity=".14" filter="url(#b8)"/>
-<ellipse cx="${cx}" cy="798" rx="52" ry="22" fill="#a06a4a" opacity=".2" filter="url(#b8)"/>
+const eyeShadow=cx=>`<ellipse cx="${cx}" cy="844" rx="46" ry="13" fill="#9a6444" opacity=".14" filter="url(#b8)"/>
+<ellipse cx="${cx}" cy="798" rx="52" ry="22" fill="#a06a4a" opacity=".2" filter="url(#b8)"/>`;
+/* the eyeball, drawn per frame: gx/gy move the iris (gaze) */
+export function eyeSVG(cx,s,id,gx=0,gy=0){const P=(dx,y)=>`${cx+s*dx} ${y}`;const ix=cx+s*2+gx,iy=813+gy;return `
 <path d="${eyeShape(cx,s)}" fill="url(#white)"/>
 <g clip-path="url(#${id})">
- <circle cx="${cx+s*2}" cy="813" r="17" fill="url(#iris)"/>
- <circle cx="${cx+s*2}" cy="813" r="17" fill="none" stroke="#0b0604" stroke-width="2.2"/>
- <circle cx="${cx+s*2}" cy="813" r="7.5" fill="#050302"/>
+ <circle cx="${ix}" cy="${iy}" r="17" fill="url(#iris)"/>
+ <circle cx="${ix}" cy="${iy}" r="17" fill="none" stroke="#0b0604" stroke-width="2.2"/>
+ <circle cx="${ix}" cy="${iy}" r="7.5" fill="#050302"/>
  <path d="M${cx-44} 788 L${cx+44} 788 L${cx+44} 798 Q${cx} 816 ${cx-44} 798Z" fill="#3a2216" opacity=".5" filter="url(#b4)"/>
- ${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,x0=cx+s*2;return `<path d="M${(x0+Math.cos(a)*8).toFixed(1)} ${(813+Math.sin(a)*8).toFixed(1)} L${(x0+Math.cos(a)*16).toFixed(1)} ${(813+Math.sin(a)*16).toFixed(1)}" stroke="#8a5a34" stroke-width="1.1" opacity=".35"/>`}).join('')}
- <circle cx="${cx-5}" cy="806" r="4.6" fill="#fff" opacity=".95"/>
- <circle cx="${cx+8}" cy="820" r="1.9" fill="#fff" opacity=".6"/>
+ ${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2;return `<path d="M${(ix+Math.cos(a)*8).toFixed(1)} ${(iy+Math.sin(a)*8).toFixed(1)} L${(ix+Math.cos(a)*16).toFixed(1)} ${(iy+Math.sin(a)*16).toFixed(1)}" stroke="#8a5a34" stroke-width="1.1" opacity=".35"/>`}).join('')}
+ <circle cx="${ix-7+gx*0.2}" cy="${iy-7}" r="4.6" fill="#fff" opacity=".95"/>
+ <circle cx="${ix+6}" cy="${iy+7}" r="1.9" fill="#fff" opacity=".6"/>
 </g>
 <path d="M${P(-43,820)} C${P(-25,797)} ${P(15,791)} ${P(43,812)}" fill="none" stroke="#140b07" stroke-width="5.5" stroke-linecap="round"/>
 <path d="M${P(-43,820)} l${-s*7} -4 M${P(-34,808)} l${-s*5} -6 M${P(-22,800)} l${-s*3} -6" stroke="#140b07" stroke-width="2" stroke-linecap="round"/><path d="M${P(-32,825)} C${P(-12,833)} ${P(14,831)} ${P(32,819)}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/>
@@ -97,7 +98,7 @@ ${ear}${MIR(ear)}
 <path d="M506 946 C520 953 560 953 574 946" fill="none" stroke="${SK.line}" stroke-width="2.5" opacity=".55"/>
 <ellipse cx="519" cy="942" rx="11" ry="5" transform="rotate(-12 519 942)" fill="#6a3a28"/>
 <ellipse cx="561" cy="942" rx="11" ry="5" transform="rotate(12 561 942)" fill="#6a3a28"/>
-${eyeSVG(455,1,'eyeL')}${eyeSVG(625,-1,'eyeR')}
+${eyeShadow(455)}${eyeShadow(625)}
 ${glassShadow}
 <g clip-path="url(#faceC)"><path d="${BEARD}" fill="#2a2629" opacity=".36" filter="url(#b4)"/><path d="${SOUL}" fill="#2a2629" opacity=".5" filter="url(#b3)"/>
 ${beardS}${soulS}</g>
@@ -111,6 +112,8 @@ ${beardS}${soulS}</g>
 ${rim?`<g opacity=".32" filter="url(#b4)" fill="none" stroke="${rim}"><path d="M738 690 C744 820 736 930 700 1015" stroke-width="6"/><path d="M704 516 C750 542 764 584 760 634 C757 686 752 740 746 792" stroke-width="7"/></g>`:''}`;
   return svg(body,defs);
 }
+export function browOne(){rnd=seeded(31);
+  return `<path d="${BROW}" fill="#1a1210"/>`+strands(BROW,170,[385,712,512,760],(x,y)=>{const f=clamp((x-390)/116,0,1);return{d:curl(x,y,-Math.PI+f*.75+R(-.15,.15),R(10,18),R(-2,2)),c:rnd()<.05?pick(GREY):pick(DARK),w:pick([2,2.6])}});}
 export function browSVG(){rnd=seeded(31);
   const one=`<path d="${BROW}" fill="#1a1210"/>`+strands(BROW,170,[385,712,512,760],(x,y)=>{const f=clamp((x-390)/116,0,1);return{d:curl(x,y,-Math.PI+f*.75+R(-.15,.15),R(10,18),R(-2,2)),c:rnd()<.05?pick(GREY):pick(DARK),w:pick([2,2.6])}});
   return svg(one+MIR(one));}

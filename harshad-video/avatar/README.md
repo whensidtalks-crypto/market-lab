@@ -27,3 +27,17 @@ This is a port of the "Talking Avatar Studio" artifact (https://claude.ai/artifa
 - Blinks, nods and brow raises are deterministic, so every render is identical.
 
 Test reel: the `AvatarTest` composition (`out/avatar-test.mp4`).
+
+## Expressions (automatic)
+- **New expression per phrase:** each spoken phrase (speech after a pause of at least 0.2 s) gets an expression, blended in over about 0.3 s. The options are `neutral`, `raise`, `skeptic` (one brow up), `concern`, `serious` (frown, mouth corners down), `bright` (big smile with eye squint) and `excited`.
+- **Eyes:**
+  - Small glances happen about once a second.
+  - At some phrase starts there's a "thinking" look up and to the side, then back to camera.
+  - Eyes widen on emphasis and squint when smiling.
+  - Upper lids droop a little when relaxed.
+- **Brows:** each brow moves on its own (raise, frown, worried, one-brow skeptical), and both lift on stressed syllables.
+- **Pauses:** the face relaxes into a friendly smile and looks back at the camera.
+- **Overrides:**
+  - Force one expression: `expr="serious"`.
+  - Script expressions per phrase: `expr={(phrase, t) => (t > 30 ? "bright" : undefined)}`. Return `undefined` to keep the automatic choice.
+- **Preview:** the `AvatarExpressions` still shows every expression.

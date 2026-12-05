@@ -25,7 +25,8 @@ M = dict(open=0.0, round=0.0, wide=0.0, sib=0.0)
 talk = slow = nod = brow = 0.0
 last_emph = -9.0
 c_mean = 1300.0
-res = {key: [] for key in ["open", "round", "wide", "sib", "talk", "nod", "brow", "lvl"]}
+res = {key: [] for key in ["open", "round", "wide", "sib", "talk", "nod", "brow", "lvl", "phrase", "pause"]}
+phrase, quiet, pause = 0, 0, 0.0
 # pass 1: per-frame loudness, then map this file's own speech range (15th..97th pct) to 0..1,
 # so loud mastered voiceovers don't pin the mouth wide open.
 dbs = []
@@ -55,6 +56,13 @@ for i in range(frames):
     if lvl - slow > 0.35 and t - last_emph > 0.7: last_emph = t; nod = 1.0
     nod *= 0.9 ** (60 / FPS)
     brow += ((9 if t - last_emph < 0.4 else 0) + talk * 3 - brow) * k(0.15)
+    # phrases: a new one starts when speech resumes after >= 0.2 s of quiet
+    if lvl < 0.06: quiet += 1
+    else:
+        if quiet >= 0.2 * FPS: phrase += 1
+        quiet = 0
+    pause += ((1.0 if quiet >= 0.15 * FPS else 0.0) - pause) * k(0.12)
+    res["phrase"].append(phrase); res["pause"].append(round(pause, 3))
     for key in M: res[key].append(round(M[key], 3))
     res["talk"].append(round(talk, 3)); res["nod"].append(round(nod, 3)); res["brow"].append(round(brow, 2)); res["lvl"].append(round(lvl, 3))
 json.dump({"fps": FPS, **res}, open(out, "w"))

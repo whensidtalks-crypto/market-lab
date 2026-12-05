@@ -1,9 +1,9 @@
 /* Test reel: Sid's avatar lip-syncing the first 12 s of the Tughlaq voiceover (9:16). */
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Composition, staticFile } from "remotion";
+import { AbsoluteFill, Composition, staticFile, Still } from "remotion";
 import { P } from "../sip/fx";
-import { LipSync, SidAvatar } from "./SidAvatar";
+import { EXPR, ExprName, LipSync, SidAvatar } from "./SidAvatar";
 import sync from "./test-lipsync.json";
 
 const AvatarTest: React.FC = () => (
@@ -17,3 +17,18 @@ const AvatarTest: React.FC = () => (
   </AbsoluteFill>
 );
 export const AvatarTestComposition = () => <Composition id="AvatarTest" component={AvatarTest} durationInFrames={360} fps={30} width={1080} height={1920} />;
+
+/* sheet of every expression, cropped to the face */
+const ExprSheet: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0e1013", display: "flex", flexDirection: "row", flexWrap: "wrap", alignContent: "center", justifyContent: "center", gap: 20 }}>
+    {(Object.keys(EXPR) as ExprName[]).map((e, k) => (
+      <div key={e} style={{ width: 340, height: 420, overflow: "hidden", borderRadius: 24, position: "relative", background: "#1d2e32" }}>
+        <div style={{ position: "absolute", left: -100, top: -202 }}>
+          <SidAvatar expr={e} id={`x${k}`} width={540} />
+        </div>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 10, textAlign: "center", fontFamily: "Inter", fontWeight: 900, fontSize: 30, color: "#fff", textShadow: "0 2px 8px #000" }}>{e.toUpperCase()}</div>
+      </div>
+    ))}
+  </AbsoluteFill>
+);
+export const ExprSheetStill = () => <Still id="AvatarExpressions" component={ExprSheet} width={1920} height={1080} />;
