@@ -7,7 +7,8 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/"
 MASTER = ("aresample=48000:resampler=soxr,highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-3,"
           "equalizer=f=3500:t=q:w=1.0:g=3.5,highshelf=f=8000:g=3,"
           "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,atempo=1.07,loudnorm=I=-16:TP=-1.5")
-STYLE = "Say in an energetic, warm Hinglish storytelling tone: "
+import os
+STYLE = os.environ.get("TTS_STYLE", "Say in an energetic, warm Hinglish storytelling tone: ")
 
 def call(model, body):
     req = urllib.request.Request(API + model + ":generateContent", data=json.dumps(body).encode(),
