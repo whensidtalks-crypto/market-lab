@@ -44,7 +44,7 @@ if __name__ == "__main__":
     # some voices speak the style tag aloud: detect and trim it
     tr = transcribe(raw)
     ss = 0.0
-    if tr.lower().lstrip().startswith(("say in", "say ")):
+    if tr.lower().lstrip().startswith(("say in", "say ", "see in")) or "storytelling tone" in tr.lower()[:90] or "story telling tone" in tr.lower()[:90]:
         ss = max(0.0, lead_silence_end(raw) - 0.15)
         print(f"style tag was spoken, trimming first {ss:.2f}s")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss}", "-i", raw, "-af", MASTER,

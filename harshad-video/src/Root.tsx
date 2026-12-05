@@ -12,6 +12,7 @@ import { KakeiboComposition } from "./kakeibo/KakeiboStory";
 import { TughlaqComposition } from "./tughlaq/TughlaqStory";
 import { TughlaqThumb } from "./tughlaq/TughlaqThumb";
 import { AvatarTestComposition, ExprSheetStill } from "./avatar/AvatarTest";
+import { CryptoComposition } from "./crypto/CryptoReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => {
       <KakeiboComposition />
       <TughlaqComposition />
       <AvatarTestComposition />
+      <CryptoComposition />
       <ExprSheetStill />
       {(["chhapo", "atm", "lakh"] as const).map((v) => (
         <Still key={v} id={`TughlaqThumb-${v}`} component={TughlaqThumb} defaultProps={{ variant: v }} width={1920} height={1080} />
