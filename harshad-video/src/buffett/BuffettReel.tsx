@@ -64,9 +64,9 @@ const usd = (b: number) => (b < 0.001 ? `$${Math.round(b * 1e9).toLocaleString("
 type Rig = { hx: number; hy: number; s: number; r: number };
 const HEAD = { x: 545, y: 795 };
 const MODE: Record<string, Rig> = {
-  off: { hx: 220, hy: 1390, s: 0.32, r: 1 },
-  circle: { hx: 220, hy: 1390, s: 0.32, r: 145 },
-  hero: { hx: 540, hy: 1500, s: 0.92, r: 1900 },
+  off: { hx: 220, hy: 1410, s: 0.32, r: 1 },
+  circle: { hx: 220, hy: 1410, s: 0.32, r: 145 },
+  hero: { hx: 540, hy: 1545, s: 0.76, r: 1900 },
 };
 const RIG: [number, keyof typeof MODE][] = [[0, "off"], [T.s2 + 0.5, "circle"], [T.s7, "hero"], [T.s8, "off"]];
 const rigAt = (t: number): Rig & { circ: number; hero: number } => {
@@ -253,28 +253,28 @@ const S1: React.FC = () => {
     <AbsoluteFill>
       <NightBg cx={790} cy={560} />
       <Dust n={30} seed="hook" bokeh />
-      <Buffett src="dark" h={740} left={505} top={380} fade drift={0.07} />
+      <Buffett src="dark" h={730} left={548} top={390} fade drift={0.07} />
       <AbsoluteFill style={{ background: "linear-gradient(90deg, #070b1fcc 0%, #070b1f55 38%, transparent 60%)" }} />
       <Shake at={baad} dur={12} amp={12}>
         <div style={{ position: "absolute", left: M, top: 300, fontFamily: "Inter", fontWeight: 900, fontSize: 40, lineHeight: 1.15, color: "#fff", letterSpacing: 1, width: 470 }}>
           DUNIYA KE SABSE <span style={{ color: C.gold }}>BADE INVESTOR</span> KA
         </div>
         <div style={{ position: "absolute", left: M - 6, top: 400, scale: pulse, transformOrigin: "left center" }}>
-          <Glitch text="99%" size={250} color={C.gold} ink="#000" />
+          <Glitch text="99%" size={226} color={C.gold} ink="#000" />
         </div>
-        <div style={{ position: "absolute", left: M, top: 712, fontFamily: "Anton", fontSize: 112, lineHeight: 1, ...Sticker("#fff", 8, "#000", 3) }}>PAISA</div>
-        <div style={{ position: "absolute", left: M, top: 838, fontFamily: "Anton", fontSize: 124, lineHeight: 1, whiteSpace: "nowrap", ...Sticker(C.gold, 9, "#000", 3) }}>
-          50 KE <span style={{ color: f >= baad ? C.red : "#fff" }}>BAAD!</span>
+        <div style={{ position: "absolute", left: M, top: 670, fontFamily: "Anton", fontSize: 104, lineHeight: 1, whiteSpace: "nowrap", ...Sticker("#fff", 8, "#000", 3) }}>
+          PAISA <span style={{ color: C.gold }}>50 KE</span>
         </div>
+        <div style={{ position: "absolute", left: M, top: 800, fontFamily: "Anton", fontSize: 168, lineHeight: 1, whiteSpace: "nowrap", ...Sticker(f >= baad ? C.red : "#fff", 10, "#000", 4) }}>BAAD!</div>
         {f >= baad && (
-          <svg width={300} height={40} style={{ position: "absolute", left: M + 236, top: 975 }}>
+          <svg width={300} height={40} style={{ position: "absolute", left: M + 4, top: 985 }}>
             <path d="M5 25 Q150 5 295 22" fill="none" stroke={C.red} strokeWidth={12} strokeLinecap="round" strokeDasharray={320} strokeDashoffset={320 * (1 - interpolate(f, [baad, baad + 8], [0, 1], cl))} />
           </svg>
         )}
       </Shake>
       <Burst at={baad} x={340} y={900} color={C.gold} n={30} spread={460} />
       {/* age ruler: 0 -> 96, the gold part (50-96) is where 99% of the wealth came */}
-      <div style={{ position: "absolute", left: 0, top: 1238, width: 1080, height: 120 }}>
+      <div style={{ position: "absolute", left: 0, top: 1280, width: 1080, height: 120 }}>
         <div style={{ position: "absolute", left: R(0), width: RW, top: 40, height: 34, borderRadius: 17, background: "#ffffff22", border: "3px solid #ffffff55" }} />
         <div style={{ position: "absolute", left: R(50), width: (R(96) - R(50)) * fill, top: 40, height: 34, borderRadius: 17, background: `linear-gradient(90deg, ${C.gold2}, ${C.gold})`, boxShadow: `0 0 30px ${C.gold}aa`, border: "3px solid #000" }} />
         {[0, 11, 30, 50, 96].map((a) => (
@@ -303,7 +303,7 @@ const S2: React.FC = () => {
     <AbsoluteFill>
       <Bg tint="#f1dfbf" burst={C.gold} cy="30%" />
       <Dust n={18} seed="trib" color={C.gold2} opacity={0.7} />
-      <div style={{ position: "absolute", left: 275, top: 300, width: 530, height: 545, scale: 0.86 + 0.14 * s + f * 0.0007, rotate: `${(1 - s) * -4}deg`, opacity: Math.min(1, s * 1.5) }}>
+      <div style={{ position: "absolute", left: 306, top: 306, width: 468, height: 482, scale: 0.88 + 0.12 * s, rotate: `${(1 - s) * -4}deg`, opacity: Math.min(1, s * 1.5) }}>
         <div style={{ position: "absolute", inset: -26, borderRadius: 34, background: `linear-gradient(135deg, #ffe08a, ${C.gold2} 45%, #b46a00 70%, #ffd25c)`, border: `5px solid ${C.ink}`, boxShadow: `0 14px 0 ${C.ink}, 0 0 ${60 + glow * 40}px ${C.gold}99` }} />
         <div style={{ position: "absolute", inset: -8, borderRadius: 22, border: `4px solid ${C.ink}`, background: "#fff" }} />
         <div style={{ position: "absolute", inset: 0, borderRadius: 18, overflow: "hidden" }}>
@@ -311,16 +311,18 @@ const S2: React.FC = () => {
           <AbsoluteFill style={{ background: `linear-gradient(115deg, transparent ${20 + f * 0.9}%, #ffffff55 ${26 + f * 0.9}%, transparent ${32 + f * 0.9}%)` }} />
         </div>
       </div>
-      <Pop at={4} from={0.5} style={{ position: "absolute", left: M + 10, top: 300, rotate: "-7deg" }}>
+      <Pop at={4} from={0.5} style={{ position: "absolute", left: M - 4, top: 310, rotate: "-7deg" }}>
         <div style={{ width: 170, borderRadius: 26, overflow: "hidden", border: `5px solid ${C.ink}`, boxShadow: `0 10px 0 ${C.ink}`, background: "#fff", textAlign: "center" }}>
           <div style={{ background: C.ink, color: C.gold, fontFamily: "Anton", fontSize: 36, padding: "4px 0", letterSpacing: 4 }}>DEC</div>
           <div style={{ fontFamily: "Anton", fontSize: 110, color: C.ink, lineHeight: 1.08 }}>1</div>
         </div>
       </Pop>
-      <Pop at={n96} from={0.3} damping={9} style={{ position: "absolute", left: 690, top: 700, rotate: "6deg" }}>
-        <Chip color={C.gold} dark style={{ fontSize: 46, padding: "10px 30px" }}>96 SAAL</Chip>
-      </Pop>
-      <div style={{ position: "absolute", left: M, right: M, top: 885, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: M, right: M, top: 1030, display: "flex", justifyContent: "center" }}>
+        <Pop at={n96} from={0.3} damping={9}>
+          <Chip color={C.gold} dark style={{ fontSize: 40, padding: "6px 30px" }}>96 SAAL KI UMAR</Chip>
+        </Pop>
+      </div>
+      <div style={{ position: "absolute", left: M, right: M, top: 850, textAlign: "center" }}>
         <Pop at={fr(T.buffett) - fr(T.s2)} from={0.6}>
           <div style={{ fontFamily: "Anton", fontSize: 112, lineHeight: 1, letterSpacing: 3, ...Sticker(C.ink, 0, C.ink, 0) }}>WARREN BUFFETT</div>
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, marginTop: 14 }}>
@@ -376,7 +378,7 @@ const S4: React.FC = () => {
     t < T.a56 + 0.3
       ? interpolate(t, [T.s4, T.a56 + 0.3], [11, 56], { ...cl, easing: Easing.bezier(0.3, 0, 0.3, 1) })
       : interpolate(t, [T.rocket - 0.35, T.rocket + 0.9], [56, 96], { ...cl, easing: Easing.bezier(0.55, 0, 0.75, 0.6) });
-  const W = 780, H = 430, A0 = 10, A1 = 97, VMAX = 170;
+  const W = 780, H = 400, A0 = 10, A1 = 97, VMAX = 170;
   const X = (a: number) => ((a - A0) / (A1 - A0)) * W;
   const Y = (v: number) => H - (v / VMAX) * H;
   const pts: [number, number][] = [];
@@ -595,7 +597,7 @@ const S7: React.FC = () => {
           </div>
         </Card>
       )}
-      <Stamp at={cmt} text="COMMENT KARO!" color={C.red} rot={-5} size={74} style={{ left: 270, top: 900 }} />
+      <Stamp at={cmt} text="COMMENT KARO!" color={C.red} rot={-5} size={74} style={{ left: 270, top: 965 }} />
     </AbsoluteFill>
   );
 };
@@ -613,7 +615,7 @@ const SC: React.FC = () => {
     <AbsoluteFill>
       <Bg tint="#ffe4e6" />
       <Head lines={[["SOCHO...", C.red, 112]]} top={300} />
-      <Pop at={2} from={0.6} style={{ position: "absolute", left: 520, top: 312 }}>
+      <Pop at={2} from={0.6} style={{ position: "absolute", left: 520, top: 312, opacity: interpolate(f, [c12 + 4, c12 + 10], [1, 0], cl) }}>
         <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 34, color: C.ink, lineHeight: 1.2 }}>
           Same Buffett, same returns.
           <br />
@@ -621,7 +623,7 @@ const SC: React.FC = () => {
         </div>
       </Pop>
       {/* mini age line: 30 start -> 60 stop */}
-      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, height: 130 }}>
+      <div style={{ position: "absolute", left: 0, top: 445, width: 1080, height: 130 }}>
         <div style={{ position: "absolute", left: RX(10), width: RX(97) - RX(10), top: 56, height: 16, borderRadius: 8, background: "#0f1b3d1a" }} />
         {f >= c30 && <div style={{ position: "absolute", left: RX(30), width: RX(seg) - RX(30), top: 50, height: 28, borderRadius: 14, background: C.blue, border: `4px solid ${C.ink}` }} />}
         {f >= c30 && (
@@ -638,7 +640,7 @@ const SC: React.FC = () => {
           <div key={a} style={{ position: "absolute", left: RX(a) - 30, width: 60, top: 88, textAlign: "center", fontFamily: "Inter", fontWeight: 900, fontSize: 26, color: "#0f1b3d99" }}>{a}</div>
         ))}
       </div>
-      <Card at={4} style={{ top: 640 }} pad={30}>
+      <Card at={4} style={{ top: 600 }} pad={30}>
         <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 28, color: "#0f1b3d99", letterSpacing: 2 }}>ASLI BUFFETT · 11 se 96 tak</div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 8 }}>
           <div style={{ flex: 1, height: 64, borderRadius: 18, background: `linear-gradient(90deg, ${C.gold2}, ${C.gold})`, border: `4px solid ${C.ink}`, boxShadow: `0 0 24px ${C.gold}99` }} />
@@ -654,7 +656,7 @@ const SC: React.FC = () => {
         </div>
         <div style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 20, color: "#0f1b3d77", marginTop: 14 }}>Morgan Housel, The Psychology of Money: start 30, retire 60 = $11.9M</div>
       </Card>
-      <Stamp at={c12 + 10} text="99.99% KAM!" color={C.red} rot={-6} size={78} style={{ left: 300, top: 975 }} />
+      <Stamp at={c12 + 10} text="99.99% KAM!" color={C.red} rot={-3} size={56} style={{ left: 520, top: 304 }} />
     </AbsoluteFill>
   );
 };
@@ -828,16 +830,17 @@ const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
-  const R = rigAt(t);
   const idx = CHUNKS.findIndex((c, i) => {
     const next = CHUNKS[i + 1];
-    return t >= c[0].s - 0.05 && t < (next ? next[0].s - 0.05 : c[c.length - 1].e + 0.8);
+    /* a chunk never lingers into the next phrase/shot: gone 0.35 s after its last word */
+    const lastE = c[c.length - 1].e + 0.35;
+    return t >= c[0].s - 0.05 && t < (next ? Math.min(next[0].s - 0.05, lastE) : lastE + 0.4);
   });
   if (idx < 0 || t >= T.s8) return null;
   const chunk = CHUNKS[idx];
   const sf = (chunk[0].s - 0.05) * fps;
   const k = spring({ frame: f - sf, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } });
-  const top = interpolate(Math.min(1, R.hero), [0, 1], [1132, 1004]);
+  const top = 1145; // fixed caption band (1145-1235): no graphic is placed in it
   return (
     <div style={{ position: "absolute", left: M, right: M, top, display: "flex", justifyContent: "center", gap: 12, scale: 0.7 + 0.3 * k, opacity: Math.min(1, k * 2) }}>
       {chunk.map((w, i) => {
