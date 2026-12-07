@@ -7,9 +7,14 @@ LINES = [
 ("तीस की उम्र में? सिर्फ़ एक_million_डॉलर।", "30 ki umar mein? Sirf $1_million."),
 ("छप्पन पे, पहली बार billionaire.", "56 pe, pehli baar billionaire."),
 ("और फिर? पैसा rocket बन गया!", "Aur phir? Paisa rocket ban gaya!"),
+("क्योंकि compounding का असली जादू, आख़िरी सालों में होता है।", "Kyunki compounding ka asli jaadu, aakhri saalon mein hota hai."),
+("सोचो, अगर वो तीस पे शुरू करते, और साठ पे रुक जाते... तो सिर्फ़ बारह_million_डॉलर!", "Socho, agar woh 30 pe shuru karte, aur 60 pe ruk jaate, toh sirf $12_million!"),
 ("Secret genius नहीं था। Secret था... TIME!", "Secret genius nahi tha. Secret tha, TIME!"),
 ("चौरासी साल, compounding को कभी नहीं रोका।", "84 saal, compounding ko kabhi nahi roka."),
-("आज शुरू करो, छोटा ही सही। आप किस उम्र में शुरू कर रहे हो? Comment करो!", "Aaj shuru karo, chhota hi sahi. Aap kis umar mein shuru kar rahe ho? Comment karo!"),
+("आपके पास Buffett जैसा दिमाग़ ना हो... पर time है।", "Aapke paas Buffett jaisa dimaag na ho, par time hai."),
+("तो आज शुरू करो, छोटा ही सही, और बीच में मत रोको।", "Toh aaj shuru karo, chhota hi sahi, aur beech mein mat roko."),
+("आप किस उम्र में शुरू कर रहे हो? Comment करो!", "Aap kis umar mein shuru kar rahe ho? Comment karo!"),
+("Thank_you, Warren_Buffett.", "Thank_you, Warren_Buffett."),
 ]
 if __name__ == "__main__":
     bad = 0
