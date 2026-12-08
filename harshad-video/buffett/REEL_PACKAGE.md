@@ -48,3 +48,13 @@ Net worth figures approximate (Housel, Forbes, Bloomberg). Educational content, 
 |---|---|
 | Start at 30, retire at 60, same returns = $11.9M ("99.99% kam" vs ~$160B) | Morgan Housel, *The Psychology of Money* |
 | Last ~12 years added ~+$100B (~$60B in 2014 → ~$160B) | Forbes lists (approx.) |
+
+## SEO keywords
+**Primary:** warren buffett, warren buffett death, warren buffett passes away, warren buffett net worth, power of compounding, compounding in hindi
+**Secondary:** warren buffett 99% wealth after 50, buffett wealth by age, warren buffett investing lessons, warren buffett story in hindi, warren buffett tribute, oracle of omaha, berkshire hathaway, psychology of money, morgan housel, time in the market
+**Indian / Hinglish:** compounding kya hai, sip kab shuru kare, sip in hindi, paisa kaise badhaye, investing for beginners india, early investing benefits, long term investing hindi, mutual fund sip, financial freedom india, paise ki samajh
+**Long-tail:** warren buffett ne paisa kaise kamaya, warren buffett ka secret, 30 saal mein investing shuru kare ya nahi, compounding ka jaadu, buffett start at 30 vs 11, how buffett got rich after 50
+**On-screen / alt text:** Warren Buffett 1930-2026 tribute, 99% wealth after age 50, compounding lesson, mintwithsid
+
+**YouTube Shorts title:** Warren Buffett ka 99% Paisa 50 ke BAAD Bana 🤯 | Compounding ka Asli Secret #shorts
+**Instagram SEO line (start of caption):** Warren Buffett compounding lesson in Hindi: 99% paisa 50 ke baad
