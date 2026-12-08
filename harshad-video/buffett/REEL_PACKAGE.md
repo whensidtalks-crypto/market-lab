@@ -13,16 +13,35 @@ Voice: Gemini **Algenib** (`buffett/takes/A.mp3`), silence-tightened, atempo 1.1
 | ~$1M at 30, billionaire at 56 (1986) | Housel; Forbes |
 | Chart points (age → $): 26 $140K, 43 $34M, 47 $67M, 52 $376M, 56 $1.4B ... 96 ~$160B | Housel / Forbes lists, approx. (labelled "approx." on screen) |
 
-## Instagram caption
-Duniya ke sabse bade investor ka 99% paisa... 50 ke BAAD bana 🤯
+## Instagram caption (final, v3)
+Duniya ke sabse bade investor ka 99% paisa… 50 saal ki umar ke BAAD bana 🤯
 
-Warren Buffett (1930-2026) ne 11 saal ki umar mein pehla share khareeda. 30 pe sirf $1M. 56 pe billionaire. Aur phir... rocket 🚀
+1 December 2026 ko Warren Buffett 96 saal ki umar mein chale gaye. Peeche chhod gaye ~$160 billion… aur ek sabak 👇
+
+📍 11 saal: pehla share ($114)
+📍 30 saal: sirf $1 million
+📍 56 saal: pehli baar billionaire
+🚀 Uske baad: $160 billion
+
+Agar woh 30 pe shuru karke 60 pe ruk jaate? Sirf ~$12 million (Morgan Housel, The Psychology of Money). 99.99% kam!
+
 Secret genius nahi tha. Secret tha TIME ⏳
+84 saal tak compounding ko kabhi nahi roka.
 
-Aap kis umar mein shuru kar rahe ho? 👇 Comment karo!
+Aapke paas Buffett jaisa dimaag na ho, par time hai.
+Aaj shuru karo, chhota hi sahi, aur beech mein mat roko.
 
-#warrenbuffett #compounding #investing #sip #personalfinance #mintwithsid #paisa #stockmarketindia
-_Educational, not investment advice. Net worth figures approximate._
+💬 Aap kis umar mein shuru kar rahe ho? 18-25 / 25-35 / 35+ … comment karo!
+📌 Save karo, aur us dost ko bhejo jo kehta hai "abhi time hai" 😉
+
+Thank you, Warren Buffett 🙏 (1930–2026)
+
+Net worth figures approximate (Housel, Forbes, Bloomberg). Educational content, not investment advice.
+
+#warrenbuffett #compounding #investing #sip #personalfinance #moneylessons #financialfreedom #stockmarketindia #investingforbeginners #mintwithsid
+
+**First comment (pin it):** Aap kis umar mein shuru kar rahe ho? 👇
+**Cover text:** 99% PAISA 50 KE BAAD!
 
 ## v2 additions
 | On screen | Source |
