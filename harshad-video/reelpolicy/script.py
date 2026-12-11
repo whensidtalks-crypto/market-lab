@@ -4,8 +4,8 @@ SPK = {"U": ("Charon", "a loud, dramatic, pushy Indian uncle (55) who is sure he
        "R": ("Puck", "a sharp, quick-witted Indian guy of 30 shutting down bad advice with numbers; fast and confident"),
        "S": ("Algenib", "an energetic Hinglish finance creator closing a reel; fast, punchy, smiling")}
 DIALOG = [
-("R", "Uncle, रुको! ये policy आपके तेरह_लाख खा जाएगी!", "Uncle, ruko! Ye policy aapke ₹13_lakh kha jaayegi!"),
-("U", "क्या?! अरे बीस साल में पैसा double होता है!", "Kya?! Arre 20 saal mein paisa double hota hai!"),
+("R", "Uncle, रुको! ये LIC policy आपके तेरह_लाख खा जाएगी!", "Uncle, ruko! Ye LIC policy aapke ₹13_lakh kha jaayegi!"),
+("U", "क्या?! अरे LIC है, बीस साल में पैसा double!", "Kya?! Arre LIC hai, 20 saal mein paisa double!"),
 ("R", "बीस साल में double? मतलब सालाना सिर्फ़ छह_परसेंट. FD जितना!", "20 saal mein double? Matlab saalana sirf 6%. FD jitna!"),
 ("U", "पर guarantee है! और दस_लाख का बीमा भी!", "Par guarantee hai! Aur ₹10_lakh ka bima bhi!"),
 ("R", "दस_लाख? आज के खर्चे में family दो साल भी नहीं चलेगी!", "₹10_lakh? Aaj ke kharche mein family do saal bhi nahi chalegi!"),

@@ -41,7 +41,7 @@ const POS = { U: 300, R: 785 };
 /* ---------------- full-body character ---------------- */
 type Mood = "neutral" | "smug" | "shock" | "think" | "happy" | "worried";
 const MOOD_AT: Record<"U" | "R", [number, Mood][]> = {
-  U: [[0, "smug"], [ws(0, 4), "shock"], [ws(1, 0), "smug"], [ws(2, 7), "shock"], [ws(3, 0), "smug"], [ws(4, 5), "worried"], [ws(5, 0), "smug"], [ws(6, 4), "shock"], [ws(7, 0), "think"], [ws(8, 1), "shock"], [ws(9, 0), "happy"]],
+  U: [[0, "smug"], [ws(0, 5), "shock"], [ws(1, 0), "smug"], [ws(2, 7), "shock"], [ws(3, 0), "smug"], [ws(4, 5), "worried"], [ws(5, 0), "smug"], [ws(6, 4), "shock"], [ws(7, 0), "think"], [ws(8, 1), "shock"], [ws(9, 0), "happy"]],
   R: [[0, "neutral"], [ws(1, 0), "think"], [ws(2, 0), "smug"], [ws(3, 0), "think"], [ws(4, 0), "neutral"], [ws(5, 0), "smug"], [ws(6, 0), "happy"], [ws(9, 0), "happy"]],
 };
 const moodAt = (who: "U" | "R", t: number) => [...MOOD_AT[who]].reverse().find(([s]) => t >= s)?.[1] ?? "neutral";
@@ -250,7 +250,7 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
   const w = (k: number) => fr(WORDS[Math.min(sp.w1 - 1, sp.w0 + k)].s);
   switch (sp.line) {
     case 0: {
-      const jit = (k: number) => (f >= w(5) && f < w(5) + 14 ? ((((f * 7919 + k) % 13) - 6) * 2) : 0);
+      const jit = (k: number) => (f >= w(6) && f < w(6) + 14 ? ((((f * 7919 + k) % 13) - 6) * 2) : 0);
       return (
         <Board tint="#ffecec">
           <Pop at={-8} from={1} style={{ position: "absolute", left: 50, top: 60, rotate: "-7deg" }}>
@@ -265,13 +265,13 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
           <Pop at={-8} from={1} style={{ position: "absolute", left: 400, top: 50, rotate: "5deg" }}>
             <div style={{ whiteSpace: "nowrap", fontFamily: "Anton", fontSize: 110, color: "#fff", background: C.red, padding: "0 34px", borderRadius: 22, border: `7px solid ${C.ink}`, boxShadow: `0 10px 0 ${C.ink}` }}>RUKO! ✋</div>
           </Pop>
-          {f >= w(4) && (
-            <Pop at={w(4)} from={0.2} damping={8} style={{ position: "absolute", left: 350, top: 230, translate: `${jit(1)}px ${jit(2)}px` }}>
+          {f >= w(5) && (
+            <Pop at={w(5)} from={0.2} damping={8} style={{ position: "absolute", left: 350, top: 230, translate: `${jit(1)}px ${jit(2)}px` }}>
               <Big c={C.red} size={140}>-₹13 LAKH</Big>
               <Big c={C.ink} size={70} style={{ color: "#fff" }}>KHA JAAYEGI! 😱</Big>
             </Pop>
           )}
-          <Burst at={w(5)} x={640} y={320} color={C.red} n={22} spread={360} />
+          <Burst at={w(6)} x={640} y={320} color={C.red} n={22} spread={360} />
           <Foot>vs Term + SIP of the same ₹50,000/yr for 20 yrs (SIP at an assumed 12%).</Foot>
         </Board>
       );
@@ -281,8 +281,8 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
         <Board tint="#fff7e8">
           <Sparkles n={10} seed="c1" />
           <Pop at={a} from={0.5} style={{ position: "absolute", left: 70, top: 80, rotate: "-5deg" }}><Bond w={280} stamp={1} /></Pop>
-          {f >= w(2) && <Pop at={w(2)} from={0.4} style={{ position: "absolute", left: 440, top: 110 }}><Chip color={C.ink} style={{ color: C.gold, fontSize: 44 }}>⏳ 20 SAAL MEIN</Chip></Pop>}
-          {f >= w(6) && <Pop at={w(6)} from={0.3} damping={8} style={{ position: "absolute", left: 420, top: 230 }}><Big c={C.green} size={150}>DOUBLE!</Big><Big c={C.green} size={100}>🤑 ₹20 L</Big></Pop>}
+          {f >= w(4) && <Pop at={w(4)} from={0.4} style={{ position: "absolute", left: 440, top: 110 }}><Chip color={C.ink} style={{ color: C.gold, fontSize: 44 }}>⏳ 20 SAAL MEIN</Chip></Pop>}
+          {f >= w(8) && <Pop at={w(8)} from={0.3} damping={8} style={{ position: "absolute", left: 420, top: 230 }}><Big c={C.green} size={150}>DOUBLE!</Big><Big c={C.green} size={100}>🤑 ₹20 L</Big></Pop>}
         </Board>
       );
     case 2: {
@@ -524,7 +524,7 @@ type Cue = [number, string, number];
 const CUES: Cue[] = [
   [0, "sip/braam", 0.5], [0.05, "sfx/stamp", 0.5], [0.15, "sfx/glitch", 0.35],
   ...SP.slice(1).map((sp): Cue => [sp.s - 0.1, "sfx/whoosh", 0.22]),
-  [ws(0, 4), "sfx/impact", 0.55], [ws(0, 5), "sfx/cash", 0.4], [ws(1, 6), "sfx/cash", 0.4], [ws(2, 7), "sfx/impact", 0.5], [ws(2, 8), "sfx/stamp", 0.5],
+  [ws(0, 5), "sfx/impact", 0.55], [ws(0, 6), "sfx/cash", 0.4], [ws(1, 8), "sfx/cash", 0.4], [ws(2, 7), "sfx/impact", 0.5], [ws(2, 8), "sfx/stamp", 0.5],
   [ws(3, 1), "sfx/pop", 0.4], [ws(3, 4), "sip/shimmer", 0.35], [ws(4, 0), "sfx/glitch", 0.35], [ws(4, 6), "sip/heartbeat", 0.4], [ws(5, 0), "sfx/pop", 0.4],
   [ws(6, 2), "sfx/pop", 0.4], [ws(6, 4), "sip/shimmer", 0.45], [ws(6, 4), "sfx/impact", 0.4], [ws(6, 7), "sfx/pop", 0.4], [ws(7, 0), "sip/counter", 0.35],
   [ws(8, 1), "sfx/cash", 0.45], [ws(8, 4), "sfx/stamp", 0.5], [ws(8, 4), "sip/shimmer", 0.35], [ws(9, 2), "sfx/stamp", 0.45], [ws(9, 3), "sfx/crowd", 0.25],

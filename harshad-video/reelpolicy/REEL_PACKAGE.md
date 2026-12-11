@@ -3,7 +3,7 @@
 **Format:** 9:16 · 36 s · composition `PolicyReel` → `out/policy-reel.mp4`, cover `out/policy-reel-cover.jpg`
 
 ## Hook (first 2 s)
-Rohan: "Uncle, RUKO! Ye policy aapke ₹13 lakh kha jaayegi!" (policy crossed out, -₹13 LAKH slams in)
+Rohan: "Uncle, RUKO! Ye LIC policy aapke ₹13 lakh kha jaayegi!" (policy crossed out, -₹13 LAKH slams in)
 
 ## Title options
 1. Uncle ki LIC policy ₹13 lakh kha jaayegi! 😱
@@ -11,9 +11,9 @@ Rohan: "Uncle, RUKO! Ye policy aapke ₹13 lakh kha jaayegi!" (policy crossed ou
 3. LIC vs Term + SIP: 10x zyada bima!
 
 ## Caption (Instagram / YouTube Shorts)
-"Uncle, RUKO! Ye policy aapke ₹13 lakh kha jaayegi!" 😱
+"Uncle, RUKO! Ye LIC policy aapke ₹13 lakh kha jaayegi!" 😱
 
-Uncle: "20 saal mein paisa double!" 🤑
+Uncle: "Arre LIC hai, 20 saal mein paisa double!" 🤑
 Rohan: "Matlab saalana sirf ~6%. FD jitna!" 😅
 
 Same ₹50,000 a year:
