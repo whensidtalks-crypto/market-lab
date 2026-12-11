@@ -8,6 +8,7 @@ MASTER = ("aresample=48000:resampler=soxr,highpass=f=80,equalizer=f=250:t=q:w=1.
           "equalizer=f=3500:t=q:w=1.0:g=3.5,highshelf=f=8000:g=3,"
           "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,atempo=1.07,loudnorm=I=-16:TP=-1.5")
 import os
+SYS = os.environ.get("TTS_SYS") == "1"
 STYLE = os.environ.get("TTS_STYLE", "Say in an energetic, warm Hinglish storytelling tone: ")
 
 def call(model, body):
@@ -35,19 +36,30 @@ if __name__ == "__main__":
     voice = sys.argv[3] if len(sys.argv) > 3 else "Charon"
     model = sys.argv[4] if len(sys.argv) > 4 else "gemini-3.8-flash-tts"
     text = open(tf, encoding="utf-8").read().strip()
-    r = call(model, {"contents": [{"parts": [{"text": STYLE + text}]}],
-                     "generationConfig": {"responseModalities": ["AUDIO"],
-                                          "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
-    pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     raw = out + ".raw.mp3"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
-                    "-b:a", "192k", raw], input=pcm, check=True)
-    # some voices speak the style tag aloud: detect and trim it
-    tr = transcribe(raw)
+    head = out + ".head.mp3"
+    LEAK = ("say in", "say ", "see in", "tone", "energetic", "punchy", "storytelling", "story telling", "hinglish", "director", "transcript", "viral", "style")
     ss = 0.0
-    if tr.lower().lstrip().startswith(("say in", "say ", "see in")) or "storytelling tone" in tr.lower()[:90] or "story telling tone" in tr.lower()[:90]:
-        ss = max(0.0, lead_silence_end(raw) - 0.15)
-        print(f"style tag was spoken, trimming first {ss:.2f}s")
+    for attempt in range(4):
+        body = {"contents": [{"parts": [{"text": text if SYS else STYLE + text}]}]}
+        if SYS:  # style as a system instruction, so it is never read out
+            body["systemInstruction"] = {"parts": [{"text": STYLE}]}
+        r = call(model, {**body,
+                         "generationConfig": {"responseModalities": ["AUDIO"],
+                                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
+        pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
+                        "-b:a", "192k", raw], input=pcm, check=True)
+        # some voices speak the style tag aloud. A whole-file transcript can skip it, so check only the first seconds.
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-t", "7", "-i", raw, head], check=True)
+        tr = transcribe(head).lower() + " | " + transcribe(raw).lower()[:140]
+        print(f"head[{attempt}]:", tr[:120])
+        if not any(k in tr for k in LEAK):
+            break
+        print("style tag was spoken, regenerating")
+    else:
+        sys.exit("style tag kept leaking; not saving")
+    subprocess.run(["rm", "-f", head])
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss}", "-i", raw, "-af", MASTER,
                     "-ar", "48000", "-b:a", "192k", out], check=True)
     subprocess.run(["rm", "-f", raw])

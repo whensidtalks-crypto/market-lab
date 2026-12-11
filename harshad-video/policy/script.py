@@ -1,9 +1,10 @@
 # ~2 min long-form (16:9): "Aapki LIC policy aapko kitna de rahi hai?" Endowment vs term + SIP, told through Rohan.
 # Devanagari for TTS, roman for captions; tokens align 1:1, "_" glues words. PARTS splits TTS calls.
 LINES = [
-("दस_लाख भरे, बीस साल तक... और मिले सिर्फ़ बीस_लाख?", "₹10_lakh bhare, 20 saal tak... aur mile sirf ₹20_lakh?"),
-("और घर वाले कहते हैं... 'पैसा double हो गया!'", "Aur ghar waale kehte hain, 'paisa double ho gaya!'"),
-("रुको। ये double नहीं है... ये है सालाना सिर्फ़ छह_परसेंट।", "Ruko. Ye double nahi hai. Ye hai saalana sirf 6%."),
+("रुको! ये कागज़ आपके घर की अलमारी में भी पड़ा होगा।", "Ruko! Ye kaagaz aapke ghar ki almaari mein bhi pada hoga."),
+("और ये चुपचाप आपके तेरह_लाख तक खा रहा है!", "Aur ye chupchaap aapke ₹13_lakh tak kha raha hai!"),
+("घर वाले कहते हैं, 'पैसा double हो जाएगा!'", "Ghar waale kehte hain, 'paisa double ho jaayega!'"),
+("हाँ, double होता है... पर बीस साल में। यानी सालाना सिर्फ़ छह_परसेंट!", "Haan, double hota hai... par 20 saal mein. Yaani saalana sirf 6%!"),
 ("मिलो Rohan से। तीस साल का, पहली नौकरी।", "Milo Rohan se. 30 saal ka, pehli naukri."),
 ("Uncle आए और बोले, बेटा, एक policy ले लो। बीमा भी, बचत भी!", "Uncle aaye aur bole, beta, ek policy le lo. Bima bhi, bachat bhi!"),
 ("Premium? पचास_हज़ार हर साल, बीस साल तक।", "Premium? ₹50,000 har saal, 20 saal tak."),
@@ -18,7 +19,7 @@ LINES = [
 ("बचे चालीस_हज़ार... यानी हर महीने तीन_हज़ार_तीन_सौ_तैंतीस, एक index_fund SIP में।", "Bache ₹40,000, yaani har mahine ₹3,333, ek index_fund SIP mein."),
 ("बीस साल बाद, बारह_परसेंट return पे, तैंतीस_लाख। दस_परसेंट पे भी, पच्चीस_लाख!", "20 saal baad, 12% return pe, ₹33_lakh. 10% pe bhi, ₹25_lakh!"),
 ("और बीमा? दस_लाख नहीं, पूरे एक_करोड़! दस गुना!", "Aur bima? ₹10_lakh nahi, poore ₹1_crore! Das guna!"),
-("वही पचास_हज़ार। ज़्यादा पैसा, और दस गुना सुरक्षा।", "Wahi ₹50,000. Zyada paisa, aur das guna suraksha."),
+("वही पचास_हज़ार। तेरह_लाख तक ज़्यादा पैसा, और दस गुना सुरक्षा।", "Wahi ₹50,000. ₹13_lakh tak zyada paisa, aur das guna suraksha."),
 ("हाँ, endowment में guarantee है, और SIP में market का risk है।", "Haan, endowment mein guarantee hai, aur SIP mein market ka risk hai."),
 ("पर बीस साल जैसे लंबे time में, equity ने अक्सर FD को पीछे छोड़ा है।", "Par 20 saal jaise lambe time mein, equity ne aksar FD ko peeche chhoda hai."),
 ("और एक कड़वा सच: तीन में से एक से ज़्यादा policies, पाँच साल भी नहीं चलतीं।", "Aur ek kadwa sach: 3 mein se 1 se zyada policies, 5 saal bhi nahi chaltin."),
@@ -28,7 +29,7 @@ LINES = [
 ("और हाँ, पुरानी policy बंद करने से पहले, calculation करो, या advisor से पूछो।", "Aur haan, purani policy band karne se pehle, calculation karo, ya advisor se poochho."),
 ("आपके घर में कितनी policies हैं? Comment में बताओ, और ये video पापा को ज़रूर भेजो!", "Aapke ghar mein kitni policies hain? Comment mein batao, aur ye video papa ko zaroor bhejo!"),
 ]
-PARTS = [(0, 9), (9, 18), (18, 26)]  # line ranges per TTS call
+PARTS = [(0, 10), (10, 19), (19, 27)]  # line ranges per TTS call
 if __name__ == "__main__":
     bad = 0
     for d, r in LINES:

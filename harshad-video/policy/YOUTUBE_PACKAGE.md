@@ -1,4 +1,4 @@
-# Aapki LIC policy aapko kitna de rahi hai? (Long-form, ~1:55, 16:9)
+# Aapki LIC policy aapko kitna de rahi hai? (Long-form, ~1:43, 16:9)
 
 Video: `out/policy-story.mp4` · Thumbnail: `out/policy-thumb.jpg` · Composition: `PolicyStory` (`src/policy/PolicyStory.tsx`)
 
@@ -6,6 +6,7 @@ Video: `out/policy-story.mp4` · Thumbnail: `out/policy-thumb.jpg` · Compositio
 
 | Claim in video | Basis |
 |---|---|
+| Hook: "chupchaap ₹13 lakh tak kha raha hai" | Same ₹50k/yr as ₹1 Cr term (~₹10k) + ₹3,333/month SIP: ~₹33 L at an assumed 12% vs ~₹20 L maturity = ₹13 L gap (₹5 L at 10%). On-screen footnote says it is vs term + SIP at assumed 12%. |
 | ₹50,000/yr × 20 yrs → ~₹20 L ≈ 6% a year | Our IRR math: maturity ₹17.8 L / 19 L / 20 L / 21.5 L → 5.2% / 5.8% / 6.2% / 6.8%. Framed as an illustration. |
 | Typical endowment return ~4–6% | PrimeInvestor (3.6–4.9% on sample plans), Zerodha Varsity, Policybazaar/Business Standard explainers |
 | Bonus ~₹45–50 per ₹1,000 SA a year | LIC New Endowment declared bonus ₹39/1,000 (16–20 yr, 2021 valuation); recent years quoted higher. On-screen note says bonuses vary. |
@@ -18,12 +19,13 @@ Video: `out/policy-story.mp4` · Thumbnail: `out/policy-thumb.jpg` · Compositio
 Fair-balance lines in the script: endowment has a guarantee; SIP has market risk; equity has *often* beaten FD over long periods (not always). Last advice: don't surrender in a hurry; calculate first or ask an advisor.
 
 ## Title options
-1. Aapki LIC Policy Sirf ~6% De Rahi Hai? 😳 Term + SIP vs Endowment
-2. ₹10 Lakh Bhare, ₹20 Lakh Mile… Ye Double Nahi Hai! | LIC Endowment Ka Sach
-3. Bima Bhi, Bachat Bhi? Endowment Policy Ke 3 Jhatke | Hindi
+1. Ye Policy Chupchaap ₹13 Lakh Kha Rahi Hai! 😳 LIC Endowment vs Term + SIP
+2. Aapki LIC Policy Sirf ~6% De Rahi Hai? 😳 Term + SIP vs Endowment
+3. ₹10 Lakh Bhare, ₹20 Lakh Mile… Ye Double Nahi Hai! | LIC Endowment Ka Sach
+4. Bima Bhi, Bachat Bhi? Endowment Policy Ke 3 Jhatke | Hindi
 
 ## Description
-₹10 lakh bhare, 20 saal tak… aur mile ₹20 lakh. Ghar waale kehte hain "paisa double ho gaya!" Par ye double nahi, sirf ~6% saalana hai.
+Ruko! Ye kaagaz aapke ghar ki almaari mein bhi pada hoga… aur chupchaap ₹13 lakh tak kha raha hai. Ghar waale kehte hain "paisa double ho jaayega!" Haan, par 20 saal mein. Yaani sirf ~6% saalana.
 
 Is video mein Rohan ki story se samjho:
 - Endowment policy ke 3 jhatke: return, mehngai, aur chhota bima cover
@@ -32,16 +34,16 @@ Is video mein Rohan ki story se samjho:
 - Purani policy hai? Surrender karne se pehle kya karein
 
 ⏱️ Chapters
-0:00 ₹10 L → ₹20 L: double?
-0:11 Rohan aur "helpful" uncle
-0:19 Policy ka hisaab
-0:28 Teen jhatke
-0:54 Raasta #2: Term + SIP
-1:13 Side-by-side
-1:21 Guarantee vs risk
-1:31 Kadwa sach: lapse & surrender
-1:38 Simple rule
-1:45 Purani policy hai?
+0:00 Ye kaagaz aapke ghar mein bhi hai
+0:13 Rohan aur "helpful" uncle
+0:20 Policy ka hisaab
+0:25 Teen jhatke
+0:48 Raasta #2: Term + SIP
+1:04 Side-by-side
+1:12 Guarantee vs risk
+1:19 Kadwa sach: lapse & surrender
+1:26 Simple rule
+1:31 Purani policy hai?
 
 Aapke ghar mein kitni policies hain? Comment karo 👇 aur ye video papa ko zaroor bhejo!
 

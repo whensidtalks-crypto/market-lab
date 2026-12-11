@@ -25,31 +25,31 @@ const C = {
   mint: "#e3f7ec",
 };
 const fr = (s: number) => Math.round(s * FPS);
-const END = 115.0;
+const END = 102.6;
 const TOTAL = fr(END);
 const back = Easing.bezier(0.34, 1.45, 0.64, 1);
 const X0 = 100; // left margin
 
 /* ---------- timeline (seconds in the voiceover) ---------- */
 const T = {
-  dbl: 4.52, ruko: 5.73, nahi: 6.94, saalana: 9.4, six: 10.74,
-  s2: 11.4, uncle: 14.59, bima: 17.74,
-  s3: 19.2, prem: 20.01, x20: 21.23, cover: 22.71, mat: 26.75,
-  s4: 27.8, teen: 32.14,
-  s5: 33.3, j1: 35.07, six2: 37.81, fd: 39.34,
-  s6: 40.4, inf20: 43.62, inf6: 45.16,
-  s7: 46.6, fam: 50.12, ghar: 52.29,
-  s8: 54.05, crore: 57.26, tprem: 59.75, t10k: 61.16,
-  s9: 62.5, m3333: 64.79, r12: 68.3, l33: 69.49, r10: 70.8, l25: 72.45,
-  s10: 72.95, cov10: 74.32, cr1: 76.33, das: 76.87, wahi: 77.9, sur: 80.6,
-  s11: 80.85, guar: 82.14, risk: 85.55, eq: 88.92,
-  s12: 91.2, three: 92.08, five: 94.38, surr: 96.15,
-  s13: 97.95, ins: 98.97, inv: 100.85, term: 102.99, sip: 104.03,
-  s14: 104.7, calc: 106.99, adv: 108.07,
-  s15: 109.15, cmt: 110.78, papa: 112.32,
+  kaagaz: 1.0, almaari: 2.14, hB: 3.4, chup: 4.0, l13: 4.59, kha: 5.3, hC: 5.85, dbl: 7.2, hD: 7.9, par: 9.6, y20: 9.94, six: 12.35,
+  s2: 13.4, age: 14.5, job: 15.34, uncle: 15.9, bima: 18.94,
+  s3: 19.95, prem: 20.73, x20: 22.05, cover: 23.1, mat: 24.63,
+  s4: 25.0, teen: 28.67,
+  s5: 29.5, j1: 32.24, six2: 34.66, fd: 35.66,
+  s6: 37.0, inf20: 39.89, inf6: 40.97,
+  s7: 42.0, fam: 45.37, ghar: 47.12,
+  s8: 48.3, crore: 50.56, tprem: 52.0, t10k: 53.12,
+  s9: 53.75, m3333: 56.4, r12: 60.2, l33: 61.31, r10: 62.09, l25: 63.41,
+  s10: 64.3, cov10: 65.34, cr1: 66.0, das: 66.47, wahi: 67.53, sur: 68.54,
+  s11: 71.8, guar: 72.96, risk: 74.69, eq: 76.96,
+  s12: 79.15, three: 80.1, five: 82.37, surr: 84.0,
+  s13: 85.55, ins: 86.68, inv: 88.28, term: 90.02, sip: 90.91,
+  s14: 91.45, calc: 93.84, adv: 95.22,
+  s15: 95.75, cmt: 97.47, papa: 99.15,
 };
 const CUTS = [T.s2, T.s3, T.s4, T.s5, T.s6, T.s7, T.s8, T.s9, T.s10, T.s11, T.s12, T.s13, T.s14, T.s15];
-const HITS = [0, T.dbl, T.ruko, T.six, T.prem, T.cover, T.mat, T.teen, T.six2, T.fd, T.inf6, T.ghar, T.crore, T.t10k, T.m3333, T.l33, T.cr1, T.das, T.guar, T.risk, T.five, T.surr, T.ins, T.term, T.sip, T.cmt];
+const HITS = [0, T.almaari, T.hB, T.l13, T.hC, T.dbl, T.hD, T.y20, T.six, T.prem, T.cover, T.mat, T.teen, T.six2, T.fd, T.inf6, T.ghar, T.crore, T.t10k, T.m3333, T.l33, T.cr1, T.das, T.guar, T.risk, T.five, T.surr, T.ins, T.term, T.sip, T.cmt];
 const punchAt = (t: number) => HITS.reduce((a, h) => a + (t >= h ? 0.035 * Math.exp(-(t - h) * 9) : 0), 0);
 
 /* ---------- Sid rig ---------- */
@@ -73,7 +73,7 @@ const rigAt = (t: number): Rig & { circ: number; side: number } => {
   return { hx: L(prev.hx, cur.hx), hy: L(prev.hy, cur.hy), s: L(prev.s, cur.s), r, circ: interpolate(r, [150, 700], [1, 0], cl), side: m === "side" ? k : 0 };
 };
 const EXPR_AT: [number, ExprName][] = [
-  [0, "raise"], [T.ruko, "skeptic"], [T.s2, "bright"], [T.s3, "neutral" as ExprName], [T.mat, "raise"], [T.s4, "serious"], [T.fd, "skeptic"], [T.s6, "concern"], [T.s7, "serious"],
+  [0, "serious"], [T.hB, "concern"], [T.hC, "bright"], [T.hD, "skeptic"], [T.s2, "bright"], [T.s3, "neutral" as ExprName], [T.mat, "raise"], [T.s4, "serious"], [T.fd, "skeptic"], [T.s6, "concern"], [T.s7, "serious"],
   [T.s8, "bright"], [T.l33, "excited"], [T.das, "excited"], [T.s11, "neutral" as ExprName], [T.s12, "concern"], [T.s13, "serious"], [T.term, "bright"], [T.s14, "raise"], [T.s15, "excited"],
 ];
 const exprAt = (_p: number, t: number) => [...EXPR_AT].reverse().find(([s]) => t >= s)?.[1];
@@ -253,43 +253,148 @@ const House: React.FC<{ w: number }> = ({ w }) => (
 );
 
 /* ================= shots ================= */
-/* S1 HOOK: 10 lakh -> 20 lakh, "double"? no: ~6% */
+/* S1 HOOK in four fast beats:
+   A "Ruko! ye kaagaz aapke ghar ki almaari mein..."  cupboard bursts open, the policy flies at camera
+   B "...chupchaap ₹13 lakh tak kha raha hai!"        the policy chomps falling notes, red counter
+   C "Ghar waale: paisa double ho jaayega!"            happy bubble, ₹10 L -> ₹20 L
+   D "Haan, double... par 20 saal mein. Sirf 6%!"     calendar races 2026 -> 2046, 6% slams in */
+const Almirah: React.FC<{ open: number; w: number }> = ({ open, w }) => (
+  <div style={{ position: "relative", width: w, height: w * 1.35, perspective: 1400 }}>
+    <div style={{ position: "absolute", inset: 0, background: "#5b3a1e", border: `8px solid ${C.ink}`, borderRadius: 18, boxShadow: `0 14px 0 ${C.ink}` }} />
+    <div style={{ position: "absolute", inset: 22, background: "radial-gradient(circle at 50% 40%, #fff6c9, #f3b54a 70%)", borderRadius: 8, border: `5px solid ${C.ink}` }} />
+    {[0, 1].map((i) => (
+      <div key={i} style={{ position: "absolute", top: 14, bottom: 14, [i ? "right" : "left"]: 14, width: (w - 28) / 2, background: "#8a5a2b", border: `6px solid ${C.ink}`, borderRadius: 10, transformOrigin: i ? "right center" : "left center", transform: `rotateY(${(i ? 1 : -1) * open * 105}deg)`, boxSizing: "border-box" }}>
+        <div style={{ position: "absolute", inset: 22, border: `5px solid #0f1b3d55`, borderRadius: 8 }} />
+        <div style={{ position: "absolute", top: "48%", [i ? "left" : "right"]: 16, width: 14, height: 56, background: C.gold, border: `4px solid ${C.ink}`, borderRadius: 7 }} />
+      </div>
+    ))}
+  </div>
+);
+const Teeth: React.FC<{ w: number; bite: number }> = ({ w, bite }) => {
+  const n = 7;
+  const tri = (y0: number, dir: number) => Array.from({ length: n }, (_, i) => { const x = (i / n) * w, x2 = ((i + 0.5) / n) * w, x3 = ((i + 1) / n) * w; return `M${x} ${y0} L${x2} ${y0 + dir * 46} L${x3} ${y0} Z`; }).join(" ");
+  return (
+    <svg width={w} height={200} style={{ position: "absolute", left: 0, top: "50%", marginTop: -100, overflow: "visible" }}>
+      <rect x={0} y={100 - 70 * bite} width={w} height={140 * bite} fill="#7a1f2b" stroke={C.ink} strokeWidth={6} />
+      <g transform={`translate(0 ${-70 * bite})`}><path d={tri(100, 1)} fill="#fff" stroke={C.ink} strokeWidth={5} /></g>
+      <g transform={`translate(0 ${70 * bite})`}><path d={tri(100, -1)} fill="#fff" stroke={C.ink} strokeWidth={5} /></g>
+    </svg>
+  );
+};
 const S1: React.FC = () => {
   const f = useCurrentFrame();
-  const dbl = fr(T.dbl), ruko = fr(T.ruko), nahi = fr(T.nahi), sal = fr(T.saalana);
-  const strike = interpolate(f, [nahi, nahi + 8], [0, 1], { ...cl, easing: ease });
+  const { fps } = useVideoConfig();
+  const B = fr(T.hB), Cc = fr(T.hC), D = fr(T.hD);
+  const beat = f < B ? 0 : f < Cc ? 1 : f < D ? 2 : 3;
+  const flash = [B, Cc, D].reduce((a, b) => a + (f >= b && f < b + 5 ? 1 - (f - b) / 5 : 0), 0);
+  if (beat === 0) {
+    const open = interpolate(f, [fr(T.almaari) - 4, fr(T.almaari) + 6], [0, 1], { ...cl, easing: back });
+    const fly = spring({ frame: f - fr(T.almaari) - 4, fps, config: { damping: 13, stiffness: 120, mass: 0.8 } });
+    return (
+      <AbsoluteFill>
+        <Bg tint="#ffe3d3" burst={C.red} cx="50%" cy="48%" />
+        <Shake at={0} dur={14} amp={22}>
+          <Stamp at={-4} text="RUKO!" rot={-8} size={170} style={{ left: 420, top: 170 }} />
+        </Shake>
+        <Pop at={2} from={0.6} style={{ position: "absolute", left: 1180, top: 160 }}><Almirah open={open} w={430} /></Pop>
+        {f >= fr(T.almaari) && (
+          <div style={{ position: "absolute", left: 1230 - 270 * fly, top: 260 - 100 * fly, scale: 0.3 + 0.7 * fly, rotate: `${(1 - fly) * 40 - 6}deg`, transformOrigin: "center", opacity: interpolate(fly, [0, 0.1], [0, 1], cl) }}>
+            <Bond w={340} />
+          </div>
+        )}
+        <Pop at={fr(T.kaagaz)} from={0.5} style={{ position: "absolute", left: 430, top: 505 }}>
+          <div style={{ fontFamily: "Anton", fontSize: 92, lineHeight: 1.02, ...Sticker(C.ink, 6, C.ink, 0) }}>
+            YE KAAGAZ<br /><span style={{ ...Sticker(C.orange, 7) }}>AAPKE GHAR</span><br />MEIN BHI HAI!
+          </div>
+        </Pop>
+        <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+      </AbsoluteFill>
+    );
+  }
+  if (beat === 1) {
+    const lf = f - B;
+    const bite = Math.abs(Math.sin(lf / 3.2)) * 0.9 + 0.1;
+    const v = interpolate(f, [fr(T.l13) - 2, fr(T.l13) + 20], [0, 13], { ...cl, easing: ease });
+    return (
+      <AbsoluteFill>
+        <Bg tint="#ffd5dc" burst={C.red} cx="27%" cy="48%" />
+        <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, transparent 45%, #ff2d5544 100%)" }} />
+        {Array.from({ length: 9 }).map((_, i) => {
+          const st = i * 5;
+          const k = interpolate(lf, [st, st + 18], [0, 1], cl);
+          if (k <= 0 || k >= 1) return null;
+          return (
+            <div key={i} style={{ position: "absolute", left: 1100 - 620 * k + Math.sin(i) * 40, top: 160 + 330 * k + (i % 3) * 30, rotate: `${i * 40 + lf * 9}deg`, scale: 1 - 0.6 * k }}>
+              <Bills w={150} n={1} />
+            </div>
+          );
+        })}
+        <div style={{ position: "absolute", left: 430, top: 250, rotate: `${Math.sin(lf / 2) * 3}deg` }}>
+          <div style={{ position: "relative" }}>
+            <Bond w={300} />
+            <Teeth w={300} bite={bite} />
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: 900, top: 190 }}>
+          <Pop at={fr(T.chup)} from={0.5}><Chip color={C.ink} style={{ color: C.gold, fontSize: 40 }}>🤫 CHUPCHAAP</Chip></Pop>
+          <Shake at={fr(T.l13)} dur={14} amp={16}>
+            <div style={{ position: "absolute", left: 0, top: 80, fontFamily: "Anton", fontSize: 250, lineHeight: 1, whiteSpace: "nowrap", ...Sticker(C.red, 14, C.ink, 6) }}>₹{Math.round(v)} LAKH</div>
+          </Shake>
+          {f >= fr(T.kha) && (
+            <Pop at={fr(T.kha)} from={0.3} damping={9} style={{ position: "absolute", left: 0, top: 360 }}>
+              <div style={{ fontFamily: "Anton", fontSize: 92, whiteSpace: "nowrap", ...Sticker("#fff", 7) }}>TAK KHA RAHA HAI!</div>
+            </Pop>
+          )}
+        </div>
+        <Note top={822}>vs ₹1 Cr term plan + ₹3,333/month SIP at an assumed 12%: ~₹33 L vs ~₹20 L after 20 years. Full maths ahead.</Note>
+        <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+      </AbsoluteFill>
+    );
+  }
+  if (beat === 2) {
+    const lf = f - Cc;
+    return (
+      <AbsoluteFill>
+        <Bg tint="#e5f8ec" burst={C.green} cx="35%" cy="50%" />
+        <Sparkles n={14} seed="dbl" />
+        <Pop at={Cc} from={0.5} style={{ position: "absolute", left: 440, top: 260 }}><House w={420} /></Pop>
+        <Pop at={Cc + 4} from={0.3} damping={9} style={{ position: "absolute", left: 900, top: 190, transformOrigin: "left bottom" }}>
+          <div style={{ position: "relative", background: "#fff", border: `6px solid ${C.ink}`, borderRadius: 40, padding: "22px 40px", boxShadow: `0 10px 0 ${C.ink}`, fontFamily: "Anton", fontSize: 92, lineHeight: 1.05, color: C.ink, whiteSpace: "nowrap" }}>
+            "PAISA <span style={{ color: C.green }}>DOUBLE</span><br />HO JAAYEGA!"
+            <div style={{ position: "absolute", left: 60, bottom: -32, width: 46, height: 46, background: "#fff", borderRight: `6px solid ${C.ink}`, borderBottom: `6px solid ${C.ink}`, rotate: "45deg" }} />
+          </div>
+        </Pop>
+        <Pop at={fr(T.dbl)} from={0.3} style={{ position: "absolute", left: 930, top: 560 }}>
+          <div style={{ fontFamily: "Anton", fontSize: 120, whiteSpace: "nowrap", ...Sticker(C.blue, 8) }}>₹10 L <span style={{ color: C.ink }}>→</span> <span style={{ ...Sticker(C.green, 8) }}>₹20 L</span> <span style={{ fontSize: 90 }}>{lf > 4 ? "🤑" : ""}</span></div>
+        </Pop>
+        <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+      </AbsoluteFill>
+    );
+  }
+  const yr = Math.round(interpolate(f, [fr(T.y20) - 4, fr(T.y20) + 26], [2026, 2046], { ...cl, easing: Easing.bezier(0.5, 0, 0.3, 1) }));
+  const six = fr(T.six) - 6;
   return (
     <AbsoluteFill>
-      <Bg tint="#ffe9dc" burst={C.orange} cx="22%" cy="48%" />
-      <Pop at={-20} from={0.6} style={{ position: "absolute", left: 160, top: 160, rotate: `${-5 + Math.sin(f / 30) * 1.5}deg` }}>
-        <Bond w={400} stamp={interpolate(f, [-8, -2], [0, 1], cl)} />
+      <Bg tint="#fff0d6" burst={f >= six ? C.orange : undefined} cx="70%" cy="50%" />
+      <Pop at={D} from={0.4} style={{ position: "absolute", left: 430, top: 170 }}>
+        <div style={{ fontFamily: "Anton", fontSize: 110, whiteSpace: "nowrap", ...Sticker(C.green, 8) }}>DOUBLE? ✓ HAAN...</div>
       </Pop>
-      <Shake at={ruko} dur={12} amp={14}>
-        <div style={{ position: "absolute", left: 720, top: 160, fontFamily: "Anton", lineHeight: 1.04 }}>
-          <div style={{ fontSize: 120, ...Sticker(C.blue, 8) }}>₹10 LAKH BHARE</div>
-          <div style={{ fontSize: 120, ...Sticker(C.green, 8) }}>₹20 LAKH MILE...</div>
+      <Pop at={fr(T.par)} from={0.4} style={{ position: "absolute", left: 440, top: 340 }}>
+        <div style={{ width: 400, background: "#fff", border: `6px solid ${C.ink}`, borderRadius: 28, boxShadow: `0 12px 0 ${C.ink}`, overflow: "hidden", textAlign: "center" }}>
+          <div style={{ background: C.red, color: "#fff", fontFamily: "Inter", fontWeight: 900, fontSize: 34, padding: 10, letterSpacing: 4, borderBottom: `6px solid ${C.ink}` }}>PAR 20 SAAL MEIN</div>
+          <div style={{ fontFamily: "Anton", fontSize: 170, color: C.ink, lineHeight: 1.15 }}>{yr}</div>
         </div>
-        {f >= dbl - 4 && (
-          <Pop at={dbl} from={0.4} style={{ position: "absolute", left: 730, top: 440, transformOrigin: "left top" }}>
-            <div style={{ position: "relative", background: f >= ruko ? "#eee" : C.gold, border: `5px solid ${C.ink}`, borderRadius: 30, padding: "16px 34px", boxShadow: `0 8px 0 ${C.ink}`, fontFamily: "Anton", fontSize: 64, color: C.ink, whiteSpace: "nowrap" }}>
-              "PAISA <span style={{ position: "relative" }}>DOUBLE
-                <svg width={250} height={70} style={{ position: "absolute", left: -10, top: 6, overflow: "visible" }}>
-                  <path d="M0 50 L240 20" stroke={C.red} strokeWidth={16} strokeLinecap="round" strokeDasharray={260} strokeDashoffset={260 * (1 - strike)} />
-                </svg>
-              </span> HO GAYA!"
-              <div style={{ position: "absolute", left: 50, bottom: -30, width: 40, height: 40, background: f >= ruko ? "#eee" : C.gold, borderRight: `5px solid ${C.ink}`, borderBottom: `5px solid ${C.ink}`, rotate: "45deg" }} />
-            </div>
+      </Pop>
+      {f >= six && (
+        <Shake at={six + 6} dur={14} amp={14}>
+          <Pop at={six} from={0.2} damping={8} style={{ position: "absolute", left: 960, top: 330 }}>
+            <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 52, color: C.ink, lineHeight: 1.05 }}>YAANI SAALANA SIRF</div>
+            <div style={{ fontFamily: "Anton", fontSize: 330, lineHeight: 0.95, ...Sticker(C.orange, 16, C.ink, 7) }}>~6%</div>
           </Pop>
-        )}
-        <Stamp at={ruko} text="RUKO!" rot={-10} size={110} style={{ left: 1480, top: 400 }} />
-      </Shake>
-      {f >= sal - 2 && (
-        <Pop at={sal} from={0.3} damping={9} style={{ position: "absolute", left: 760, top: 600, display: "flex", alignItems: "center", gap: 28 }}>
-          <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 44, color: C.ink, lineHeight: 1.1 }}>SAALANA<br />SIRF</div>
-          <div style={{ fontFamily: "Anton", fontSize: 220, lineHeight: 0.9, ...Sticker(C.orange, 12, C.ink, 5) }}>~6%</div>
-        </Pop>
+        </Shake>
       )}
-      <Burst at={fr(T.six)} x={1200} y={700} color={C.orange} n={30} spread={500} />
+      <Burst at={fr(T.six)} x={1300} y={560} color={C.orange} n={34} spread={560} />
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
 };
@@ -307,8 +412,8 @@ const S2: React.FC = () => {
       </Pop>
       <div style={{ position: "absolute", left: 420, top: 690, display: "flex", gap: 14 }}>
         <Pop at={4} from={0.3}><Chip color={C.blue}>ROHAN</Chip></Pop>
-        <Pop at={fr(12.75 - T.s2)} from={0.3}><Chip color={C.gold} dark>30 SAAL</Chip></Pop>
-        <Pop at={fr(13.54 - T.s2)} from={0.3}><Chip color={C.green}>PEHLI NAUKRI</Chip></Pop>
+        <Pop at={fr(T.age - T.s2)} from={0.3}><Chip color={C.gold} dark>30 SAAL</Chip></Pop>
+        <Pop at={fr(T.job - T.s2)} from={0.3}><Chip color={C.green}>PEHLI NAUKRI</Chip></Pop>
       </div>
       <div style={{ position: "absolute", left: 1340 + (1 - uk) * 600, top: 250, opacity: uk }}>
         <Person size={330} kind="uncle" talk={f > u && f < u + 130} />
@@ -406,7 +511,7 @@ const S5: React.FC = () => {
     <AbsoluteFill>
       <Bg tint="#fff1d6" />
       <Pop at={0} from={0.4} style={{ position: "absolute", left: 420, top: 150 }}><Chip color={C.red} style={{ fontSize: 36 }}>JHATKA #1 · RETURN</Chip></Pop>
-      <Pop at={at(T.j1)} from={0.5} style={{ position: "absolute", left: 420, top: 260 }}>
+      <Pop at={10} from={0.5} style={{ position: "absolute", left: 420, top: 260 }}>
         <div style={{ fontFamily: "Anton", fontSize: 110, lineHeight: 1.05, ...Sticker(C.blue, 7) }}>₹10 L <span style={{ color: C.ink }}>→</span> <span style={{ color: C.green }}>₹20 L</span></div>
         <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 40, color: "#0f1b3d99", marginTop: 8 }}>20 saal mein "double"</div>
       </Pop>
@@ -600,8 +705,8 @@ const S10: React.FC = () => {
       <Col left={1180} title="TERM + SIP" color={C.green} money="₹25–33 L" cover="₹1 CRORE" win a={8} />
       <Stamp at={at(T.das)} text="10x COVER!" color={C.gold} dark rot={8} size={70} style={{ left: 1360, top: 790 }} />
       {f >= at(T.wahi) && (
-        <Pop at={at(T.sur) - 20} from={0.4} style={{ position: "absolute", left: 1210, top: 160 }}>
-          <Chip color={C.green} style={{ fontSize: 30 }}>ZYADA PAISA + 10x SURAKSHA</Chip>
+        <Pop at={at(T.sur)} from={0.4} style={{ position: "absolute", left: 1210, top: 160 }}>
+          <Chip color={C.green} style={{ fontSize: 30 }}>₹13 L TAK ZYADA + 10x SURAKSHA</Chip>
         </Pop>
       )}
     </AbsoluteFill>
@@ -912,7 +1017,10 @@ const Camera: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 type Cue = [number, string, number];
 const CUES: Cue[] = [
-  [0, "sip/braam", 0.5], [0, "sfx/impact", 0.4], [T.dbl, "sfx/pop", 0.45], [T.dbl + 0.3, "sfx/crowd", 0.18], [T.ruko, "sfx/stamp", 0.6], [T.ruko, "sfx/glitch", 0.35], [T.nahi, "sfx/whoosh", 0.35], [T.saalana, "sfx/impact", 0.45], [T.six, "sfx/stamp", 0.4],
+  [0, "sip/braam", 0.55], [0, "sfx/stamp", 0.6], [0, "sfx/impact", 0.45], [T.kaagaz, "sfx/pop", 0.35], [T.almaari - 0.1, "sfx/whoosh", 0.45], [T.almaari + 0.2, "sfx/paper", 0.4],
+  [T.hB - 0.15, "sfx/whoosh", 0.4], [T.hB, "sfx/glitch", 0.4], [T.chup, "sip/heartbeat", 0.5], [T.l13, "sfx/impact", 0.55], [T.l13, "sip/counter", 0.35], [T.kha, "sfx/stamp", 0.45],
+  [T.hC - 0.15, "sfx/whoosh", 0.4], [T.hC + 0.1, "sip/shimmer", 0.35], [T.dbl, "sfx/cash", 0.45], [T.dbl + 0.2, "sfx/crowd", 0.2],
+  [T.hD - 0.15, "sfx/whoosh", 0.4], [T.hD, "sfx/glitch", 0.3], [T.par, "sfx/pop", 0.4], [T.y20, "sip/counter", 0.4], [T.six - 0.6, "sip/riser", 0.35], [T.six, "sfx/impact", 0.55], [T.six + 0.1, "sfx/stamp", 0.45],
   [T.s2 + 0.1, "sfx/pop", 0.4], [T.uncle - 0.1, "sfx/whoosh", 0.4], [T.uncle + 0.1, "sip/notif", 0.35], [T.bima, "sfx/pop", 0.4],
   [T.prem, "sfx/pop", 0.4], [T.x20, "sip/counter", 0.35], [T.cover, "sfx/pop", 0.4], [T.mat, "sip/counter", 0.35], [T.mat + 0.6, "sfx/cash", 0.4],
   [T.teen, "sfx/impact", 0.55], [T.teen + 0.13, "sfx/stamp", 0.4], [T.teen + 0.27, "sfx/stamp", 0.4],
@@ -950,7 +1058,7 @@ export const PolicyStory: React.FC = () => (
     <Audio src={staticFile("sip/score.mp3")} volume={(f) => interpolate(f, [0, 10, TOTAL - 40, TOTAL], [0, 0.1, 0.1, 0], cl)} />
     {CUES.map(([t, file, v], i) => (
       <Sequence key={`c${i}`} from={Math.max(0, fr(t))} durationInFrames={fr(4)} layout="none">
-        <Audio src={staticFile(`${file}.mp3`)} volume={v} />
+        <Audio src={staticFile(`${file}.mp3`)} volume={v * 0.8} />
       </Sequence>
     ))}
   </AbsoluteFill>
