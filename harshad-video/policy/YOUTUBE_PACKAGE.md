@@ -1,4 +1,4 @@
-# Aapki LIC policy aapko kitna de rahi hai? (Long-form, ~1:43, 16:9)
+# Aapki LIC policy aapko kitna de rahi hai? (Long-form, ~2:06, 16:9)
 
 Video: `out/policy-story.mp4` · Thumbnail: `out/policy-thumb.jpg` · Composition: `PolicyStory` (`src/policy/PolicyStory.tsx`)
 
@@ -35,15 +35,15 @@ Is video mein Rohan ki story se samjho:
 
 ⏱️ Chapters
 0:00 Ye kaagaz aapke ghar mein bhi hai
-0:13 Rohan aur "helpful" uncle
-0:20 Policy ka hisaab
-0:25 Teen jhatke
-0:48 Raasta #2: Term + SIP
-1:04 Side-by-side
-1:12 Guarantee vs risk
-1:19 Kadwa sach: lapse & surrender
-1:26 Simple rule
-1:31 Purani policy hai?
+0:17 Rohan aur "helpful" uncle
+0:25 Policy ka hisaab
+0:34 Teen jhatke
+1:01 Raasta #2: Term + SIP
+1:19 Side-by-side
+1:28 Guarantee vs risk
+1:38 Kadwa sach: lapse & surrender
+1:46 Simple rule
+1:53 Purani policy hai?
 
 Aapke ghar mein kitni policies hain? Comment karo 👇 aur ye video papa ko zaroor bhejo!
 

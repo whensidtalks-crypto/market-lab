@@ -25,28 +25,28 @@ const C = {
   mint: "#e3f7ec",
 };
 const fr = (s: number) => Math.round(s * FPS);
-const END = 102.6;
+const END = 126.0;
 const TOTAL = fr(END);
 const back = Easing.bezier(0.34, 1.45, 0.64, 1);
 const X0 = 100; // left margin
 
 /* ---------- timeline (seconds in the voiceover) ---------- */
 const T = {
-  kaagaz: 1.0, almaari: 2.14, hB: 3.4, chup: 4.0, l13: 4.59, kha: 5.3, hC: 5.85, dbl: 7.2, hD: 7.9, par: 9.6, y20: 9.94, six: 12.35,
-  s2: 13.4, age: 14.5, job: 15.34, uncle: 15.9, bima: 18.94,
-  s3: 19.95, prem: 20.73, x20: 22.05, cover: 23.1, mat: 24.63,
-  s4: 25.0, teen: 28.67,
-  s5: 29.5, j1: 32.24, six2: 34.66, fd: 35.66,
-  s6: 37.0, inf20: 39.89, inf6: 40.97,
-  s7: 42.0, fam: 45.37, ghar: 47.12,
-  s8: 48.3, crore: 50.56, tprem: 52.0, t10k: 53.12,
-  s9: 53.75, m3333: 56.4, r12: 60.2, l33: 61.31, r10: 62.09, l25: 63.41,
-  s10: 64.3, cov10: 65.34, cr1: 66.0, das: 66.47, wahi: 67.53, sur: 68.54,
-  s11: 71.8, guar: 72.96, risk: 74.69, eq: 76.96,
-  s12: 79.15, three: 80.1, five: 82.37, surr: 84.0,
-  s13: 85.55, ins: 86.68, inv: 88.28, term: 90.02, sip: 90.91,
-  s14: 91.45, calc: 93.84, adv: 95.22,
-  s15: 95.75, cmt: 97.47, papa: 99.15,
+  kaagaz: 0.98, almaari: 2.00, hB: 4.03, chup: 4.55, l13: 5.69, kha: 6.36, hC: 7.95, dbl: 9.52, hD: 10.63, par: 12.34, y20: 12.93, six: 15.70,
+  s2: 17.25, age: 18.67, job: 19.84, uncle: 20.69, bima: 23.60,
+  s3: 25.23, prem: 26.55, x20: 28.33, cover: 30.41, mat: 33.38,
+  s4: 34.57, teen: 38.43,
+  s5: 39.35, j1: 41.80, six2: 44.94, fd: 46.80,
+  s6: 47.84, inf20: 51.45, inf6: 53.11,
+  s7: 54.32, fam: 58.13, ghar: 59.91,
+  s8: 61.05, crore: 63.62, tprem: 65.40, t10k: 66.76,
+  s9: 67.62, m3333: 70.60, r12: 75.02, l33: 76.58, r10: 77.55, l25: 78.34,
+  s10: 79.46, cov10: 80.35, cr1: 81.57, das: 82.85, wahi: 83.64, sur: 85.34,
+  s11: 88.83, guar: 90.64, risk: 92.58, eq: 95.79,
+  s12: 98.26, three: 99.88, five: 102.49, surr: 104.00,
+  s13: 106.09, ins: 107.37, inv: 109.45, term: 111.82, sip: 112.88,
+  s14: 113.53, calc: 116.02, adv: 117.00,
+  s15: 117.74, cmt: 120.20, papa: 122.09,
 };
 const CUTS = [T.s2, T.s3, T.s4, T.s5, T.s6, T.s7, T.s8, T.s9, T.s10, T.s11, T.s12, T.s13, T.s14, T.s15];
 const HITS = [0, T.almaari, T.hB, T.l13, T.hC, T.dbl, T.hD, T.y20, T.six, T.prem, T.cover, T.mat, T.teen, T.six2, T.fd, T.inf6, T.ghar, T.crore, T.t10k, T.m3333, T.l33, T.cr1, T.das, T.guar, T.risk, T.five, T.surr, T.ins, T.term, T.sip, T.cmt];
@@ -1055,7 +1055,7 @@ export const PolicyStory: React.FC = () => (
     <Hud />
     <Grain opacity={0.05} />
     <Audio src={staticFile("policy/voiceover.mp3")} />
-    <Audio src={staticFile("sip/score.mp3")} volume={(f) => interpolate(f, [0, 10, TOTAL - 40, TOTAL], [0, 0.1, 0.1, 0], cl)} />
+    <Audio src={staticFile("policy/score.mp3")} volume={(f) => interpolate(f, [0, 10, TOTAL - 40, TOTAL], [0, 0.07, 0.07, 0], cl)} />
     {CUES.map(([t, file, v], i) => (
       <Sequence key={`c${i}`} from={Math.max(0, fr(t))} durationInFrames={fr(4)} layout="none">
         <Audio src={staticFile(`${file}.mp3`)} volume={v * 0.8} />
