@@ -13,7 +13,7 @@ export const PolicyReelCover: React.FC = () => (
     <Freeze frame={78}>
       <Room />
       {/* both characters, big, faces just under the headline */}
-      <div style={{ position: "absolute", left: 255 - 260, top: 1150, width: 520, height: 1080 }}><svg viewBox="0 0 400 830" width={520} height={1080} style={{ overflow: "visible" }}><foreignObject x={0} y={0} width={400} height={830} style={{ overflow: "visible" }}><Character who="U" moodO="shock" talkO={false} /></foreignObject></svg></div>
+      <div style={{ position: "absolute", left: 255 - 260, top: 1150, width: 520, height: 1080 }}><svg viewBox="0 0 400 830" width={520} height={1080} style={{ overflow: "visible" }}><foreignObject x={0} y={0} width={400} height={830} style={{ overflow: "visible" }}><Character who="U" moodO="happy" talkO={false} /></foreignObject></svg></div>
       <div style={{ position: "absolute", left: 830 - 260, top: 1150, width: 520, height: 1080 }}><svg viewBox="0 0 400 830" width={520} height={1080} style={{ overflow: "visible" }}><foreignObject x={0} y={0} width={400} height={830} style={{ overflow: "visible" }}><Character who="R" moodO="smug" talkO /></foreignObject></svg></div>
     </Freeze>
     {/* sunburst behind the headline */}
@@ -28,18 +28,26 @@ export const PolicyReelCover: React.FC = () => (
       </div>
     </div>
 
-    {/* headline */}
-    <div style={{ position: "absolute", top: 410, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 44, color: "#fff", background: C.ink, padding: "10px 30px", borderRadius: 18, rotate: "-2deg", marginBottom: 18 }}>
-        "20 SAAL MEIN PAISA <span style={{ color: C.gold }}>DOUBLE</span>!" 🤑
+    {/* headline: the setup... */}
+    <div style={{ position: "absolute", top: 405, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 46, color: "#fff", background: C.ink, padding: "12px 30px", borderRadius: 18, rotate: "-2deg", marginBottom: 22, textAlign: "center", lineHeight: 1.2 }}>
+        UNCLE MUJHE <span style={{ color: C.gold }}>LIC BECHNE</span> AAYE THE...
       </div>
-      <Line c={C.blue} size={150} rot={-2}>LIC POLICY NE</Line>
-      <Line c={C.red} size={250} rot={-2} style={{ marginTop: -6 }}>₹13 LAKH</Line>
-      <Line c="#fff" size={150} rot={-2} style={{ marginTop: -4 }}>KHA LIYE?! 😱</Line>
+      {/* ...and the twist */}
+      <Line c="#fff" size={130} rot={-2}>...AUR KHUD</Line>
+      <Line c={C.green} size={215} rot={-2} style={{ marginTop: -4 }}>TERM PLAN</Line>
+      <Line c={C.orange} size={140} rot={-2} style={{ marginTop: -2 }}>LE GAYE! 😂</Line>
     </div>
 
-    {/* punch stamp */}
-    <div style={{ position: "absolute", left: 560, top: 1500, rotate: "7deg", fontFamily: "Anton", fontSize: 76, color: C.ink, background: C.gold, padding: "4px 26px", borderRadius: 18, border: `6px solid ${C.ink}`, boxShadow: `0 10px 0 ${C.ink}`, whiteSpace: "nowrap" }}>SIRF 6%?! 😂</div>
+    {/* the form uncle walked away with */}
+    <div style={{ position: "absolute", left: 150, top: 1430, rotate: "-9deg", width: 250, background: "#fff", border: `6px solid ${C.ink}`, borderRadius: 16, boxShadow: `0 10px 0 ${C.ink}`, padding: "16px 20px", boxSizing: "border-box" }}>
+      <div style={{ fontFamily: "Anton", fontSize: 44, color: C.green, lineHeight: 1 }}>TERM PLAN</div>
+      <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 22, color: C.ink, margin: "6px 0 8px" }}>₹1 CRORE COVER</div>
+      {["Naam: Uncle 😅", "Sign: ✍️"].map((x) => <div key={x} style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 22, color: C.ink, borderBottom: "3px dashed #0f1b3d44", padding: "6px 0" }}>{x}</div>)}
+    </div>
+
+    {/* curiosity stamp */}
+    <div style={{ position: "absolute", left: 610, top: 1480, rotate: "8deg", fontFamily: "Anton", fontSize: 84, color: C.ink, background: C.gold, padding: "4px 28px", borderRadius: 18, border: `6px solid ${C.ink}`, boxShadow: `0 10px 0 ${C.ink}`, whiteSpace: "nowrap" }}>KAISE?! 👀</div>
   </AbsoluteFill>
 );
 

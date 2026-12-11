@@ -1,14 +1,15 @@
 # Reel: Uncle vs Rohan, "Policy le lo!" (LIC endowment vs Term + SIP)
 
-**Format:** 9:16 · 36 s · composition `PolicyReel` → `out/policy-reel.mp4`, cover `out/policy-reel-cover.jpg` (composition `PolicyReelCover`: "LIC POLICY NE ₹13 LAKH KHA LIYE?!")
+**Format:** 9:16 · 36 s · composition `PolicyReel` → `out/policy-reel.mp4`, cover `out/policy-reel-cover.jpg` (composition `PolicyReelCover`: "Uncle mujhe LIC bechne aaye the... aur khud TERM PLAN le gaye! 😂")
 
 ## Hook (first 2 s)
 Rohan: "Uncle, RUKO! Ye LIC policy aapke ₹13 lakh kha jaayegi!" (policy crossed out, -₹13 LAKH slams in)
 
 ## Title options
-1. Uncle ki LIC policy ₹13 lakh kha jaayegi! 😱
-2. "Policy le lo, paisa double!" 🤑 … Rohan ne pol khol di
-3. LIC vs Term + SIP: 10x zyada bima!
+1. Uncle mujhe LIC bechne aaye the… khud term plan le gaye 😂
+2. Uncle ki LIC policy ₹13 lakh kha jaayegi! 😱
+3. "Policy le lo, paisa double!" 🤑 … Rohan ne pol khol di
+4. LIC vs Term + SIP: 10x zyada bima!
 
 ## Caption (Instagram / YouTube Shorts)
 "Uncle, RUKO! Ye LIC policy aapke ₹13 lakh kha jaayegi!" 😱
