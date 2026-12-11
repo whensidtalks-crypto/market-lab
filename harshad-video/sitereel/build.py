@@ -17,11 +17,11 @@ for k, part in enumerate(PARTS):
     for x, w_ in zip(toks, wt):
         dd = d * w_ / tot
         words.append({"w": x.replace("_", " "), "s": round(c, 3), "e": round(c + dd, 3), "end": x[-1] in ".!?", "comma": x[-1] in ",:"}); c += dd
-    t += d + 0.35
+    t += d + 0.3
 args, flt = [], []
 for k, f in enumerate(files):
     args += ["-i", f]; ms = int(starts[k] * 1000); flt.append(f"[{k}]adelay={ms}|{ms}[a{k}]")
 flt.append("".join(f"[a{k}]" for k in range(len(files))) + f"amix=inputs={len(files)}:normalize=0,apad=pad_dur=1.5,loudnorm=I=-15:TP=-2[o]")
 run(["ffmpeg", "-y", *args, "-filter_complex", ";".join(flt), "-map", "[o]", "-ar", str(SR), "-b:a", "192k", "public/sitereel/voiceover.mp3"])
 json.dump(words, open("sitereel/captions_heuristic.json", "w"), indent=0)
-print("total", round(t - 0.35, 2), "s;", len(words), "words")
+print("total", round(t - 0.3, 2), "s;", len(words), "words")

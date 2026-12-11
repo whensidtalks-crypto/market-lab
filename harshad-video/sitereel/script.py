@@ -1,4 +1,4 @@
-# mintwithsid.com reel (9:16, ~35 s): story of Rohan and an ₹80 lakh flat, told through the site's ADVANCED calculators.
+# mintwithsid.com reel v2 (9:16, ~35 s, 2K): Rohan was about to book an ₹80 lakh flat; the site's ADVANCED calculators stop him, and he changes his plan.
 # Numbers come from the site's own formulas (sitereel/calc.js, run against the live site's code on 2026-12-11):
 #   Loan Eligibility (salary 80k, expenses 30k, save 20%, 9%, 20 y): bank may sanction ₹44.46 L, comfortable ₹37.79 L (EMI ₹34,000)
 #   ₹80 L flat, 20% down, 8.75%, 20 y → EMI ₹56,557 (70.7% of ₹80k)
@@ -7,14 +7,13 @@
 #   Life Insurance Need (28 → 60, ₹9.6 L/yr, 70%, goals ₹25 L, savings ₹5 L): ₹1.8 Cr extra term cover
 # Sid (Algenib) narrates. Devanagari for TTS, roman for captions; "_" glues words.
 PARTS = [
- [("रोहन की salary अस्सी_हज़ार. और दिल आ गया, अस्सी_लाख के flat पे!", "Rohan ki salary ₹80,000. Aur dil aa gaya, ₹80_lakh ke flat pe!"),
-  ("EMI? छप्पन_हज़ार महीना. Salary का सत्तर_परसेंट!", "EMI? ₹56,000 mahina. Salary ka 70%!"),
-  ("फिर उसने खोला मिंट_विद_सिड_डॉट_कॉम.", "Phir usne khola mintwithsid.com.")],
- [("Loan_Eligibility calculator बोला: bank चवालीस_लाख देगा, पर तुम्हारा budget सिर्फ़ अड़तीस_लाख!", "Loan_Eligibility calculator bola: bank ₹44_lakh dega, par tumhara budget sirf ₹38_lakh!"),
-  ("Rent_vs_Buy: पंद्रह साल rent पे रहो, बचत invest करो, तो इक्यासी_लाख ज़्यादा wealth!", "Rent_vs_Buy: 15 saal rent pe raho, bachat invest karo, toh ₹81_lakh zyada wealth!"),
-  ("Emergency_Fund: पहले साढ़े_सात महीने का cushion. Life_Insurance_Need: एक_पॉइंट_आठ_करोड़ का term cover.", "Emergency_Fund: pehle 7.5 mahine ka cushion. Life_Insurance_Need: ₹1.8_crore ka term cover.")],
- [("रोहन ने flat नहीं, सही decision लिया.", "Rohan ne flat nahi, sahi decision liya."),
-  ("आप भी try करो, बिल्कुल free: मिंट_विद_सिड_डॉट_कॉम!", "Aap bhi try karo, bilkul free: mintwithsid.com!")],
+ [("रोहन अस्सी_लाख का flat book करने ही वाला था... तभी एक calculator ने उसे रोक लिया!", "Rohan ₹80_lakh ka flat book karne hi wala tha... tabhi ek calculator ne use rok liya!"),
+  ("Salary अस्सी_हज़ार, और EMI छप्पन_हज़ार. Salary का सत्तर_परसेंट!", "Salary ₹80,000, aur EMI ₹56,000. Salary ka 70%!")],
+ [("मिंट_विद_सिड_डॉट_कॉम के Loan_Eligibility ने बोला: bank चवालीस_लाख देगा, पर budget सिर्फ़ अड़तीस_लाख!", "mintwithsid.com ke Loan_Eligibility ne bola: bank ₹44_lakh dega, par budget sirf ₹38_lakh!"),
+  ("Rent_vs_Buy: rent पे रहके invest करो, तो पंद्रह साल में इक्यासी_लाख ज़्यादा!", "Rent_vs_Buy: rent pe rehke invest karo, toh 15 saal mein ₹81_lakh zyada!")],
+ [("तो रोहन ने plan बदला: पहले emergency fund, फिर एक_पॉइंट_आठ_करोड़ का term cover.", "Toh Rohan ne plan badla: pehle emergency fund, phir ₹1.8_crore ka term cover."),
+  ("और हर महीने SIP. घर लेगा, पर अपनी शर्त पे!", "Aur har mahine SIP. Ghar lega, par apni shart pe!"),
+  ("बड़ा decision आने वाला है? पहले मिंट_विद_सिड_डॉट_कॉम पे check करो. बिल्कुल free!", "Bada decision aane wala hai? Pehle mintwithsid.com pe check karo. Bilkul free!")],
 ]
 LINES = [l for p in PARTS for l in p]
 if __name__ == "__main__":
