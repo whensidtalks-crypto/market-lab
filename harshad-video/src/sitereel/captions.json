@@ -1,0 +1,499 @@
+[
+{
+"w": "Rohan",
+"s": 0.2,
+"e": 0.72,
+"end": false,
+"comma": false
+},
+{
+"w": "ki",
+"s": 0.72,
+"e": 1.14,
+"end": false,
+"comma": false
+},
+{
+"w": "salary",
+"s": 1.15,
+"e": 1.23,
+"end": false,
+"comma": false
+},
+{
+"w": "₹80,000.",
+"s": 1.25,
+"e": 1.924,
+"end": true,
+"comma": false
+},
+{
+"w": "Aur",
+"s": 1.95,
+"e": 2.272,
+"end": false,
+"comma": false
+},
+{
+"w": "dil",
+"s": 2.29,
+"e": 2.47,
+"end": false,
+"comma": false
+},
+{
+"w": "aa",
+"s": 2.57,
+"e": 2.65,
+"end": false,
+"comma": false
+},
+{
+"w": "gaya,",
+"s": 2.67,
+"e": 2.852,
+"end": false,
+"comma": true
+},
+{
+"w": "₹80 lakh",
+"s": 2.86,
+"e": 3.44,
+"end": false,
+"comma": false
+},
+{
+"w": "ke",
+"s": 3.44,
+"e": 3.57,
+"end": false,
+"comma": false
+},
+{
+"w": "flat",
+"s": 3.59,
+"e": 3.83,
+"end": false,
+"comma": false
+},
+{
+"w": "pe!",
+"s": 3.83,
+"e": 4.024,
+"end": true,
+"comma": false
+},
+{
+"w": "EMI?",
+"s": 4.214,
+"e": 4.876,
+"end": true,
+"comma": false
+},
+{
+"w": "₹56,000",
+"s": 5.196,
+"e": 5.83,
+"end": false,
+"comma": false
+},
+{
+"w": "mahina.",
+"s": 5.87,
+"e": 6.256,
+"end": true,
+"comma": false
+},
+{
+"w": "Salary",
+"s": 6.3,
+"e": 6.81,
+"end": false,
+"comma": false
+},
+{
+"w": "ka",
+"s": 6.81,
+"e": 7.07,
+"end": false,
+"comma": false
+},
+{
+"w": "70%!",
+"s": 7.07,
+"e": 8.118,
+"end": true,
+"comma": false
+},
+{
+"w": "Phir",
+"s": 8.14,
+"e": 8.476,
+"end": false,
+"comma": false
+},
+{
+"w": "usne",
+"s": 8.49,
+"e": 8.89,
+"end": false,
+"comma": false
+},
+{
+"w": "khola",
+"s": 8.9,
+"e": 9.22,
+"end": false,
+"comma": false
+},
+{
+"w": "mintwithsid.com.",
+"s": 9.22,
+"e": 10.402,
+"end": true,
+"comma": false
+},
+{
+"w": "Loan Eligibility",
+"s": 10.752,
+"e": 11.638,
+"end": false,
+"comma": false
+},
+{
+"w": "calculator",
+"s": 11.73,
+"e": 11.91,
+"end": false,
+"comma": false
+},
+{
+"w": "bola:",
+"s": 11.91,
+"e": 12.44,
+"end": false,
+"comma": true
+},
+{
+"w": "bank",
+"s": 12.44,
+"e": 12.94,
+"end": false,
+"comma": false
+},
+{
+"w": "₹44 lakh",
+"s": 12.94,
+"e": 13.53,
+"end": false,
+"comma": false
+},
+{
+"w": "dega,",
+"s": 13.552,
+"e": 13.828,
+"end": false,
+"comma": true
+},
+{
+"w": "par",
+"s": 13.92,
+"e": 14.148,
+"end": false,
+"comma": false
+},
+{
+"w": "tumhara",
+"s": 14.2,
+"e": 14.512,
+"end": false,
+"comma": false
+},
+{
+"w": "budget",
+"s": 14.59,
+"e": 14.712,
+"end": false,
+"comma": false
+},
+{
+"w": "sirf",
+"s": 14.77,
+"e": 14.872,
+"end": false,
+"comma": false
+},
+{
+"w": "₹38 lakh!",
+"s": 14.88,
+"e": 15.518,
+"end": true,
+"comma": false
+},
+{
+"w": "Rent vs Buy:",
+"s": 15.55,
+"e": 16.128,
+"end": false,
+"comma": true
+},
+{
+"w": "15",
+"s": 16.19,
+"e": 16.652,
+"end": false,
+"comma": false
+},
+{
+"w": "saal",
+"s": 16.66,
+"e": 17.01,
+"end": false,
+"comma": false
+},
+{
+"w": "rent",
+"s": 17.01,
+"e": 17.402,
+"end": false,
+"comma": false
+},
+{
+"w": "pe",
+"s": 17.42,
+"e": 17.5,
+"end": false,
+"comma": false
+},
+{
+"w": "raho,",
+"s": 17.52,
+"e": 17.74,
+"end": false,
+"comma": true
+},
+{
+"w": "bachat",
+"s": 17.74,
+"e": 17.99,
+"end": false,
+"comma": false
+},
+{
+"w": "invest",
+"s": 17.99,
+"e": 18.33,
+"end": false,
+"comma": false
+},
+{
+"w": "karo,",
+"s": 18.33,
+"e": 18.882,
+"end": false,
+"comma": true
+},
+{
+"w": "toh",
+"s": 19.05,
+"e": 19.41,
+"end": false,
+"comma": false
+},
+{
+"w": "₹81 lakh",
+"s": 19.41,
+"e": 20.154,
+"end": false,
+"comma": false
+},
+{
+"w": "zyada",
+"s": 20.23,
+"e": 20.68,
+"end": false,
+"comma": false
+},
+{
+"w": "wealth!",
+"s": 20.73,
+"e": 21.152,
+"end": true,
+"comma": false
+},
+{
+"w": "Emergency Fund:",
+"s": 21.16,
+"e": 21.862,
+"end": false,
+"comma": true
+},
+{
+"w": "pehle",
+"s": 22.05,
+"e": 22.288,
+"end": false,
+"comma": false
+},
+{
+"w": "7.5",
+"s": 22.33,
+"e": 22.99,
+"end": false,
+"comma": false
+},
+{
+"w": "mahine",
+"s": 22.99,
+"e": 23.49,
+"end": false,
+"comma": false
+},
+{
+"w": "ka",
+"s": 23.5,
+"e": 23.702,
+"end": false,
+"comma": false
+},
+{
+"w": "cushion.",
+"s": 23.76,
+"e": 24.202,
+"end": true,
+"comma": false
+},
+{
+"w": "Life Insurance Need:",
+"s": 24.21,
+"e": 24.514,
+"end": false,
+"comma": true
+},
+{
+"w": "₹1.8 crore",
+"s": 24.62,
+"e": 25.41,
+"end": false,
+"comma": false
+},
+{
+"w": "ka",
+"s": 25.41,
+"e": 25.68,
+"end": false,
+"comma": false
+},
+{
+"w": "term",
+"s": 25.68,
+"e": 26.002,
+"end": false,
+"comma": false
+},
+{
+"w": "cover.",
+"s": 26.012,
+"e": 26.092,
+"end": true,
+"comma": false
+},
+{
+"w": "Rohan",
+"s": 26.42,
+"e": 26.924,
+"end": false,
+"comma": false
+},
+{
+"w": "ne",
+"s": 26.97,
+"e": 27.056,
+"end": false,
+"comma": false
+},
+{
+"w": "flat",
+"s": 27.096,
+"e": 27.33,
+"end": false,
+"comma": false
+},
+{
+"w": "nahi,",
+"s": 27.33,
+"e": 27.802,
+"end": false,
+"comma": true
+},
+{
+"w": "sahi",
+"s": 27.982,
+"e": 28.402,
+"end": false,
+"comma": false
+},
+{
+"w": "decision",
+"s": 28.442,
+"e": 28.992,
+"end": false,
+"comma": false
+},
+{
+"w": "liya.",
+"s": 29.032,
+"e": 29.396,
+"end": true,
+"comma": false
+},
+{
+"w": "Aap",
+"s": 29.49,
+"e": 29.804,
+"end": false,
+"comma": false
+},
+{
+"w": "bhi",
+"s": 29.81,
+"e": 30.214,
+"end": false,
+"comma": false
+},
+{
+"w": "try",
+"s": 30.27,
+"e": 30.612,
+"end": false,
+"comma": false
+},
+{
+"w": "karo,",
+"s": 30.64,
+"e": 30.932,
+"end": false,
+"comma": true
+},
+{
+"w": "bilkul",
+"s": 31.08,
+"e": 31.16,
+"end": false,
+"comma": false
+},
+{
+"w": "free:",
+"s": 31.18,
+"e": 31.51,
+"end": false,
+"comma": true
+},
+{
+"w": "mintwithsid.com!",
+"s": 31.51,
+"e": 32.73,
+"end": true,
+"comma": false
+}
+]

@@ -17,6 +17,7 @@ import { BuffettComposition } from "./buffett/BuffettReel";
 import { PolicyComposition } from "./policy/PolicyStory";
 import { PolicyReelComposition } from "./reelpolicy/PolicyReel";
 import { PolicyReelCoverComposition } from "./reelpolicy/PolicyReelCover";
+import { SiteReelComposition } from "./sitereel/SiteReel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -33,6 +34,7 @@ export const RemotionRoot: React.FC = () => {
       <PolicyComposition />
       <PolicyReelComposition />
       <PolicyReelCoverComposition />
+      <SiteReelComposition />
       <ExprSheetStill />
       {(["chhapo", "atm", "lakh"] as const).map((v) => (
         <Still key={v} id={`TughlaqThumb-${v}`} component={TughlaqThumb} defaultProps={{ variant: v }} width={1920} height={1080} />
