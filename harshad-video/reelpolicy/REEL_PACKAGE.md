@@ -1,27 +1,32 @@
 # Reel: Uncle vs Rohan, "Policy le lo!" (LIC endowment vs Term + SIP)
 
-**Format:** 9:16 · ~80 s · composition `PolicyReel` → `out/policy-reel.mp4`, cover `out/policy-reel-cover.jpg`
+**Format:** 9:16 · 36 s · composition `PolicyReel` → `out/policy-reel.mp4`, cover `out/policy-reel-cover.jpg`
 
-## On-screen hook / title options
-1. "20 saal mein paisa DOUBLE!" 🤑 … sach mein?
-2. Uncle ne policy bechi, Rohan ne calculation dikhayi 😅
-3. LIC policy vs Term + SIP: 10x zyada bima!
+## Hook (first 2 s)
+Rohan: "Uncle, RUKO! Ye policy aapke ₹13 lakh kha jaayegi!" (policy crossed out, -₹13 LAKH slams in)
+
+## Title options
+1. Uncle ki LIC policy ₹13 lakh kha jaayegi! 😱
+2. "Policy le lo, paisa double!" 🤑 … Rohan ne pol khol di
+3. LIC vs Term + SIP: 10x zyada bima!
 
 ## Caption (Instagram / YouTube Shorts)
-Uncle: "Beta, policy le lo! 20 saal mein paisa double!" 🤑
-Rohan: "Double matlab saalana sirf ~6%, uncle… FD jitna!" 😅
+"Uncle, RUKO! Ye policy aapke ₹13 lakh kha jaayegi!" 😱
+
+Uncle: "20 saal mein paisa double!" 🤑
+Rohan: "Matlab saalana sirf ~6%. FD jitna!" 😅
 
 Same ₹50,000 a year:
-🛡 ₹10,000 → ₹1 crore term insurance
-📈 ₹40,000 → index fund SIP (~₹25–33 L in 20 yrs*)
-vs endowment: ~₹20 L + only ₹10 L cover
+🛡 ₹10,000 → ₹1 crore term plan
+📈 ₹40,000 → SIP (~₹33 L in 20 yrs*)
+vs policy: ~₹20 L + only ₹10 L cover
 
-Insurance ≠ Investment.
-Pehle term plan, phir SIP. Purani policy band karne se pehle calculation karo ya advisor se poochho.
+Ending dekho, uncle khud form maang rahe hain 😂
+Insurance alag, investment alag. Purani policy band karne se pehle calculation zaroor karo.
 
-Aapke ghar mein kitni policies hain? 👇 Comment karo, aur ye reel papa/uncle ko zaroor bhejo! 📤
+Ye reel uncle/papa ko bhejo! 📤
 
-*Illustration. SIP returns at 10–12% are assumptions, not guaranteed. Not investment or insurance advice.
+*Illustration. SIP at an assumed 12% (10% ≈ ₹25 L), not guaranteed. Not investment or insurance advice.
 
 #LIC #TermInsurance #SIP #IndexFund #PersonalFinance #MoneyTips #FinancialLiteracy #InvestingIndia #Hinglish #mintwithsid
 

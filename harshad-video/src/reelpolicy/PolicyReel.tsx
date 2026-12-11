@@ -2,9 +2,9 @@
    Layout: header y 40-200 · graphics board y 215-865 · captions y 890-990 · stage (full-body characters) y 1010-1920. */
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Composition, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Composition, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { LipSync, SidAvatar } from "../avatar/SidAvatar";
-import { Bills, Bond, C, Chip, House, lakh, Pop, Shield, Sparkles, Stamp, Sticker } from "../policy/PolicyStory";
+import { Bond, C, Chip, House, Pop, Shield, Sparkles, Stamp, Sticker } from "../policy/PolicyStory";
 import { Burst, cl, ease, FPS, Grain } from "../sip/fx";
 import words from "./captions.json";
 import spans from "./lines.json";
@@ -16,7 +16,7 @@ const SP = spans as Span[];
 const WORDS = words as Wd[];
 const LS = sync as LipSync;
 const fr = (s: number) => Math.round(s * FPS);
-const END = SP[SP.length - 1].e + 2.2;
+const END = SP[SP.length - 1].e + 1.6;
 const TOTAL = fr(END);
 const ws = (line: number, k = 0) => {
   const sp = SP.find((x) => x.line === line) ?? SP[SP.length - 1];
@@ -41,8 +41,8 @@ const POS = { U: 300, R: 785 };
 /* ---------------- full-body character ---------------- */
 type Mood = "neutral" | "smug" | "shock" | "think" | "happy" | "worried";
 const MOOD_AT: Record<"U" | "R", [number, Mood][]> = {
-  U: [[0, "happy"], [ws(1, 0), "neutral"], [ws(1, 9), "shock"], [ws(3, 0), "smug"], [ws(4, 11), "worried"], [ws(5, 0), "think"], [ws(6, 0), "worried"], [ws(7, 0), "smug"], [ws(8, 0), "think"], [ws(11, 2), "shock"], [ws(12, 3), "shock"], [ws(13, 0), "smug"], [ws(14, 4), "think"], [ws(15, 0), "happy"]],
-  R: [[0, "neutral"], [ws(1, 0), "smug"], [ws(3, 0), "think"], [ws(4, 0), "neutral"], [ws(5, 0), "think"], [ws(6, 0), "neutral"], [ws(7, 0), "smug"], [ws(8, 0), "happy"], [ws(13, 0), "think"], [ws(14, 0), "neutral"], [ws(15, 0), "happy"]],
+  U: [[0, "smug"], [ws(0, 4), "shock"], [ws(1, 0), "smug"], [ws(2, 7), "shock"], [ws(3, 0), "smug"], [ws(4, 5), "worried"], [ws(5, 0), "smug"], [ws(6, 4), "shock"], [ws(7, 0), "think"], [ws(8, 1), "shock"], [ws(9, 0), "happy"]],
+  R: [[0, "neutral"], [ws(1, 0), "think"], [ws(2, 0), "smug"], [ws(3, 0), "think"], [ws(4, 0), "neutral"], [ws(5, 0), "smug"], [ws(6, 0), "happy"], [ws(9, 0), "happy"]],
 };
 const moodAt = (who: "U" | "R", t: number) => [...MOOD_AT[who]].reverse().find(([s]) => t >= s)?.[1] ?? "neutral";
 
@@ -200,7 +200,7 @@ const Room: React.FC = () => {
 
 /* ---------------- camera on the stage ---------------- */
 type Shot = "W" | "U" | "R";
-const SHOT: Shot[] = ["U", "R", "R", "U", "R", "U", "R", "U", "W", "W", "U", "R", "R", "U", "R", "U", "W"];
+const SHOT: Shot[] = ["R", "U", "R", "U", "R", "U", "W", "U", "R", "W", "W"];
 const shotTf = (s: Shot) => (s === "W" ? { k: 1, x: 540 } : { k: 1.28, x: POS[s] });
 const Stage: React.FC = () => {
   const f = useCurrentFrame();
@@ -249,135 +249,103 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
   const a = fr(sp.s);
   const w = (k: number) => fr(WORDS[Math.min(sp.w1 - 1, sp.w0 + k)].s);
   switch (sp.line) {
-    case 0:
+    case 0: {
+      const jit = (k: number) => (f >= w(5) && f < w(5) + 14 ? ((((f * 7919 + k) % 13) - 6) * 2) : 0);
       return (
-        <Board tint="#fff7e8">
-          <Sparkles n={10} seed="c0" />
-          <Pop at={-6} from={0.6} style={{ position: "absolute", left: 70, top: 70, rotate: "-6deg" }}><Bond w={300} /></Pop>
-          <div style={{ position: "absolute", left: 430, top: 90 }}>
-            <Pop at={-4} from={0.4}><Chip color={C.ink} style={{ color: C.gold, fontSize: 34 }}>UNCLE 🆚 ROHAN</Chip></Pop>
-            <Pop at={w(2)} from={0.4} style={{ marginTop: 30 }}><Big c={C.orange} size={100}>"POLICY</Big><Big c={C.orange} size={100}>LE LO!"</Big></Pop>
-            {f >= w(9) && <Pop at={w(9)} from={0.3} damping={9} style={{ marginTop: 18 }}><Big c={C.green} size={110}>DOUBLE! 🤑</Big></Pop>}
-          </div>
-        </Board>
-      );
-    case 1: {
-      const six = w(9);
-      return (
-        <Board tint="#eef4ff">
-          <Center top={70}>
-            <Pop at={a} from={0.5}><Big c={C.blue} size={110}>₹10 L → ₹20 L</Big></Pop>
-            <Pop at={w(2)} from={0.5} style={{ marginTop: 14 }}><Chip color={C.ink} style={{ color: "#fff", fontSize: 40 }}>⏳ 20 SAAL MEIN</Chip></Pop>
-            {f >= six - 6 && (
-              <div style={{ translate: f >= six && f < six + 12 ? `${(((f * 7919) % 13) - 6) * 2}px ${(((f * 104729) % 11) - 5) * 2}px` : "0 0" }}>
-                <Pop at={six - 6} from={0.2} damping={8} style={{ marginTop: 20, display: "flex", alignItems: "center", gap: 24, justifyContent: "center" }}>
-                  <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 44, color: C.ink, lineHeight: 1.05, textAlign: "right" }}>SAALANA<br />SIRF</div>
-                  <Big c={C.orange} size={230}>~6%</Big>
-                </Pop>
-              </div>
-            )}
-          </Center>
-          <Foot>₹50,000/yr × 20 yrs → ~₹20 L maturity ≈ 6.2% a year (illustration; typical endowment IRR ~4–6%).</Foot>
+        <Board tint="#ffecec">
+          <Pop at={-8} from={1} style={{ position: "absolute", left: 50, top: 60, rotate: "-7deg" }}>
+            <div style={{ position: "relative" }}>
+              <Bond w={250} />
+              <svg width={250} height={312} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+                <path d={`M20 20 L${20 + 210 * interpolate(f, [4, 12], [0, 1], cl)} ${20 + 272 * interpolate(f, [4, 12], [0, 1], cl)}`} stroke={C.red} strokeWidth={22} strokeLinecap="round" />
+                <path d={`M230 20 L${230 - 210 * interpolate(f, [10, 18], [0, 1], cl)} ${20 + 272 * interpolate(f, [10, 18], [0, 1], cl)}`} stroke={C.red} strokeWidth={22} strokeLinecap="round" />
+              </svg>
+            </div>
+          </Pop>
+          <Pop at={-8} from={1} style={{ position: "absolute", left: 400, top: 50, rotate: "5deg" }}>
+            <div style={{ whiteSpace: "nowrap", fontFamily: "Anton", fontSize: 110, color: "#fff", background: C.red, padding: "0 34px", borderRadius: 22, border: `7px solid ${C.ink}`, boxShadow: `0 10px 0 ${C.ink}` }}>RUKO! ✋</div>
+          </Pop>
+          {f >= w(4) && (
+            <Pop at={w(4)} from={0.2} damping={8} style={{ position: "absolute", left: 350, top: 230, translate: `${jit(1)}px ${jit(2)}px` }}>
+              <Big c={C.red} size={140}>-₹13 LAKH</Big>
+              <Big c={C.ink} size={70} style={{ color: "#fff" }}>KHA JAAYEGI! 😱</Big>
+            </Pop>
+          )}
+          <Burst at={w(5)} x={640} y={320} color={C.red} n={22} spread={360} />
+          <Foot>vs Term + SIP of the same ₹50,000/yr for 20 yrs (SIP at an assumed 12%).</Foot>
         </Board>
       );
     }
-    case 2: {
-      const bar = (pct: number, d: number) => interpolate(f, [a + d, a + d + 14], [0, pct], { ...cl, easing: ease });
+    case 1:
       return (
-        <Board tint="#fff4e0">
-          <div style={{ position: "absolute", left: 210, bottom: 120, display: "flex", gap: 120, alignItems: "flex-end" }}>
-            {[["ENDOWMENT", 6, C.orange, 0], ["BANK FD", 6.5, C.grey, 4]].map(([l, p, c, d]) => (
-              <div key={l as string} style={{ width: 200, textAlign: "center" }}>
-                <div style={{ fontFamily: "Anton", fontSize: 64, color: C.ink }}>~{bar(p as number, d as number).toFixed(1)}%</div>
-                <div style={{ height: bar(p as number, d as number) * 55, background: c as string, border: `6px solid ${C.ink}`, borderRadius: "18px 18px 0 0" }} />
-                <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 30, color: C.ink, marginTop: 8 }}>{l}</div>
-              </div>
-            ))}
-          </div>
-          <Stamp at={w(2)} text="FD JITNA!" rot={-8} size={96} style={{ left: 300, top: 40 }} />
+        <Board tint="#fff7e8">
+          <Sparkles n={10} seed="c1" />
+          <Pop at={a} from={0.5} style={{ position: "absolute", left: 70, top: 80, rotate: "-5deg" }}><Bond w={280} stamp={1} /></Pop>
+          {f >= w(2) && <Pop at={w(2)} from={0.4} style={{ position: "absolute", left: 440, top: 110 }}><Chip color={C.ink} style={{ color: C.gold, fontSize: 44 }}>⏳ 20 SAAL MEIN</Chip></Pop>}
+          {f >= w(6) && <Pop at={w(6)} from={0.3} damping={8} style={{ position: "absolute", left: 420, top: 230 }}><Big c={C.green} size={150}>DOUBLE!</Big><Big c={C.green} size={100}>🤑 ₹20 L</Big></Pop>}
+        </Board>
+      );
+    case 2: {
+      const six = w(7);
+      return (
+        <Board tint="#eef4ff">
+          <Center top={60}>
+            <Pop at={a} from={0.5}><Big c={C.blue} size={100}>20 SAAL = 2x</Big></Pop>
+            {f >= w(4) && <Pop at={w(4)} from={0.5} style={{ marginTop: 10 }}><Chip color={C.ink} style={{ color: "#fff", fontSize: 40 }}>MATLAB SAALANA SIRF...</Chip></Pop>}
+            {f >= six - 4 && (
+              <Pop at={six - 4} from={0.2} damping={8} style={{ marginTop: 6, translate: f < six + 12 ? `${(((f * 7919) % 13) - 6) * 2}px 0` : "0 0" }}>
+                <Big c={C.orange} size={250}>~6%</Big>
+              </Pop>
+            )}
+          </Center>
+          <Stamp at={w(8)} text="= BANK FD 🏦" rot={-8} size={74} style={{ left: 560, top: 440 }} />
+          <Foot>₹50,000/yr × 20 yrs → ~₹20 L maturity ≈ 6.2% a year (illustration; typical endowment IRR ~4–6%).</Foot>
         </Board>
       );
     }
     case 3:
       return (
         <Board tint="#eafaf0">
-          <Center top={130}>
+          <div style={{ position: "absolute", left: 50, top: 90, display: "flex", flexDirection: "column", alignItems: "center", width: 520 }}>
             <Pop at={a} from={0.3} damping={9}>
-              <svg viewBox="0 0 60 60" width={190} height={190}><circle cx={30} cy={30} r={27} fill={C.green} stroke={C.ink} strokeWidth={4} /><path d="M17 31 L27 41 L44 21" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg viewBox="0 0 60 60" width={170} height={170}><circle cx={30} cy={30} r={27} fill={C.green} stroke={C.ink} strokeWidth={4} /><path d="M17 31 L27 41 L44 21" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Pop>
-            <Pop at={w(2)} from={0.4} style={{ marginTop: 20 }}><Big c={C.green} size={130}>GUARANTEE!</Big></Pop>
-          </Center>
+            <Pop at={w(1)} from={0.4} style={{ marginTop: 14 }}><Big c={C.green} size={100}>GUARANTEE!</Big></Pop>
+          </div>
+          {f >= w(4) && <Pop at={w(4)} from={0.3} damping={9} style={{ position: "absolute", left: 620, top: 110 }}><Shield size={290} color={C.grey} label="₹10 L" sub="BIMA" /></Pop>}
         </Board>
       );
     case 4: {
-      const k = interpolate(f, [w(11) - 4, w(11) + 16], [1, 0.62], { ...cl, easing: ease });
-      const v = interpolate(f, [w(11) - 4, w(11) + 16], [20, 6.2], { ...cl, easing: ease });
+      const crack = interpolate(f, [a + 2, a + 14], [0, 1], cl);
       return (
-        <Board tint="#ffecec">
-          <Pop at={a} from={0.4} style={{ position: "absolute", left: 50, top: 40 }}><Chip color={C.red} style={{ fontSize: 40 }}>📈 MEHNGAI</Chip></Pop>
-          <div style={{ position: "absolute", left: 80, top: 190, scale: k, transformOrigin: "left top", filter: `saturate(${k})` }}>
-            <Pop at={w(4)} from={0.4}><Bills w={320} n={6} /></Pop>
-          </div>
-          {f >= w(4) && (
-            <div style={{ position: "absolute", left: 470, top: 170 }}>
-              <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 34, color: "#0f1b3d99" }}>{f >= w(11) ? "AAJ KE HISAAB SE" : "2046 KE"}</div>
-              <Big c={f >= w(11) ? C.red : C.green} size={200}>{lakh(v)}</Big>
-            </div>
-          )}
-          <Foot>Assumes 6% average inflation: ₹20 L ÷ 1.06^20 ≈ ₹6.2 L in today's money.</Foot>
+        <Board tint="#eef0ff">
+          <Pop at={-10} from={1} style={{ position: "absolute", left: 90, top: 70, translate: f < a + 12 ? `${(((f * 7919) % 9) - 4) * 3}px 0` : "0 0" }}><Shield size={260} color={C.grey} label="₹10 L" sub="COVER" crack={crack} /></Pop>
+          {f >= w(5) && <Pop at={w(5)} from={0.5} style={{ position: "absolute", left: 490, top: 60 }}><House w={340} /></Pop>}
+          {f >= w(6) && <Pop at={w(6)} from={0.3} damping={9} style={{ position: "absolute", left: 60, top: 440 }}><Big c={C.red} size={96}>2 SAAL BHI NAHI! 😟</Big></Pop>}
         </Board>
       );
     }
     case 5:
       return (
-        <Board tint="#f2f2f7">
-          <Pop at={a} from={0.4} style={{ position: "absolute", left: 360, top: 90 }}><Shield size={300} color={C.grey} label="₹10 L" sub="BIMA COVER" /></Pop>
-        </Board>
-      );
-    case 6: {
-      const crack = interpolate(f, [a + 4, a + 18], [0, 1], cl);
-      return (
-        <Board tint="#eef0ff">
-          <Pop at={-10} from={1} style={{ position: "absolute", left: 90, top: 100 }}><Shield size={260} color={C.grey} label="₹10 L" sub="COVER" crack={crack} /></Pop>
-          <Pop at={w(2)} from={0.5} style={{ position: "absolute", left: 470, top: 80 }}><House w={360} /></Pop>
-          {f >= w(3) && <Pop at={w(3)} from={0.3} damping={9} style={{ position: "absolute", left: 420, top: 460 }}><Big c={C.red} size={84}>KITNE SAAL? 😟</Big></Pop>}
-        </Board>
-      );
-    }
-    case 7:
-      return (
         <Board tint="#fff7e8">
           <Center top={170}>
             <Pop at={a} from={0.3} damping={9}><Big c={C.orange} size={110}>"TO TU KYA</Big></Pop>
-            <Pop at={a + 6} from={0.3} damping={9}><Big c={C.orange} size={110}>KAREGA?" 🤨</Big></Pop>
+            <Pop at={a + 5} from={0.3} damping={9}><Big c={C.orange} size={110}>KAREGA?" 🤨</Big></Pop>
           </Center>
         </Board>
       );
-    case 8:
+    case 6:
       return (
         <Board tint="#eafaf0">
-          <Pop at={a} from={0.4} style={{ position: "absolute", left: 60, top: 50 }}><Big c={C.ink} size={90}>₹50,000 / SAAL</Big></Pop>
-          {f >= w(2) && <Pop at={w(2)} from={0.4} style={{ position: "absolute", left: 60, top: 200 }}><Chip color={C.green} style={{ fontSize: 46 }}>₹10,000 →</Chip></Pop>}
-          {f >= w(4) && <Pop at={w(4)} from={0.2} damping={9} style={{ position: "absolute", left: 480, top: 150 }}><Shield size={360} color={C.green} label="₹1 CRORE" sub="TERM INSURANCE" /></Pop>}
-          <Foot>Healthy 30-year-old non-smoker, ₹1 Cr cover to ~60: roughly ₹9,000–12,000/yr. Compare live quotes.</Foot>
+          <Pop at={a} from={0.4} style={{ position: "absolute", left: 60, top: 40 }}><Big c={C.ink} size={90}>₹50,000 / SAAL</Big></Pop>
+          {f >= w(2) && <Pop at={w(2)} from={0.4} style={{ position: "absolute", left: 60, top: 200 }}><Chip color={C.green} style={{ fontSize: 46 }}>₹10,000 → TERM</Chip></Pop>}
+          {f >= w(7) && <Pop at={w(7)} from={0.4} style={{ position: "absolute", left: 60, top: 310 }}><Chip color={C.blue} style={{ fontSize: 46 }}>₹40,000 → SIP 📈</Chip></Pop>}
+          {f >= w(4) && <Pop at={w(4)} from={0.2} damping={9} style={{ position: "absolute", left: 600, top: 150 }}><Shield size={320} color={C.green} label="₹1 CRORE" sub="TERM PLAN" /></Pop>}
+          <Foot>Term premium: healthy 30-yr-old non-smoker, ₹1 Cr to ~60 ≈ ₹9,000–12,000/yr. SIP in an index fund.</Foot>
         </Board>
       );
-    case 9:
-      return (
-        <Board tint="#eef4ff">
-          <Pop at={a} from={0.4} style={{ position: "absolute", left: 60, top: 70 }}><Chip color={C.ink} style={{ color: C.gold, fontSize: 46 }}>BAAKI ₹40,000 →</Chip></Pop>
-          {f >= w(2) && (
-            <Pop at={w(2)} from={0.3} damping={9} style={{ position: "absolute", left: 60, top: 210 }}>
-              <div style={{ background: C.green, border: `6px solid ${C.ink}`, borderRadius: 30, boxShadow: `0 10px 0 ${C.ink}`, padding: "20px 40px", color: "#fff" }}>
-                <div style={{ fontFamily: "Anton", fontSize: 110 }}>INDEX FUND SIP</div>
-                <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 40 }}>≈ ₹3,333 / MAHINA</div>
-              </div>
-            </Pop>
-          )}
-        </Board>
-      );
-    case 10: {
-      const yr = Math.round(interpolate(f, [a + 2, a + 30], [2026, 2046], { ...cl, easing: ease }));
+    case 7: {
+      const yr = Math.round(interpolate(f, [a + 2, a + 22], [2026, 2046], { ...cl, easing: ease }));
       return (
         <Board tint="#fff4e0">
           <Center top={110}>
@@ -391,80 +359,34 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
         </Board>
       );
     }
-    case 11: {
-      const draw = interpolate(f, [a, w(3)], [0, 1], { ...cl, easing: Easing.bezier(0.45, 0, 0.3, 1) });
-      const W = 820, H = 320;
-      const fv = (r: number, y: number) => (y <= 0 ? 0 : (3333 * ((1 + r / 1200) ** (y * 12) - 1) / (r / 1200) * (1 + r / 1200)) / 1e5);
-      const path = (r: number) => Array.from({ length: Math.floor(draw * 80) + 1 }, (_, i) => i / 4).map((y, i) => `${i ? "L" : "M"}${(y / 20) * W} ${H - (fv(r, y) / 36) * H}`).join(" ");
-      return (
-        <Board tint="#f3fff7">
-          <svg width={W} height={H} style={{ position: "absolute", left: 80, top: 190, overflow: "visible" }}>
-            <line x1={0} x2={W} y1={H} y2={H} stroke={C.ink} strokeWidth={5} />
-            <path d={Array.from({ length: Math.floor(draw * 80) + 1 }, (_, i) => i / 4).map((y, i) => `${i ? "L" : "M"}${(y / 20) * W} ${H - (0.4 * y / 36) * H}`).join(" ")} fill="none" stroke={C.grey} strokeWidth={6} strokeDasharray="12 10" />
-            <path d={path(10)} fill="none" stroke={C.blue} strokeWidth={10} strokeLinecap="round" />
-            <path d={path(12)} fill="none" stroke={C.green} strokeWidth={12} strokeLinecap="round" />
-          </svg>
-          {f >= w(2) && <Pop at={w(2)} from={0.3} style={{ position: "absolute", left: 60, top: 40 }}><Chip color={C.green} style={{ fontSize: 46 }}>12% → ₹33 LAKH</Chip></Pop>}
-          {f >= w(5) && <Pop at={w(5)} from={0.3} style={{ position: "absolute", left: 60, top: 120 }}><Chip color={C.blue} style={{ fontSize: 46 }}>10% → ₹25 LAKH</Chip></Pop>}
-          <Foot>₹3,333/month for 20 years (₹8 L invested, dashed). Returns are assumptions, not guaranteed.</Foot>
-        </Board>
-      );
-    }
-    case 12: {
+    case 8: {
       const Row: React.FC<{ l: string; c: string; m: string; cov: string; win?: boolean; at: number }> = ({ l, c, m, cov, win, at }) => (
         <Pop at={at} from={0.5}>
           <div style={{ display: "flex", alignItems: "center", width: 880, background: win ? "#effff5" : "#fff", border: `6px solid ${C.ink}`, borderRadius: 26, boxShadow: `0 8px 0 ${C.ink}`, overflow: "hidden" }}>
             <div style={{ width: 300, alignSelf: "stretch", background: c, color: "#fff", fontFamily: "Anton", fontSize: 50, display: "flex", alignItems: "center", justifyContent: "center", borderRight: `6px solid ${C.ink}` }}>{l}</div>
-            <div style={{ flex: 1, padding: "14px 26px" }}>
-              <div style={{ fontFamily: "Anton", fontSize: 60, color: C.ink }}>{m}</div>
-              <div style={{ fontFamily: "Anton", fontSize: 60, color: win ? C.green : C.ink }}>🛡 {cov}</div>
+            <div style={{ flex: 1, padding: "10px 26px" }}>
+              <div style={{ fontFamily: "Anton", fontSize: 50, color: C.ink }}>{m}</div>
+              <div style={{ fontFamily: "Anton", fontSize: 50, color: win ? C.green : C.ink }}>🛡 {cov}</div>
             </div>
           </div>
         </Pop>
       );
       return (
         <Board tint="#fffbea">
-          <div style={{ position: "absolute", left: 50, top: 50, display: "flex", flexDirection: "column", gap: 26 }}>
-            <Row l="ENDOWMENT" c={C.grey} m="~₹20 L" cov="₹10 L" at={a} />
-            <Row l="TERM + SIP" c={C.green} m="₹25–33 L" cov="₹1 CRORE" win at={w(3)} />
+          <div style={{ position: "absolute", left: 50, top: 40, display: "flex", flexDirection: "column", gap: 22 }}>
+            <Row l="LIC POLICY" c={C.grey} m="~₹20 L" cov="₹10 L" at={a - 4} />
+            <Row l="TERM + SIP" c={C.green} m="~₹33 L" cov="₹1 CRORE" win at={w(1)} />
           </div>
-          <Stamp at={w(4)} text="10x BIMA!" color={C.gold} dark rot={-6} size={84} style={{ left: 560, top: 470 }} />
+          <Stamp at={w(4)} text="10x BIMA!" color={C.gold} dark rot={-6} size={66} style={{ left: 600, top: 455 }} />
           <Burst at={w(4)} x={760} y={520} color={C.gold} n={24} spread={380} />
+          <Foot>SIP ₹40k/yr, 20 yrs, assumed 12% ≈ ₹33 L (10% ≈ ₹25 L). Not guaranteed.</Foot>
         </Board>
       );
     }
-    case 13:
-      return (
-        <Board tint="#fff4e6">
-          <Center top={120}>
-            <Pop at={a} from={0.3} damping={9}>
-              <svg viewBox="0 0 60 60" width={190} height={190}><path d="M30 4 L57 54 L3 54 Z" fill={C.orange} stroke={C.ink} strokeWidth={4} strokeLinejoin="round" /><rect x={27} y={20} width={6} height={20} fill="#fff" /><circle cx={30} cy={46} r={3.5} fill="#fff" /></svg>
-            </Pop>
-            <Pop at={w(4)} from={0.4} style={{ marginTop: 20 }}><Big c={C.orange} size={120}>MARKET RISK!</Big></Pop>
-          </Center>
-        </Board>
-      );
-    case 14: {
-      const d = interpolate(f, [w(2), w(8) + 10], [0, 1], { ...cl, easing: ease });
-      const W = 820, H = 300;
-      const line = (g: number, wob: number) => Array.from({ length: Math.floor(d * 40) + 1 }, (_, i) => i / 2).map((y, i) => `${i ? "L" : "M"}${(y / 20) * W} ${H - (((1 + g) ** y * (1 + wob * (Math.sin(y * 2.1) * 0.08 + Math.sin(y * 5.3) * 0.05)) - 1) / 9) * H}`).join(" ");
-      return (
-        <Board tint="#f3fff7">
-          <Pop at={a} from={0.4} style={{ position: "absolute", left: 60, top: 40 }}><Chip color={C.ink} style={{ color: C.gold, fontSize: 40 }}>✓ HAAN, RISK HAI. PAR 20 SAAL MEIN...</Chip></Pop>
-          <svg width={W} height={H} style={{ position: "absolute", left: 80, top: 190, overflow: "visible" }}>
-            <line x1={0} x2={W} y1={H} y2={H} stroke={C.ink} strokeWidth={5} />
-            <path d={line(0.065, 0)} fill="none" stroke={C.grey} strokeWidth={9} strokeLinecap="round" />
-            <path d={line(0.115, 1)} fill="none" stroke={C.green} strokeWidth={12} strokeLinecap="round" />
-          </svg>
-          <div style={{ position: "absolute", left: 90, top: 520, display: "flex", gap: 16 }}><Chip color={C.green} style={{ fontSize: 30 }}>EQUITY</Chip><Chip color={C.grey} style={{ fontSize: 30 }}>FD</Chip></div>
-          <Foot>Illustrative shape. Equity has often beaten FDs over long periods, but not always, and not every year.</Foot>
-        </Board>
-      );
-    }
-    case 15:
+    case 9:
       return (
         <Board tint="#fff7e8">
-          <Sparkles n={14} seed="c15" />
+          <Sparkles n={14} seed="c9" />
           <Pop at={a} from={0.4} style={{ position: "absolute", left: 90, top: 60, rotate: "-4deg" }}>
             <div style={{ width: 360, height: 460, background: "#fff", border: `6px solid ${C.ink}`, borderRadius: 18, boxShadow: `0 12px 0 ${C.ink}`, padding: 26, boxSizing: "border-box" }}>
               <div style={{ fontFamily: "Anton", fontSize: 50, color: C.green }}>TERM PLAN</div>
@@ -472,7 +394,7 @@ const Card: React.FC<{ idx: number }> = ({ idx }) => {
               {["Naam: Sharma Uncle", "Cover: ₹1 Crore", "Signature: ✍️"].map((x) => <div key={x} style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 26, color: C.ink, borderBottom: "3px dashed #0f1b3d44", padding: "14px 0" }}>{x}</div>)}
             </div>
           </Pop>
-          <Stamp at={w(5)} text="UNCLE CONVINCED! 😄" color={C.green} rot={-8} size={64} style={{ left: 430, top: 300 }} />
+          <Stamp at={w(2)} text="UNCLE CONVINCED! 😄" color={C.green} rot={-8} size={54} style={{ left: 400, top: 290 }} />
         </Board>
       );
     default:
@@ -486,9 +408,9 @@ const SidCard: React.FC<{ a: number }> = ({ a }) => {
   const w = (k: number) => fr(WORDS[Math.min(sid.w1 - 1, sid.w0 + k)].s);
   const s = 0.36, cx = 830, cy = 430, r = 150;
   const rows: [number, string, string][] = [
-    [w(10), "1  TERM PLAN", C.green],
-    [w(12), "2  SIP", C.blue],
-    [w(20), "⚠ PEHLE CALCULATION!", C.red],
+    [w(4), "1  TERM PLAN", C.green],
+    [w(6), "2  SIP", C.blue],
+    [w(14), "⚠ PEHLE CALCULATION!", C.red],
   ];
   return (
     <Board tint="#fffbea">
@@ -496,12 +418,12 @@ const SidCard: React.FC<{ a: number }> = ({ a }) => {
         <Big c={C.blue} size={84}>INSURANCE <span style={{ color: C.red }}>≠</span></Big>
         <Big c={C.green} size={84}>INVESTMENT</Big>
       </Pop>
-      <div style={{ position: "absolute", left: 50, top: 290, display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ position: "absolute", left: 50, top: 245, display: "flex", flexDirection: "column", gap: 14 }}>
         {rows.map(([at, txt, c]) => f >= at - 4 && (
           <Pop key={txt} at={at - 4} from={0.4}><Chip color={c} style={{ fontSize: 38 }}>{txt}</Chip></Pop>
         ))}
       </div>
-      {f >= w(27) && <Stamp at={w(36)} text="UNCLE KO BHEJO 📤" color={C.orange} rot={-5} size={56} style={{ left: 60, top: 500 }} />}
+      {f >= w(17) && <Stamp at={w(17)} text="UNCLE KO BHEJO 📤" color={C.orange} rot={-5} size={56} style={{ left: 60, top: 520 }} />}
       {/* Sid in a circle, lip-synced */}
       <div style={{ position: "absolute", left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: "50%", background: "radial-gradient(circle at 40% 35%, #fff, #bcd7ff)", border: `7px solid ${C.ink}`, overflow: "hidden" }}>
         <div style={{ position: "absolute", left: r - 545 * s, top: r - 795 * s }}>
@@ -600,13 +522,13 @@ const Hud: React.FC = () => {
 /* ---------------- sound ---------------- */
 type Cue = [number, string, number];
 const CUES: Cue[] = [
-  [0, "sip/braam", 0.45], [0, "sfx/pop", 0.4],
-  ...SP.slice(1).map((sp): Cue => [sp.s - 0.1, "sfx/whoosh", 0.25]),
-  [ws(0, 10), "sfx/cash", 0.4], [ws(1, 9), "sfx/impact", 0.5], [ws(2, 2), "sfx/stamp", 0.5], [ws(3, 2), "sfx/pop", 0.4],
-  [ws(4, 11), "sfx/glitch", 0.35], [ws(5, 0), "sfx/pop", 0.35], [ws(6, 0), "sfx/glitch", 0.3], [ws(6, 3), "sip/heartbeat", 0.4],
-  [ws(8, 4), "sip/shimmer", 0.45], [ws(8, 4), "sfx/impact", 0.4], [ws(9, 2), "sfx/pop", 0.4], [ws(10, 0), "sip/counter", 0.35],
-  [ws(11, 2), "sfx/cash", 0.45], [ws(11, 5), "sfx/cash", 0.4], [ws(12, 4), "sfx/stamp", 0.5], [ws(12, 4), "sip/shimmer", 0.35],
-  [ws(13, 0), "sfx/pop", 0.4], [ws(14, 2), "sip/riser", 0.3], [ws(15, 5), "sfx/stamp", 0.45], [ws(15, 5), "sfx/crowd", 0.25],
+  [0, "sip/braam", 0.5], [0.05, "sfx/stamp", 0.5], [0.15, "sfx/glitch", 0.35],
+  ...SP.slice(1).map((sp): Cue => [sp.s - 0.1, "sfx/whoosh", 0.22]),
+  [ws(0, 4), "sfx/impact", 0.55], [ws(0, 5), "sfx/cash", 0.4], [ws(1, 6), "sfx/cash", 0.4], [ws(2, 7), "sfx/impact", 0.5], [ws(2, 8), "sfx/stamp", 0.5],
+  [ws(3, 1), "sfx/pop", 0.4], [ws(3, 4), "sip/shimmer", 0.35], [ws(4, 0), "sfx/glitch", 0.35], [ws(4, 6), "sip/heartbeat", 0.4], [ws(5, 0), "sfx/pop", 0.4],
+  [ws(6, 2), "sfx/pop", 0.4], [ws(6, 4), "sip/shimmer", 0.45], [ws(6, 4), "sfx/impact", 0.4], [ws(6, 7), "sfx/pop", 0.4], [ws(7, 0), "sip/counter", 0.35],
+  [ws(8, 1), "sfx/cash", 0.45], [ws(8, 4), "sfx/stamp", 0.5], [ws(8, 4), "sip/shimmer", 0.35], [ws(9, 2), "sfx/stamp", 0.45], [ws(9, 3), "sfx/crowd", 0.25],
+  [ws(10, 17), "sfx/pop", 0.4],
 ];
 
 export const PolicyReel: React.FC = () => (

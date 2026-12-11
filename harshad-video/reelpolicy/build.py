@@ -1,4 +1,4 @@
-# Stitch the reel voice track: U/R dialogue lines + Sid's closing cut from the long-form voiceover.
+# Stitch the reel voice track from the per-line takes (U/R/S).
 # Writes public/reelpolicy/voiceover.mp3, src/reelpolicy/lines.json (speaker spans) and a heuristic word timing.
 import json, re, subprocess, sys
 sys.path.insert(0, "reelpolicy")
@@ -7,21 +7,13 @@ SR = 48000
 def run(a): return subprocess.run(a, capture_output=True, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 TRIM = "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.08,areverse"
-parts, spans, t = [], [], 0.25
+parts, spans, t = [], [], 0.15
 tmp = "reelpolicy/tmp"; subprocess.run(["mkdir", "-p", tmp])
-# Sid closing from the long-form (words 241.. of its captions)
-lf = json.load(open("src/policy/captions.json"))
-s0 = lf[241]["s"] - 0.12; s1 = lf[-1]["e"] + 0.25
-run(["ffmpeg", "-y", "-ss", f"{s0}", "-to", f"{s1}", "-i", "public/policy/voiceover.mp3", "-ar", str(SR), "-ac", "1", f"{tmp}/sid.wav"])
 prev = None
 for i, (spk, d, r) in enumerate(DIALOG):
-    if spk == "S":
-        if prev == "S": continue
-        f = f"{tmp}/sid.wav"; gap = 0.45
-    else:
-        f = f"{tmp}/l{i:02d}.wav"
-        run(["ffmpeg", "-y", "-i", f"reelpolicy/lines/l{i:02d}.mp3", "-af", TRIM + ",loudnorm=I=-16:TP=-2", "-ar", str(SR), "-ac", "1", f])
-        gap = 0.0 if i == 0 else (0.14 if spk == prev else 0.22)
+    f = f"{tmp}/l{i:02d}.wav"
+    run(["ffmpeg", "-y", "-i", f"reelpolicy/lines/l{i:02d}.mp3", "-af", TRIM + ",loudnorm=I=-16:TP=-2", "-ar", str(SR), "-ac", "1", f])
+    gap = 0.0 if i == 0 else 0.5 if i == 9 else (0.3 if spk == "S" else 0.06 if spk == prev else 0.12)
     t += gap
     parts.append((f, gap))
     d_ = dur(f)
@@ -39,10 +31,6 @@ json.dump(spans, open("src/reelpolicy/lines.json", "w"), indent=1)
 # heuristic word timing: spread each U/R line's words by length inside its span; Sid words from the long-form captions
 words = []
 for sp in spans:
-    if sp["spk"] == "S":
-        for w in lf[241:]:
-            words.append({"w": w["w"], "s": round(w["s"] - s0 + sp["s"], 3), "e": round(w["e"] - s0 + sp["s"], 3), "end": w["end"], "comma": w["comma"]})
-        continue
     toks = DIALOG[sp["line"]][2].split()
     wt = [len(re.sub(r"\W", "", x)) + 2 for x in toks]
     tot = sum(wt); c = sp["s"]

@@ -1,1177 +1,701 @@
 [
 {
-"w": "Beta",
-"s": 0.25,
-"e": 0.7,
-"end": false,
-"comma": false
-},
-{
-"w": "Rohan,",
-"s": 0.74,
-"e": 1.246,
+"w": "Uncle,",
+"s": 0.29,
+"e": 0.51,
 "end": false,
 "comma": true
 },
 {
-"w": "ye",
-"s": 1.38,
-"e": 1.62,
+"w": "ruko!",
+"s": 0.57,
+"e": 1.098,
+"end": true,
+"comma": false
+},
+{
+"w": "Ye",
+"s": 1.21,
+"e": 1.43,
 "end": false,
 "comma": false
 },
 {
 "w": "policy",
-"s": 1.62,
-"e": 2.184,
+"s": 1.43,
+"e": 1.786,
 "end": false,
 "comma": false
 },
 {
-"w": "le",
-"s": 2.224,
-"e": 2.536,
+"w": "aapke",
+"s": 1.86,
+"e": 2.048,
 "end": false,
 "comma": false
 },
 {
-"w": "lo!",
-"s": 2.576,
-"e": 2.91,
+"w": "₹13 lakh",
+"s": 2.05,
+"e": 2.662,
+"end": false,
+"comma": false
+},
+{
+"w": "kha",
+"s": 2.67,
+"e": 2.808,
+"end": false,
+"comma": false
+},
+{
+"w": "jaayegi!",
+"s": 2.84,
+"e": 3.21,
 "end": true,
 "comma": false
 },
 {
+"w": "Kya?!",
+"s": 3.29,
+"e": 3.79,
+"end": true,
+"comma": false
+},
+{
+"w": "Arre",
+"s": 3.98,
+"e": 4.2,
+"end": false,
+"comma": false
+},
+{
 "w": "20",
-"s": 3.01,
-"e": 3.588,
+"s": 4.2,
+"e": 4.61,
 "end": false,
 "comma": false
 },
 {
 "w": "saal",
-"s": 3.66,
-"e": 4.066,
+"s": 4.73,
+"e": 4.81,
 "end": false,
 "comma": false
 },
 {
 "w": "mein",
-"s": 4.11,
-"e": 4.324,
+"s": 4.83,
+"e": 4.92,
 "end": false,
 "comma": false
 },
 {
 "w": "paisa",
-"s": 4.41,
-"e": 4.78,
-"end": false,
-"comma": false
-},
-{
-"w": "double!",
-"s": 4.78,
-"e": 4.883,
-"end": true,
-"comma": false
-},
-{
-"w": "Double?",
-"s": 5.12,
-"e": 5.871,
-"end": true,
-"comma": false
-},
-{
-"w": "Uncle,",
-"s": 6.171,
-"e": 6.663,
-"end": false,
-"comma": true
-},
-{
-"w": "20",
-"s": 6.67,
-"e": 6.893,
-"end": false,
-"comma": false
-},
-{
-"w": "saal",
-"s": 6.9,
-"e": 7.317,
-"end": false,
-"comma": false
-},
-{
-"w": "mein",
-"s": 7.32,
-"e": 7.77,
+"s": 4.93,
+"e": 5.21,
 "end": false,
 "comma": false
 },
 {
 "w": "double",
-"s": 7.77,
-"e": 8.133,
+"s": 5.21,
+"e": 5.68,
 "end": false,
 "comma": false
 },
 {
-"w": "matlab...",
-"s": 8.14,
-"e": 8.563,
+"w": "hota",
+"s": 5.68,
+"e": 5.878,
+"end": false,
+"comma": false
+},
+{
+"w": "hai!",
+"s": 5.918,
+"e": 6.17,
 "end": true,
 "comma": false
 },
 {
+"w": "20",
+"s": 6.24,
+"e": 6.768,
+"end": false,
+"comma": false
+},
+{
+"w": "saal",
+"s": 6.77,
+"e": 7.016,
+"end": false,
+"comma": false
+},
+{
+"w": "mein",
+"s": 7.13,
+"e": 7.21,
+"end": false,
+"comma": false
+},
+{
+"w": "double?",
+"s": 7.23,
+"e": 7.532,
+"end": true,
+"comma": false
+},
+{
+"w": "Matlab",
+"s": 7.63,
+"e": 7.8,
+"end": false,
+"comma": false
+},
+{
 "w": "saalana",
-"s": 8.61,
-"e": 9.197,
+"s": 7.8,
+"e": 8.326,
 "end": false,
 "comma": false
 },
 {
 "w": "sirf",
-"s": 9.34,
-"e": 9.5,
+"s": 8.44,
+"e": 8.58,
 "end": false,
 "comma": false
 },
 {
-"w": "6%!",
-"s": 9.5,
-"e": 10.49,
+"w": "6%.",
+"s": 8.58,
+"e": 9.29,
 "end": true,
 "comma": false
 },
 {
-"w": "Bank",
-"s": 10.49,
-"e": 10.887,
-"end": false,
-"comma": false
-},
-{
 "w": "FD",
-"s": 10.927,
-"e": 11.407,
+"s": 9.29,
+"e": 9.79,
 "end": false,
 "comma": false
 },
 {
 "w": "jitna!",
-"s": 11.59,
-"e": 11.893,
+"s": 9.79,
+"e": 10.1,
 "end": true,
 "comma": false
 },
 {
-"w": "Arre,",
-"s": 12.01,
-"e": 12.493,
-"end": false,
-"comma": true
-},
-{
-"w": "par",
-"s": 12.67,
-"e": 13.053,
+"w": "Par",
+"s": 10.15,
+"e": 10.358,
 "end": false,
 "comma": false
 },
 {
 "w": "guarantee",
-"s": 13.09,
-"e": 13.63,
+"s": 10.37,
+"e": 10.984,
 "end": false,
 "comma": false
 },
 {
-"w": "toh",
-"s": 13.63,
-"e": 13.843,
-"end": false,
-"comma": false
-},
-{
-"w": "hai",
-"s": 13.853,
-"e": 14.095,
-"end": false,
-"comma": false
-},
-{
-"w": "na!",
-"s": 14.135,
-"e": 14.488,
+"w": "hai!",
+"s": 11.024,
+"e": 11.436,
 "end": true,
 "comma": false
 },
 {
-"w": "Guarantee",
-"s": 14.6,
-"e": 15.194,
+"w": "Aur",
+"s": 11.52,
+"e": 11.79,
 "end": false,
 "comma": false
 },
 {
-"w": "hai,",
-"s": 15.234,
-"e": 15.478,
-"end": false,
-"comma": true
-},
-{
-"w": "par",
-"s": 15.49,
-"e": 15.846,
+"w": "₹10 lakh",
+"s": 11.79,
+"e": 12.22,
 "end": false,
 "comma": false
 },
 {
-"w": "mehngai?",
-"s": 15.92,
-"e": 16.89,
-"end": true,
-"comma": false
-},
-{
-"w": "20",
-"s": 17.2,
-"e": 17.568,
-"end": false,
-"comma": false
-},
-{
-"w": "saal",
-"s": 17.568,
-"e": 17.77,
-"end": false,
-"comma": false
-},
-{
-"w": "baad",
-"s": 17.77,
-"e": 18.118,
-"end": false,
-"comma": false
-},
-{
-"w": "ke",
-"s": 18.12,
-"e": 18.334,
-"end": false,
-"comma": false
-},
-{
-"w": "₹20 lakh,",
-"s": 18.34,
-"e": 18.97,
-"end": false,
-"comma": true
-},
-{
-"w": "aaj",
-"s": 18.97,
-"e": 19.278,
-"end": false,
-"comma": false
-},
-{
-"w": "ke",
-"s": 19.28,
-"e": 19.588,
-"end": false,
-"comma": false
-},
-{
-"w": "sirf",
-"s": 19.59,
-"e": 19.978,
-"end": false,
-"comma": false
-},
-{
-"w": "₹6 lakh",
-"s": 20.0,
-"e": 20.72,
-"end": false,
-"comma": false
-},
-{
-"w": "jitne!",
-"s": 20.72,
-"e": 21.085,
-"end": true,
-"comma": false
-},
-{
-"w": "Hmm...",
-"s": 21.2,
-"e": 21.695,
-"end": true,
-"comma": false
-},
-{
-"w": "par",
-"s": 21.75,
-"e": 22.025,
+"w": "ka",
+"s": 12.22,
+"e": 12.4,
 "end": false,
 "comma": false
 },
 {
 "w": "bima",
-"s": 22.04,
-"e": 22.355,
+"s": 12.4,
+"e": 12.95,
 "end": false,
 "comma": false
 },
 {
-"w": "bhi",
-"s": 22.36,
-"e": 22.665,
-"end": false,
-"comma": false
-},
-{
-"w": "toh",
-"s": 22.705,
-"e": 23.057,
-"end": false,
-"comma": false
-},
-{
-"w": "hai!",
-"s": 23.097,
-"e": 23.459,
+"w": "bhi!",
+"s": 12.95,
+"e": 13.08,
 "end": true,
 "comma": false
 },
 {
-"w": "₹10 lakh",
-"s": 23.75,
-"e": 24.525,
-"end": false,
-"comma": false
-},
-{
-"w": "ka!",
-"s": 24.58,
-"e": 25.081,
+"w": "₹10 lakh?",
+"s": 13.12,
+"e": 14.042,
 "end": true,
 "comma": false
 },
 {
-"w": "₹10 lakh",
-"s": 25.2,
-"e": 25.619,
+"w": "Aaj",
+"s": 14.17,
+"e": 14.43,
+"end": false,
+"comma": false
+},
+{
+"w": "ke",
+"s": 14.43,
+"e": 14.54,
+"end": false,
+"comma": false
+},
+{
+"w": "kharche",
+"s": 14.54,
+"e": 14.69,
 "end": false,
 "comma": false
 },
 {
 "w": "mein",
-"s": 25.64,
-"e": 25.731,
+"s": 14.69,
+"e": 14.91,
 "end": false,
 "comma": false
 },
 {
 "w": "family",
-"s": 25.757,
-"e": 26.209,
+"s": 14.91,
+"e": 15.208,
 "end": false,
 "comma": false
 },
 {
-"w": "kitne",
-"s": 26.29,
-"e": 26.691,
+"w": "do",
+"s": 15.26,
+"e": 15.438,
 "end": false,
 "comma": false
 },
 {
 "w": "saal",
-"s": 26.7,
-"e": 27.19,
+"s": 15.46,
+"e": 15.696,
 "end": false,
 "comma": false
 },
 {
-"w": "chalegi,",
-"s": 27.19,
-"e": 27.729,
+"w": "bhi",
+"s": 15.77,
+"e": 15.856,
 "end": false,
-"comma": true
+"comma": false
 },
 {
-"w": "uncle?",
-"s": 27.98,
-"e": 28.33,
+"w": "nahi",
+"s": 15.896,
+"e": 16.04,
+"end": false,
+"comma": false
+},
+{
+"w": "chalegi!",
+"s": 16.04,
+"e": 16.164,
 "end": true,
 "comma": false
 },
 {
 "w": "Toh",
-"s": 28.45,
-"e": 28.71,
+"s": 16.22,
+"e": 16.466,
 "end": false,
 "comma": false
 },
 {
 "w": "smart",
-"s": 28.78,
-"e": 29.03,
+"s": 16.51,
+"e": 16.97,
 "end": false,
 "comma": false
 },
 {
 "w": "boy,",
-"s": 29.03,
-"e": 29.446,
+"s": 16.97,
+"e": 17.07,
 "end": false,
 "comma": true
 },
 {
 "w": "tu",
-"s": 29.56,
-"e": 29.866,
+"s": 17.07,
+"e": 17.2,
 "end": false,
 "comma": false
 },
 {
 "w": "kya",
-"s": 29.89,
-"e": 30.382,
+"s": 17.2,
+"e": 17.37,
 "end": false,
 "comma": false
 },
 {
 "w": "karega?",
-"s": 30.52,
-"e": 30.622,
+"s": 17.37,
+"e": 17.8,
 "end": true,
 "comma": false
 },
 {
 "w": "Wahi",
-"s": 30.73,
-"e": 31.07,
+"s": 17.84,
+"e": 18.33,
 "end": false,
 "comma": false
 },
 {
-"w": "₹50,000.",
-"s": 31.07,
-"e": 31.77,
+"w": "₹50,000!",
+"s": 18.33,
+"e": 18.43,
 "end": true,
 "comma": false
 },
 {
 "w": "₹10,000",
-"s": 32.01,
-"e": 32.884,
+"s": 18.43,
+"e": 18.99,
 "end": false,
 "comma": false
 },
 {
 "w": "mein",
-"s": 32.9,
-"e": 33.372,
+"s": 19.04,
+"e": 19.12,
 "end": false,
 "comma": false
 },
 {
 "w": "₹1 crore",
-"s": 33.39,
-"e": 34.27,
+"s": 19.14,
+"e": 19.76,
 "end": false,
 "comma": false
 },
 {
 "w": "ka",
-"s": 34.27,
-"e": 34.414,
+"s": 19.76,
+"e": 19.938,
 "end": false,
 "comma": false
 },
 {
-"w": "term insurance.",
-"s": 34.44,
-"e": 34.982,
+"w": "term plan.",
+"s": 19.95,
+"e": 20.36,
 "end": true,
 "comma": false
 },
 {
 "w": "Baaki",
-"s": 35.166,
-"e": 35.502,
-"end": false,
-"comma": false
-},
-{
-"w": "₹40,000,",
-"s": 35.51,
-"e": 36.436,
-"end": false,
-"comma": true
-},
-{
-"w": "index fund",
-"s": 36.5,
-"e": 37.4,
+"s": 20.36,
+"e": 20.96,
 "end": false,
 "comma": false
 },
 {
 "w": "SIP",
-"s": 37.5,
-"e": 37.866,
+"s": 20.96,
+"e": 21.274,
 "end": false,
 "comma": false
 },
 {
-"w": "mein.",
-"s": 37.97,
-"e": 38.074,
+"w": "mein!",
+"s": 21.33,
+"e": 21.68,
 "end": true,
 "comma": false
 },
 {
 "w": "Aur",
-"s": 38.2,
-"e": 38.5,
+"s": 21.73,
+"e": 21.96,
 "end": false,
 "comma": false
 },
 {
 "w": "20",
-"s": 38.5,
-"e": 38.77,
+"s": 21.96,
+"e": 22.21,
 "end": false,
 "comma": false
 },
 {
 "w": "saal",
-"s": 38.87,
-"e": 39.538,
+"s": 22.25,
+"e": 22.33,
 "end": false,
 "comma": false
 },
 {
 "w": "baad?",
-"s": 39.578,
-"e": 39.748,
+"s": 22.38,
+"e": 22.62,
 "end": true,
 "comma": false
 },
 {
-"w": "12%",
-"s": 39.86,
-"e": 41.386,
+"w": "Lagbhag",
+"s": 22.68,
+"e": 23.19,
 "end": false,
 "comma": false
 },
 {
-"w": "pe",
-"s": 41.45,
-"e": 41.738,
-"end": false,
-"comma": false
-},
-{
-"w": "₹33 lakh.",
-"s": 41.76,
-"e": 42.892,
-"end": true,
-"comma": false
-},
-{
-"w": "10%",
-"s": 43.212,
-"e": 43.648,
-"end": false,
-"comma": false
-},
-{
-"w": "pe",
-"s": 43.66,
-"e": 44.028,
-"end": false,
-"comma": false
-},
-{
-"w": "bhi",
-"s": 44.03,
-"e": 44.316,
-"end": false,
-"comma": false
-},
-{
-"w": "₹25 lakh!",
-"s": 44.32,
-"e": 45.194,
+"w": "₹33 lakh!",
+"s": 23.2,
+"e": 23.78,
 "end": true,
 "comma": false
 },
 {
 "w": "Aur",
-"s": 45.26,
-"e": 45.49,
+"s": 23.85,
+"e": 24.002,
 "end": false,
 "comma": false
 },
 {
 "w": "bima?",
-"s": 45.49,
-"e": 46.032,
-"end": true,
-"comma": false
-},
-{
-"w": "Poore",
-"s": 46.32,
-"e": 46.72,
-"end": false,
-"comma": false
-},
-{
-"w": "₹1 crore.",
-"s": 46.72,
-"e": 47.554,
+"s": 24.04,
+"e": 24.382,
 "end": true,
 "comma": false
 },
 {
 "w": "Das",
-"s": 47.83,
-"e": 48.248,
+"s": 24.44,
+"e": 24.684,
 "end": false,
 "comma": false
 },
 {
 "w": "guna!",
-"s": 48.25,
-"e": 48.744,
+"s": 24.75,
+"e": 25.014,
 "end": true,
 "comma": false
 },
 {
-"w": "Par",
-"s": 48.87,
-"e": 49.164,
-"end": false,
-"comma": false
-},
-{
-"w": "SIP",
-"s": 49.32,
-"e": 49.54,
-"end": false,
-"comma": false
-},
-{
-"w": "mein",
-"s": 49.54,
-"e": 49.818,
-"end": false,
-"comma": false
-},
-{
-"w": "toh",
-"s": 49.86,
-"e": 49.97,
-"end": false,
-"comma": false
-},
-{
-"w": "risk",
-"s": 49.97,
-"e": 50.264,
-"end": false,
-"comma": false
-},
-{
-"w": "hai!",
-"s": 50.27,
-"e": 50.733,
+"w": "Beta...",
+"s": 25.514,
+"e": 25.894,
 "end": true,
 "comma": false
-},
-{
-"w": "Haan,",
-"s": 50.84,
-"e": 51.347,
-"end": false,
-"comma": true
-},
-{
-"w": "hai.",
-"s": 51.517,
-"e": 51.843,
-"end": true,
-"comma": false
-},
-{
-"w": "Par",
-"s": 51.85,
-"e": 52.179,
-"end": false,
-"comma": false
-},
-{
-"w": "20",
-"s": 52.18,
-"e": 52.55,
-"end": false,
-"comma": false
-},
-{
-"w": "saal",
-"s": 52.55,
-"e": 52.91,
-"end": false,
-"comma": false
-},
-{
-"w": "mein",
-"s": 52.91,
-"e": 53.36,
-"end": false,
-"comma": false
-},
-{
-"w": "equity",
-"s": 53.36,
-"e": 53.523,
-"end": false,
-"comma": false
-},
-{
-"w": "ne",
-"s": 53.53,
-"e": 53.69,
-"end": false,
-"comma": false
-},
-{
-"w": "aksar",
-"s": 53.69,
-"e": 54.031,
-"end": false,
-"comma": false
-},
-{
-"w": "FD",
-"s": 54.06,
-"e": 54.2,
-"end": false,
-"comma": false
-},
-{
-"w": "ko",
-"s": 54.2,
-"e": 54.575,
-"end": false,
-"comma": false
-},
-{
-"w": "peeche",
-"s": 54.61,
-"e": 55.123,
-"end": false,
-"comma": false
-},
-{
-"w": "chhoda",
-"s": 55.21,
-"e": 55.503,
-"end": false,
-"comma": false
-},
-{
-"w": "hai.",
-"s": 55.503,
-"e": 55.689,
-"end": true,
-"comma": false
-},
-{
-"w": "Beta,",
-"s": 55.8,
-"e": 56.459,
-"end": false,
-"comma": true
 },
 {
 "w": "ek",
-"s": 56.629,
-"e": 56.789,
-"end": false,
-"comma": false
-},
-{
-"w": "term plan",
-"s": 56.85,
-"e": 57.149,
-"end": false,
-"comma": false
-},
-{
-"w": "ka",
-"s": 57.22,
-"e": 57.3,
+"s": 25.99,
+"e": 26.14,
 "end": false,
 "comma": false
 },
 {
 "w": "form",
-"s": 57.32,
-"e": 57.641,
+"s": 26.14,
+"e": 26.444,
 "end": false,
 "comma": false
 },
 {
 "w": "mujhe",
-"s": 57.75,
-"e": 58.133,
+"s": 26.48,
+"e": 26.6,
 "end": false,
 "comma": false
 },
 {
 "w": "bhi",
-"s": 58.21,
-"e": 58.393,
+"s": 26.6,
+"e": 26.68,
 "end": false,
 "comma": false
 },
 {
 "w": "dena.",
-"s": 58.43,
-"e": 58.758,
+"s": 26.7,
+"e": 27.092,
 "end": true,
 "comma": false
 },
 {
-"w": "Toh",
-"s": 59.33,
-"e": 59.68,
+"w": "Insurance",
+"s": 27.392,
+"e": 27.92,
 "end": false,
 "comma": false
 },
 {
-"w": "rule",
-"s": 59.73,
-"e": 60.12,
-"end": false,
-"comma": false
-},
-{
-"w": "simple",
-"s": 60.12,
-"e": 60.388,
-"end": false,
-"comma": false
-},
-{
-"w": "hai:",
-"s": 60.46,
-"e": 60.54,
-"end": false,
-"comma": true
-},
-{
-"w": "insurance",
-"s": 60.56,
-"e": 61.108,
-"end": false,
-"comma": false
-},
-{
-"w": "ko",
-"s": 61.11,
-"e": 61.33,
-"end": false,
-"comma": false
-},
-{
-"w": "insurance",
-"s": 61.33,
-"e": 61.84,
-"end": false,
-"comma": false
-},
-{
-"w": "rehne",
-"s": 61.84,
-"e": 62.16,
-"end": false,
-"comma": false
-},
-{
-"w": "do,",
-"s": 62.16,
-"e": 62.257,
+"w": "alag,",
+"s": 27.92,
+"e": 28.192,
 "end": false,
 "comma": true
 },
 {
 "w": "investment",
-"s": 62.539,
-"e": 63.169,
+"s": 28.2,
+"e": 28.992,
 "end": false,
 "comma": false
 },
 {
-"w": "ko",
-"s": 63.17,
-"e": 63.363,
-"end": false,
-"comma": false
-},
-{
-"w": "investment.",
-"s": 63.38,
-"e": 64.123,
+"w": "alag!",
+"s": 29.08,
+"e": 29.16,
 "end": true,
 "comma": false
 },
 {
 "w": "Pehle",
-"s": 64.19,
-"e": 64.54,
+"s": 29.18,
+"e": 29.452,
 "end": false,
 "comma": false
 },
 {
 "w": "term plan,",
-"s": 64.54,
-"e": 65.468,
+"s": 29.46,
+"e": 29.962,
 "end": false,
 "comma": true
 },
 {
 "w": "phir",
-"s": 65.67,
-"e": 65.926,
+"s": 30.01,
+"e": 30.218,
 "end": false,
 "comma": false
 },
 {
 "w": "SIP.",
-"s": 65.966,
-"e": 66.334,
+"s": 30.34,
+"e": 30.462,
 "end": true,
 "comma": false
 },
 {
-"w": "Aur",
-"s": 66.7,
-"e": 67.12,
-"end": false,
-"comma": false
-},
-{
-"w": "haan,",
-"s": 67.12,
-"e": 67.4,
-"end": false,
-"comma": true
-},
-{
-"w": "purani",
-"s": 67.4,
-"e": 67.75,
+"w": "Purani",
+"s": 30.47,
+"e": 30.62,
 "end": false,
 "comma": false
 },
 {
 "w": "policy",
-"s": 67.75,
-"e": 68.292,
+"s": 30.62,
+"e": 30.802,
 "end": false,
 "comma": false
 },
 {
 "w": "band",
-"s": 68.36,
-"e": 68.618,
+"s": 30.81,
+"e": 31.15,
 "end": false,
 "comma": false
 },
 {
 "w": "karne",
-"s": 68.62,
-"e": 68.89,
+"s": 31.15,
+"e": 31.55,
 "end": false,
 "comma": false
 },
 {
 "w": "se",
-"s": 68.89,
-"e": 68.97,
+"s": 31.62,
+"e": 31.884,
 "end": false,
 "comma": false
 },
 {
-"w": "pehle,",
-"s": 68.99,
-"e": 69.108,
+"w": "pehle",
+"s": 31.92,
+"e": 32.21,
 "end": false,
-"comma": true
+"comma": false
 },
 {
 "w": "calculation",
-"s": 69.11,
-"e": 69.458,
-"end": false,
-"comma": false
-},
-{
-"w": "karo,",
-"s": 69.46,
-"e": 69.74,
-"end": false,
-"comma": true
-},
-{
-"w": "ya",
-"s": 69.76,
-"e": 70.08,
-"end": false,
-"comma": false
-},
-{
-"w": "advisor",
-"s": 70.08,
-"e": 70.396,
-"end": false,
-"comma": false
-},
-{
-"w": "se",
-"s": 70.58,
-"e": 70.66,
-"end": false,
-"comma": false
-},
-{
-"w": "poochho.",
-"s": 70.68,
-"e": 70.903,
-"end": true,
-"comma": false
-},
-{
-"w": "Aapke",
-"s": 71.207,
-"e": 71.479,
-"end": false,
-"comma": false
-},
-{
-"w": "ghar",
-"s": 71.48,
-"e": 71.72,
-"end": false,
-"comma": false
-},
-{
-"w": "mein",
-"s": 71.72,
-"e": 71.87,
-"end": false,
-"comma": false
-},
-{
-"w": "kitni",
-"s": 71.87,
-"e": 72.309,
-"end": false,
-"comma": false
-},
-{
-"w": "policies",
-"s": 72.31,
-"e": 72.807,
-"end": false,
-"comma": false
-},
-{
-"w": "hain?",
-"s": 72.807,
-"e": 72.9,
-"end": true,
-"comma": false
-},
-{
-"w": "Comment",
-"s": 73.285,
-"e": 73.71,
-"end": false,
-"comma": false
-},
-{
-"w": "mein",
-"s": 73.71,
-"e": 74.015,
-"end": false,
-"comma": false
-},
-{
-"w": "batao,",
-"s": 74.02,
-"e": 74.255,
-"end": false,
-"comma": true
-},
-{
-"w": "aur",
-"s": 74.29,
-"e": 74.599,
-"end": false,
-"comma": false
-},
-{
-"w": "ye",
-"s": 74.84,
-"e": 75.048,
-"end": false,
-"comma": false
-},
-{
-"w": "video",
-"s": 75.06,
-"e": 75.168,
-"end": false,
-"comma": false
-},
-{
-"w": "papa",
-"s": 75.17,
-"e": 75.36,
-"end": false,
-"comma": false
-},
-{
-"w": "ko",
-"s": 75.36,
-"e": 75.752,
+"s": 32.21,
+"e": 32.68,
 "end": false,
 "comma": false
 },
 {
 "w": "zaroor",
-"s": 75.8,
-"e": 76.244,
+"s": 32.68,
+"e": 33.03,
+"end": false,
+"comma": false
+},
+{
+"w": "karo.",
+"s": 33.03,
+"e": 33.256,
+"end": true,
+"comma": false
+},
+{
+"w": "Ye",
+"s": 33.33,
+"e": 33.69,
+"end": false,
+"comma": false
+},
+{
+"w": "reel",
+"s": 33.69,
+"e": 33.96,
+"end": false,
+"comma": false
+},
+{
+"w": "uncle",
+"s": 33.96,
+"e": 34.262,
+"end": false,
+"comma": false
+},
+{
+"w": "ko",
+"s": 34.27,
+"e": 34.36,
 "end": false,
 "comma": false
 },
 {
 "w": "bhejo!",
-"s": 76.33,
-"e": 76.664,
+"s": 34.37,
+"e": 34.705,
 "end": true,
 "comma": false
 }
