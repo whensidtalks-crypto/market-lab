@@ -9,7 +9,7 @@ import { Burst, cl, ease, FPS, Grain } from "../sip/fx";
 import words from "./captions.json";
 import sync from "./lipsync.json";
 
-const C = {
+export const C = {
   ink: "#0f1b3d",
   gold: "#ffc21a",
   gold2: "#f59e0b",
@@ -79,13 +79,13 @@ const EXPR_AT: [number, ExprName][] = [
 const exprAt = (_p: number, t: number) => [...EXPR_AT].reverse().find(([s]) => t >= s)?.[1];
 
 /* ---------- building blocks ---------- */
-const Pop: React.FC<{ at?: number; children: React.ReactNode; style?: React.CSSProperties; from?: number; damping?: number }> = ({ at = 0, children, style, from = 0.4, damping = 11 }) => {
+export const Pop: React.FC<{ at?: number; children: React.ReactNode; style?: React.CSSProperties; from?: number; damping?: number }> = ({ at = 0, children, style, from = 0.4, damping = 11 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - at, fps, config: { damping, stiffness: 190, mass: 0.7 } });
   return <div style={{ scale: from + (1 - from) * s, opacity: interpolate(s, [0, 0.25], [0, 1], cl), ...style }}>{children}</div>;
 };
-const Sticker = (c: string, d = 7, ink = C.ink, sw = 3): React.CSSProperties => ({ color: c, textShadow: `0 ${d}px 0 ${ink}`, WebkitTextStroke: `${sw}px ${ink}`, paintOrder: "stroke fill" });
+export const Sticker = (c: string, d = 7, ink = C.ink, sw = 3): React.CSSProperties => ({ color: c, textShadow: `0 ${d}px 0 ${ink}`, WebkitTextStroke: `${sw}px ${ink}`, paintOrder: "stroke fill" });
 const Head: React.FC<{ lines: [string, string, number?][]; at?: number; top?: number; left?: number; width?: number; center?: boolean }> = ({ lines, at = 0, top = 150, left = X0, width = 1720, center }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -102,17 +102,17 @@ const Head: React.FC<{ lines: [string, string, number?][]; at?: number; top?: nu
     </div>
   );
 };
-const Box: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; at?: number; pad?: number; bg?: string; from?: number }> = ({ children, style, at = 0, pad = 32, bg = "#fff", from = 0.75 }) => (
+export const Box: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; at?: number; pad?: number; bg?: string; from?: number }> = ({ children, style, at = 0, pad = 32, bg = "#fff", from = 0.75 }) => (
   <Pop at={at} from={from} damping={14} style={{ position: "absolute", ...style }}>
     <div style={{ background: bg, borderRadius: 36, border: `5px solid ${C.ink}`, boxShadow: `0 12px 0 ${C.ink}, 0 30px 60px #0f1b3d22`, padding: pad, position: "relative", overflow: "hidden", height: "100%", boxSizing: "border-box" }}>{children}</div>
   </Pop>
 );
-const Chip: React.FC<{ color: string; children: React.ReactNode; style?: React.CSSProperties; dark?: boolean }> = ({ color, children, style, dark }) => (
+export const Chip: React.FC<{ color: string; children: React.ReactNode; style?: React.CSSProperties; dark?: boolean }> = ({ color, children, style, dark }) => (
   <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "8px 24px", borderRadius: 999, background: color, color: dark ? C.ink : "#fff", fontFamily: "Inter", fontWeight: 900, fontSize: 32, letterSpacing: 1, border: `4px solid ${C.ink}`, boxShadow: `0 6px 0 ${C.ink}`, whiteSpace: "nowrap", ...style }}>
     {children}
   </div>
 );
-const Stamp: React.FC<{ at: number; text: string; color?: string; rot?: number; size?: number; style?: React.CSSProperties; dark?: boolean }> = ({ at, text, color = C.red, rot = -8, size = 80, style, dark }) => {
+export const Stamp: React.FC<{ at: number; text: string; color?: string; rot?: number; size?: number; style?: React.CSSProperties; dark?: boolean }> = ({ at, text, color = C.red, rot = -8, size = 80, style, dark }) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [at, at + 6], [0, 1], { ...cl, easing: ease });
   if (f < at) return null;
@@ -122,7 +122,7 @@ const Stamp: React.FC<{ at: number; text: string; color?: string; rot?: number; 
     </div>
   );
 };
-const Shake: React.FC<{ at: number; dur?: number; amp?: number; children: React.ReactNode }> = ({ at, dur = 12, amp = 12, children }) => {
+export const Shake: React.FC<{ at: number; dur?: number; amp?: number; children: React.ReactNode }> = ({ at, dur = 12, amp = 12, children }) => {
   const f = useCurrentFrame();
   const k = f >= at && f < at + dur ? 1 - (f - at) / dur : 0;
   return <AbsoluteFill style={{ translate: `${(random(`sx${f}`) - 0.5) * amp * 2 * k}px ${(random(`sy${f}`) - 0.5) * amp * 2 * k}px` }}>{children}</AbsoluteFill>;
@@ -130,8 +130,8 @@ const Shake: React.FC<{ at: number; dur?: number; amp?: number; children: React.
 const Note: React.FC<{ children: React.ReactNode; top?: number; left?: number; width?: number }> = ({ children, top = 822, left = 420, width = 1400 }) => (
   <div style={{ position: "absolute", left, top, width, fontFamily: "Inter", fontWeight: 700, fontSize: 21, color: "#0f1b3d88", lineHeight: 1.3 }}>{children}</div>
 );
-const lakh = (v: number) => `₹${v.toFixed(v < 10 ? 1 : 0)} L`;
-const Sparkles: React.FC<{ n?: number; seed?: string }> = ({ n = 12, seed = "spk" }) => {
+export const lakh = (v: number) => `₹${v.toFixed(v < 10 ? 1 : 0)} L`;
+export const Sparkles: React.FC<{ n?: number; seed?: string }> = ({ n = 12, seed = "spk" }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -200,7 +200,7 @@ const Person: React.FC<{ size: number; kind: "rohan" | "uncle"; talk?: boolean }
     </svg>
   );
 };
-const Bond: React.FC<{ w: number; stamp?: number; stampText?: string }> = ({ w, stamp = 0, stampText = "MATURITY ₹20 LAKH" }) => (
+export const Bond: React.FC<{ w: number; stamp?: number; stampText?: string }> = ({ w, stamp = 0, stampText = "MATURITY ₹20 LAKH" }) => (
   <div style={{ width: w, height: w * 1.25, background: "#fffdf4", border: `6px solid ${C.ink}`, borderRadius: 18, boxShadow: `0 14px 0 ${C.ink}`, position: "relative", overflow: "hidden", padding: 34, boxSizing: "border-box" }}>
     <div style={{ position: "absolute", inset: 14, border: `4px double ${C.gold2}`, borderRadius: 10 }} />
     <div style={{ fontFamily: "Inter", fontWeight: 900, fontSize: w * 0.05, color: C.gold2, letterSpacing: 4, textAlign: "center", marginTop: 10 }}>LIFE INSURANCE</div>
@@ -218,7 +218,7 @@ const Bond: React.FC<{ w: number; stamp?: number; stampText?: string }> = ({ w, 
     )}
   </div>
 );
-const Shield: React.FC<{ size: number; color: string; label: string; sub?: string; crack?: number }> = ({ size, color, label, sub, crack = 0 }) => (
+export const Shield: React.FC<{ size: number; color: string; label: string; sub?: string; crack?: number }> = ({ size, color, label, sub, crack = 0 }) => (
   <div style={{ position: "relative", width: size, height: size * 1.12 }}>
     <svg viewBox="0 0 200 224" width={size} height={size * 1.12} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       <path d="M100 8 L188 40 L180 120 Q170 184 100 216 Q30 184 20 120 L12 40 Z" fill={color} stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />
@@ -230,7 +230,7 @@ const Shield: React.FC<{ size: number; color: string; label: string; sub?: strin
     </div>
   </div>
 );
-const Bills: React.FC<{ w: number; n?: number; color?: string }> = ({ w, n = 5, color = C.green }) => (
+export const Bills: React.FC<{ w: number; n?: number; color?: string }> = ({ w, n = 5, color = C.green }) => (
   <div style={{ position: "relative", width: w, height: w * 0.5 + n * 12 }}>
     {Array.from({ length: n }).map((_, i) => (
       <div key={i} style={{ position: "absolute", left: i * 4, top: (n - 1 - i) * 12, width: w, height: w * 0.5, borderRadius: 14, background: color, border: `5px solid ${C.ink}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -239,7 +239,7 @@ const Bills: React.FC<{ w: number; n?: number; color?: string }> = ({ w, n = 5, 
     ))}
   </div>
 );
-const House: React.FC<{ w: number }> = ({ w }) => (
+export const House: React.FC<{ w: number }> = ({ w }) => (
   <svg viewBox="0 0 240 220" width={w} height={w * 0.92}>
     <path d="M20 100 L120 20 L220 100" fill="none" stroke={C.ink} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" />
     <rect x={44} y={96} width={152} height={114} rx={8} fill="#fff" stroke={C.ink} strokeWidth={8} />
