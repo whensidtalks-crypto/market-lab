@@ -56,12 +56,12 @@ const Arm: React.FC<{ x: number; y: number; a1: number; a2: number; sleeve: stri
   </g>
 );
 
-const Character: React.FC<{ who: "U" | "R" }> = ({ who }) => {
+export const Character: React.FC<{ who: "U" | "R"; moodO?: Mood; talkO?: boolean }> = ({ who, moodO, talkO }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const talk = speaking(t, who);
+  const talk = talkO ?? speaking(t, who);
   const open = talk ? mouthAt(f) : 0;
-  const mood = moodAt(who, t);
+  const mood = moodO ?? moodAt(who, t);
   const face = who === "U" ? 1 : -1; // looks toward the other person
   const uncle = who === "U";
   const skin = uncle ? "#e0a57c" : "#f1c29a";
@@ -163,7 +163,7 @@ const Character: React.FC<{ who: "U" | "R" }> = ({ who }) => {
 };
 
 /* ---------------- living room ---------------- */
-const Room: React.FC = () => {
+export const Room: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg, #fbe9cf 0%, #f5dcb8 62%)" }}>
