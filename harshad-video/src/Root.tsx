@@ -14,6 +14,7 @@ import { TughlaqThumb } from "./tughlaq/TughlaqThumb";
 import { AvatarTestComposition, ExprSheetStill } from "./avatar/AvatarTest";
 import { CryptoComposition } from "./crypto/CryptoReel";
 import { BuffettComposition } from "./buffett/BuffettReel";
+import { PolicyComposition } from "./policy/PolicyStory";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
       <AvatarTestComposition />
       <CryptoComposition />
       <BuffettComposition />
+      <PolicyComposition />
       <ExprSheetStill />
       {(["chhapo", "atm", "lakh"] as const).map((v) => (
         <Still key={v} id={`TughlaqThumb-${v}`} component={TughlaqThumb} defaultProps={{ variant: v }} width={1920} height={1080} />
