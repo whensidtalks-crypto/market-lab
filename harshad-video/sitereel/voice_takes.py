@@ -1,7 +1,7 @@
 # v3: voice the WHOLE narration as one take (one model, one voice), several takes; keep every take a cold (hint-free) transcription passes.
 import base64, os, re, subprocess, sys
 sys.path.insert(0, "kakeibo"); import gemini_tts as g
-MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
 NEED = [r"book karne", r"ruko", r"numbers dekho", r"70", r"mint\s*with\s*sid", r"38", r"rent pe", r"invest karo", r"81",
         r"plan badla", r"term insurance", r"budget m", r"bada decision", r"check karo"]
 STYLE = ("### DIRECTOR'S NOTES\nCharacter: one energetic Hinglish finance creator telling a short, clear story about his friend Rohan to the viewer. One single narrator voice throughout.\n"
@@ -14,8 +14,8 @@ def cold(path):
         {"text": "Write down exactly what is heard, phonetically, in Roman letters, word by word. Write numbers as digits. Do not correct or guess brand names; spell them exactly as they sound."}]}]})
     return r["candidates"][0]["content"]["parts"][0]["text"].strip()
 env = dict(os.environ, TTS_STYLE=STYLE, TTS_TEMPO=os.environ.get("TEMPO", "1.05"))
-os.makedirs("sitereel/takes", exist_ok=True)
-want = int(sys.argv[1]) if len(sys.argv) > 1 else 3; got = 0; n = 0
+os.makedirs("sitereel/takes", exist_ok=True); n0 = int(os.environ.get("N0", "0"))
+want = int(sys.argv[1]) if len(sys.argv) > 1 else 3; got = 0; n = n0
 for m in MODELS:
     for attempt in range(3):
         if got >= want: break
