@@ -1,4 +1,4 @@
-/* mintwithsid.com promo reel v2 (1080x1920, render at --scale=1.3333 for 2K 1440x2560, ~36 s): Rohan is about to book an
+/* mintwithsid.com promo reel v3 (1080x1920, render at --scale=1.3333 for 2K 1440x2560, ~36 s): Rohan is about to book an
    ₹80 lakh flat; the site's ADVANCED calculators stop him and he switches to a better plan. Screens are recreated in the site's own style (mint palette,
    Bricolage Grotesque); every figure comes from the site's formulas (sitereel/calc.js → numbers.json).
    Layout: header y 40-200 · phone / scene y 230-1330 · captions y 1360 · Rohan (left) + Sid narrator (right) below. */
@@ -163,8 +163,8 @@ const Donut: React.FC<{ p: number; size: number }> = ({ p, size }) => {
 // 0 · HOOK: about to tap BOOK NOW on an ₹80 lakh flat... STOP.
 const S0: React.FC = () => {
   const f = useCurrentFrame();
-  const stop = wf(0, 9); // "tabhi"
-  const calc = wf(0, 11); // "calculator"
+  const stop = wf(0, 9); // "ruko!"
+  const calc = wf(0, 10); // "Pehle"
   const sh = f >= stop && f < stop + 14 ? (((f * 7919) % 13) - 6) * 3 : 0;
   const reach = interpolate(f, [0, stop], [0, 1], cl);
   return (
@@ -188,7 +188,7 @@ const S0: React.FC = () => {
           <div style={{ rotate: "-8deg", scale: interpolate(f, [stop, stop + 6], [2.2, 1], { ...cl, easing: ease }), opacity: interpolate(f, [stop, stop + 4], [0, 1], cl), background: M.loss, color: "#fff", fontFamily: BR, fontWeight: 800, fontSize: 190, padding: "0 60px", borderRadius: 40, border: "10px solid #fff", boxShadow: "0 20px 60px #0009", letterSpacing: -4 }}>STOP ✋</div>
         </div>
       )}
-      {f >= calc && <Pop at={calc} from={0.2} d={9} style={{ position: "absolute", right: 70, top: 930, rotate: "8deg" }}><Pill bg={M.ink} c={M.mint2} size={44} style={{ border: `5px solid ${M.mint2}` }}>🧮 EK CALCULATOR</Pill></Pop>}
+      {f >= calc && <Pop at={calc} from={0.2} d={9} style={{ position: "absolute", right: 70, top: 930, rotate: "8deg" }}><Pill bg={M.ink} c={M.mint2} size={44} style={{ border: `5px solid ${M.mint2}` }}>🧮 PEHLE NUMBERS DEKHO</Pill></Pop>}
     </div>
   );
 };
@@ -196,10 +196,10 @@ const S0: React.FC = () => {
 const S1: React.FC = () => {
   const f = useCurrentFrame();
   const a = fr(SC[1]);
-  const p = interpolate(f, [wf(1, 4), wf(1, 7)], [0, N.flatEmi / 80000], { ...cl, easing: ease });
+  const p = interpolate(f, [wf(1, 4), wf(1, 9)], [0, N.flatEmi / 80000], { ...cl, easing: ease });
   return (
     <>
-      <Glow x={540} y={700} r={560} c={M.loss} o={interpolate(f, [wf(1, 7), wf(1, 7) + 10], [0.1, 0.35], cl)} />
+      <Glow x={540} y={700} r={560} c={M.loss} o={interpolate(f, [wf(1, 9), wf(1, 9) + 10], [0.1, 0.35], cl)} />
       <Pop at={a} from={0.7} style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative", width: 620, height: 620 }}>
           <Donut p={p} size={620} />
@@ -211,7 +211,7 @@ const S1: React.FC = () => {
       </Pop>
       <Pop at={wf(1, 1)} from={0.4} style={{ position: "absolute", left: 60, top: 230 }}><div style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 30, color: M.mint2 }}>SALARY</div><Big c="#fff" size={78}>₹80,000</Big></Pop>
       <Pop at={wf(1, 4)} from={0.4} style={{ position: "absolute", right: 60, top: 230, textAlign: "right" }}><div style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 30, color: "#ff8570" }}>EMI</div><Big c="#ff8570" size={78}><Count from={0} to={N.flatEmi} at={wf(1, 4)} dur={16} fmt={inr} /></Big></Pop>
-      <Sticker at={wf(1, 7)} x={170} y={985} bg={M.loss} rot={-5} size={74}>70% SALARY GAYI! 😰</Sticker>
+      <Sticker at={wf(1, 9)} x={170} y={985} bg={M.loss} rot={-5} size={74}>70% SALARY GAYI! 😰</Sticker>
     </>
   );
 };
@@ -230,7 +230,7 @@ const S2: React.FC = () => {
           <Field l="Monthly living expenses" v="₹30,000" at={a + 13} />
           <Field l="Savings to protect" v="20%" at={a + 16} />
           <div style={{ background: "#fff", border: `2px solid ${M.line}`, borderRadius: 22, padding: "18px 22px", marginTop: 8 }}>
-            {([["Bank may sanction", N.el.Lb, "#9aa5a1", wf(2, 6)], ["You can comfortably afford", N.el.L, M.mint, wf(2, 12)]] as const).map(([l, v, c, at]) => (
+            {([["Bank may sanction", N.el.Lb, "#9aa5a1", wf(2, 7)], ["You can comfortably afford", N.el.L, M.mint, wf(2, 14)]] as const).map(([l, v, c, at]) => (
               <div key={l} style={{ marginBottom: 14, opacity: f >= at - 2 ? 1 : 0.25 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Inter", fontWeight: 700, fontSize: 24, color: M.mut }}><span>{l}</span><span style={{ fontFamily: BR, fontWeight: 800, fontSize: 34, color: c === M.mint ? M.mintd : M.ink }}>{L(v)}</span></div>
                 <div style={{ height: 34, background: M.bg, borderRadius: 12, marginTop: 6, overflow: "hidden" }}><div style={{ width: `${bar(v, at) * 100}%`, height: "100%", background: c, borderRadius: 12 }} /></div>
@@ -238,12 +238,12 @@ const S2: React.FC = () => {
             ))}
           </div>
           <div style={{ height: 12 }} />
-          <Verdict at={wf(2, 12) + 8} tone="g">Your own budget is the limit, not the bank.</Verdict>
+          <Verdict at={wf(2, 14) + 8} tone="g">Your own budget is the limit, not the bank.</Verdict>
         </Phone>
         <Tap at={a + 22} x={760} y={760} />
       </Float>
-      <Sticker at={wf(2, 6)} x={36} y={222} rot={-5} bg={M.mut} size={50}>BANK: ₹44 L 🏦</Sticker>
-      <Sticker at={wf(2, 12)} x={600} y={236} rot={5} bg={M.mint} size={50}>BUDGET: ₹38 L ✅</Sticker>
+      <Sticker at={wf(2, 7)} x={36} y={222} rot={-5} bg={M.mut} size={50}>BANK: ₹44 L 🏦</Sticker>
+      <Sticker at={wf(2, 14)} x={600} y={236} rot={5} bg={M.mint} size={50}>BUDGET: ₹38 L ✅</Sticker>
     </>
   );
 };
@@ -251,7 +251,7 @@ const S2: React.FC = () => {
 const S3: React.FC = () => {
   const f = useCurrentFrame();
   const a = fr(SC[3]);
-  const draw = interpolate(f, [a + 8, wf(3, 9)], [0, 1], { ...cl, easing: ease });
+  const draw = interpolate(f, [a + 8, wf(3, 15)], [0, 1], { ...cl, easing: ease });
   const W = 620, Hh = 420, max = 2.3e7;
   const ser = [[0, 1.6e6 + 560000, 2160000], ...N.rb.ser];
   const n = Math.max(2, Math.min(16, Math.ceil(draw * 16)));
@@ -281,20 +281,20 @@ const S3: React.FC = () => {
             </div>
           </div>
           <div style={{ height: 14 }} />
-          <Result l="Renting is ahead by" at={wf(3, 10)} big c={M.mintd}><Count from={0} to={(N.rb.nr - N.rb.nb) / 1e5} at={wf(3, 10)} dur={18} fmt={(x) => `₹${x.toFixed(2)} L`} /></Result>
+          <Result l="Renting is ahead by" at={wf(3, 17)} big c={M.mintd}><Count from={0} to={(N.rb.nr - N.rb.nb) / 1e5} at={wf(3, 17)} dur={18} fmt={(x) => `₹${x.toFixed(2)} L`} /></Result>
         </Phone>
       </Float>
-      <Sticker at={wf(3, 10)} x={420} y={240} rot={6} bg={M.mint} size={64}>+₹81 LAKH 🤯</Sticker>
-      <Burst at={wf(3, 10)} x={760} y={320} color={M.mint2} n={22} spread={360} />
+      <Sticker at={wf(3, 17)} x={420} y={240} rot={6} bg={M.mint} size={64}>+₹81 LAKH 🤯</Sticker>
+      <Burst at={wf(3, 17)} x={760} y={320} color={M.mint2} n={22} spread={360} />
     </>
   );
 };
 // 4-5 · the new plan, step by step (roadmap)
 const STEPS: { at: () => number; icon: string; t: string; v: string; sub: string }[] = [
   { at: () => wf(4, 6), icon: "🛟", t: "Emergency fund", v: inr(N.ef.T), sub: `${N.ef.mo.toFixed(1)} months of expenses` },
-  { at: () => wf(4, 9), icon: "☂️", t: "Term cover", v: `₹${(N.ln.add / 1e7).toFixed(1)} Cr`, sub: "Life Insurance Need" },
-  { at: () => wf(5, 2), icon: "📈", t: "SIP every month", v: "Rent + invest", sub: "Rent vs Buy" },
-  { at: () => wf(5, 4), icon: "🏠", t: "Ghar, apni shart pe", v: "Within budget", sub: "Loan Eligibility" },
+  { at: () => wf(4, 9), icon: "☂️", t: "Term insurance", v: `₹${(N.ln.add / 1e7).toFixed(1)} Cr`, sub: "Life Insurance Need" },
+  { at: () => wf(5, 3), icon: "📈", t: "SIP every month", v: "Rent + invest", sub: "Rent vs Buy" },
+  { at: () => wf(5, 8), icon: "🏠", t: "Ghar, apne budget mein", v: "Within budget", sub: "Loan Eligibility" },
 ];
 const S4: React.FC = () => {
   const f = useCurrentFrame();
@@ -304,7 +304,7 @@ const S4: React.FC = () => {
     <>
       <Glow x={540} y={760} r={620} c={M.mint2} o={0.35} />
       <Pop at={a} from={0.4} d={9} style={{ position: "absolute", left: 0, right: 0, top: 225, display: "flex", justifyContent: "center", gap: 18, alignItems: "center" }}>
-        <Big c={M.ink} size={84}>ROHAN KA</Big><Pill bg={M.mint} size={70} style={{ rotate: "-4deg", padding: "4px 30px" }}>PLAN v2 🔁</Pill>
+        <Big c={M.ink} size={84}>ROHAN KA</Big><Pill bg={M.mint} size={70} style={{ rotate: "-4deg", padding: "4px 30px" }}>NAYA PLAN ✅</Pill>
       </Pop>
       <div style={{ position: "absolute", left: 158, top: 400, width: 10, height: 860, background: M.line, borderRadius: 5 }}>
         <div style={{ width: "100%", height: `${lineH * 100}%`, background: M.mint, borderRadius: 5 }} />
@@ -339,13 +339,13 @@ const S6: React.FC = () => {
   const f = useCurrentFrame();
   const a = fr(SC[6]);
   const url = "mintwithsid.com";
-  const typeAt = wf(6, 5);
+  const typeAt = wf(6, 8);
   const n = Math.round(interpolate(f, [typeAt, typeAt + 14], [0, url.length], cl));
   const pulse = 1 + Math.sin((f - a) / 5) * 0.03;
   return (
     <>
       <Glow x={540} y={640} r={600} c={M.mint} o={0.45} />
-      <Pop at={a} from={0.5} style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center" }}><Big c="#fff" size={64}>Bada decision aane wala hai? 🤔</Big></Pop>
+      <Pop at={a} from={0.5} style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center" }}><Big c="#fff" size={64}>Bada decision? Pehle check karo 🤔</Big></Pop>
       <Pop at={a + 6} from={0.3} d={9} style={{ position: "absolute", left: 0, right: 0, top: 370, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ filter: `drop-shadow(0 0 50px ${M.mint2})` }}><Logo size={210} /></div>
       </Pop>
@@ -356,12 +356,12 @@ const S6: React.FC = () => {
         </div>
       </Pop>
       <div style={{ position: "absolute", left: 0, right: 0, top: 830, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, padding: "0 70px" }}>
-        {["8 ADVANCED CALCULATORS", "52 FREE TOOLS", "RUNS IN YOUR BROWSER"].map((t, i) => <Pop key={t} at={wf(6, 9) + i * 3} from={0.5}><Pill bg={i === 0 ? M.mint : "#ffffff18"} c={i === 0 ? M.dark : M.mint2} size={38} style={{ border: `3px solid ${M.mint2}` }}>{t}</Pill></Pop>)}
+        {["8 ADVANCED CALCULATORS", "52 FREE TOOLS", "RUNS IN YOUR BROWSER"].map((t, i) => <Pop key={t} at={wf(6, 10) + i * 3} from={0.5}><Pill bg={i === 0 ? M.mint : "#ffffff18"} c={i === 0 ? M.dark : M.mint2} size={38} style={{ border: `3px solid ${M.mint2}` }}>{t}</Pill></Pop>)}
       </div>
-      <Pop at={wf(6, 10)} from={0.5} style={{ position: "absolute", left: 0, right: 0, top: 1050, display: "flex", justifyContent: "center" }}>
+      <Pop at={wf(6, 13)} from={0.5} style={{ position: "absolute", left: 0, right: 0, top: 1050, display: "flex", justifyContent: "center" }}>
         <div style={{ scale: pulse, background: M.mint, color: M.dark, fontFamily: BR, fontWeight: 800, fontSize: 54, padding: "24px 54px", borderRadius: 32, boxShadow: `0 12px 0 ${M.mintd}, 0 0 60px ${M.mint2}88` }}>Bilkul FREE · Try now →</div>
       </Pop>
-      <Tap at={wf(6, 10) + 14} x={720} y={1100} />
+      <Tap at={wf(6, 13) + 14} x={720} y={1100} />
     </>
   );
 };
@@ -386,7 +386,7 @@ const Scenes: React.FC = () => {
 const isDark = (t: number) => DARK[sceneAt(t)];
 
 /* ---------- Rohan + narrator ---------- */
-const MOOD: [number, "happy" | "worried" | "shock" | "think" | "smug" | "neutral"][] = [[0, "happy"], [ws(0, 9), "shock"], [SC[1], "worried"], [ws(1, 7), "shock"], [SC[2], "think"], [ws(2, 12), "smug"], [ws(3, 10), "shock"], [SC[4], "think"], [ws(4, 3), "smug"], [SC[5], "happy"]];
+const MOOD: [number, "happy" | "worried" | "shock" | "think" | "smug" | "neutral"][] = [[0, "happy"], [ws(0, 9), "shock"], [SC[1], "worried"], [ws(1, 9), "shock"], [SC[2], "think"], [ws(2, 14), "smug"], [ws(3, 17), "shock"], [SC[4], "think"], [ws(4, 3), "smug"], [SC[5], "happy"]];
 const People: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
@@ -447,13 +447,13 @@ const Hud: React.FC = () => {
 
 type Cue = [number, string, number];
 const CUES: Cue[] = [
-  [0, "sip/braam", 0.45], [0.05, "sip/heartbeat", 0.35], [ws(0, 9), "sfx/impact", 0.6], [ws(0, 9), "sfx/stamp", 0.5], [ws(0, 11), "sfx/pop", 0.45],
+  [0, "sip/braam", 0.45], [0.05, "sip/heartbeat", 0.35], [ws(0, 9), "sfx/impact", 0.6], [ws(0, 9), "sfx/stamp", 0.5], [ws(0, 10), "sfx/pop", 0.45],
   ...SC.slice(1).filter((_, i) => i !== 4).map((s): Cue => [s, "sfx/whoosh", 0.22]),
-  [ws(1, 4), "sip/counter", 0.35], [ws(1, 7), "sfx/glitch", 0.4], [ws(1, 7), "sfx/stamp", 0.4],
-  [SC[2] + 0.1, "sip/notif", 0.45], [ws(2, 6), "sfx/stamp", 0.4], [ws(2, 12), "sfx/stamp", 0.45], [ws(2, 12), "sip/shimmer", 0.35],
-  [ws(3, 10), "sfx/cash", 0.5], [ws(3, 10), "sip/shimmer", 0.35], [ws(4, 3), "sfx/pop", 0.45],
-  [ws(4, 6), "sfx/pop", 0.4], [ws(4, 9), "sfx/pop", 0.4], [ws(5, 2), "sfx/pop", 0.4], [ws(5, 4), "sfx/cash", 0.45], [ws(5, 4), "sfx/crowd", 0.2],
-  [SC[6], "sip/riser", 0.3], [ws(6, 5), "sip/notif", 0.4], [ws(6, 10), "sfx/pop", 0.45],
+  [ws(1, 4), "sip/counter", 0.35], [ws(1, 9), "sfx/glitch", 0.4], [ws(1, 9), "sfx/stamp", 0.4],
+  [SC[2] + 0.1, "sip/notif", 0.45], [ws(2, 7), "sfx/stamp", 0.4], [ws(2, 14), "sfx/stamp", 0.45], [ws(2, 14), "sip/shimmer", 0.35],
+  [ws(3, 17), "sfx/cash", 0.5], [ws(3, 17), "sip/shimmer", 0.35], [ws(4, 3), "sfx/pop", 0.45],
+  [ws(4, 6), "sfx/pop", 0.4], [ws(4, 9), "sfx/pop", 0.4], [ws(5, 3), "sfx/pop", 0.4], [ws(5, 8), "sfx/cash", 0.45], [ws(5, 8), "sfx/crowd", 0.2],
+  [SC[6], "sip/riser", 0.3], [ws(6, 8), "sip/notif", 0.4], [ws(6, 13), "sfx/pop", 0.45],
 ];
 
 export const SiteReel: React.FC = () => (
