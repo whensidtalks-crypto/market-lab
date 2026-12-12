@@ -9,7 +9,7 @@
 PARTS = [
  [("रोहन अस्सी_लाख का flat book करने ही वाला था... तभी एक calculator ने उसे रोक लिया!", "Rohan ₹80_lakh ka flat book karne hi wala tha... tabhi ek calculator ne use rok liya!"),
   ("Salary अस्सी_हज़ार, और EMI छप्पन_हज़ार. Salary का सत्तर_परसेंट!", "Salary ₹80,000, aur EMI ₹56,000. Salary ka 70%!")],
- [("Mint_with_Sid_dot_com के Loan_Eligibility ने बोला: bank चवालीस_लाख देगा, पर budget सिर्फ़ अड़तीस_लाख!", "mintwithsid.com ke Loan_Eligibility ne bola: bank ₹44_lakh dega, par budget sirf ₹38_lakh!"),
+ [("मिंट_विथ_सिड_डॉट_कॉम के Loan_Eligibility ने बोला: bank चवालीस_लाख देगा, पर budget सिर्फ़ अड़तीस_लाख!", "mintwithsid.com ke Loan_Eligibility ne bola: bank ₹44_lakh dega, par budget sirf ₹38_lakh!"),
   ("Rent_vs_Buy: rent पे रहके invest करो, तो पंद्रह साल में इक्यासी_लाख ज़्यादा!", "Rent_vs_Buy: rent pe rehke invest karo, toh 15 saal mein ₹81_lakh zyada!")],
  [("तो रोहन ने plan बदला: पहले emergency fund, फिर एक_पॉइंट_आठ_करोड़ का term cover.", "Toh Rohan ne plan badla: pehle emergency fund, phir ₹1.8_crore ka term cover."),
   ("और हर महीने SIP. घर लेगा, पर अपनी शर्त पे!", "Aur har mahine SIP. Ghar lega, par apni shart pe!"),

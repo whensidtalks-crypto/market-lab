@@ -2,581 +2,581 @@
 {
 "w": "Rohan",
 "s": 0.2,
-"e": 0.74,
+"e": 0.95,
 "end": false,
 "comma": false
 },
 {
 "w": "₹80 lakh",
-"s": 0.74,
-"e": 1.33,
+"s": 0.95,
+"e": 1.89,
 "end": false,
 "comma": false
 },
 {
 "w": "ka",
-"s": 1.34,
-"e": 1.51,
+"s": 1.89,
+"e": 2.214,
 "end": false,
 "comma": false
 },
 {
 "w": "flat",
-"s": 1.52,
-"e": 1.8,
+"s": 2.32,
+"e": 2.602,
 "end": false,
 "comma": false
 },
 {
 "w": "book",
-"s": 1.9,
-"e": 1.98,
+"s": 2.63,
+"e": 2.712,
 "end": false,
 "comma": false
 },
 {
 "w": "karne",
-"s": 2.0,
-"e": 2.08,
+"s": 2.73,
+"e": 2.81,
 "end": false,
 "comma": false
 },
 {
 "w": "hi",
-"s": 2.1,
-"e": 2.18,
+"s": 2.83,
+"e": 3.018,
 "end": false,
 "comma": false
 },
 {
 "w": "wala",
-"s": 2.2,
-"e": 2.57,
+"s": 3.09,
+"e": 3.49,
 "end": false,
 "comma": false
 },
 {
 "w": "tha...",
-"s": 2.57,
-"e": 2.8,
+"s": 3.49,
+"e": 3.8,
 "end": true,
 "comma": false
 },
 {
 "w": "tabhi",
-"s": 2.81,
-"e": 3.128,
+"s": 3.83,
+"e": 4.23,
 "end": false,
 "comma": false
 },
 {
 "w": "ek",
-"s": 3.16,
-"e": 3.308,
+"s": 4.24,
+"e": 4.548,
 "end": false,
 "comma": false
 },
 {
 "w": "calculator",
-"s": 3.32,
-"e": 3.9,
+"s": 4.57,
+"e": 5.29,
 "end": false,
 "comma": false
 },
 {
 "w": "ne",
-"s": 3.9,
-"e": 4.034,
+"s": 5.29,
+"e": 5.626,
 "end": false,
 "comma": false
 },
 {
 "w": "use",
-"s": 4.16,
-"e": 4.32,
+"s": 5.75,
+"e": 5.89,
 "end": false,
 "comma": false
 },
 {
 "w": "rok",
-"s": 4.42,
-"e": 4.76,
+"s": 5.89,
+"e": 6.07,
 "end": false,
 "comma": false
 },
 {
 "w": "liya!",
-"s": 4.76,
-"e": 4.97,
+"s": 6.07,
+"e": 6.24,
 "end": true,
 "comma": false
 },
 {
 "w": "Salary",
-"s": 4.97,
-"e": 5.55,
+"s": 6.24,
+"e": 6.95,
 "end": false,
 "comma": false
 },
 {
 "w": "₹80,000,",
-"s": 5.55,
-"e": 6.28,
+"s": 6.95,
+"e": 7.794,
 "end": false,
 "comma": true
 },
 {
 "w": "aur",
-"s": 6.44,
-"e": 6.64,
+"s": 7.89,
+"e": 8.142,
 "end": false,
 "comma": false
 },
 {
 "w": "EMI",
-"s": 7.07,
-"e": 7.22,
+"s": 8.312,
+"e": 8.67,
 "end": false,
 "comma": false
 },
 {
 "w": "₹56,000.",
-"s": 7.22,
-"e": 7.99,
+"s": 8.67,
+"e": 9.48,
 "end": true,
 "comma": false
 },
 {
 "w": "Salary",
-"s": 7.99,
-"e": 8.54,
+"s": 9.48,
+"e": 10.21,
 "end": false,
 "comma": false
 },
 {
 "w": "ka",
-"s": 8.71,
-"e": 8.89,
+"s": 10.21,
+"e": 10.412,
 "end": false,
 "comma": false
 },
 {
 "w": "70%!",
-"s": 8.89,
-"e": 9.869,
+"s": 10.52,
+"e": 11.642,
 "end": true,
 "comma": false
 },
 {
 "w": "mintwithsid.com",
-"s": 10.02,
-"e": 11.19,
+"s": 11.942,
+"e": 13.048,
 "end": false,
 "comma": false
 },
 {
 "w": "ke",
-"s": 11.19,
-"e": 11.569,
+"s": 13.14,
+"e": 13.45,
 "end": false,
 "comma": false
 },
 {
 "w": "Loan Eligibility",
-"s": 11.609,
-"e": 12.26,
+"s": 13.45,
+"e": 14.258,
 "end": false,
 "comma": false
 },
 {
 "w": "ne",
-"s": 12.26,
-"e": 12.459,
+"s": 14.298,
+"e": 14.56,
 "end": false,
 "comma": false
 },
 {
 "w": "bola:",
-"s": 12.459,
-"e": 12.79,
+"s": 14.58,
+"e": 14.992,
 "end": false,
 "comma": true
 },
 {
 "w": "bank",
-"s": 12.79,
-"e": 13.24,
+"s": 15.03,
+"e": 15.11,
 "end": false,
 "comma": false
 },
 {
 "w": "₹44 lakh",
-"s": 13.24,
-"e": 14.0,
+"s": 15.13,
+"e": 15.65,
 "end": false,
 "comma": false
 },
 {
 "w": "dega,",
-"s": 14.0,
-"e": 14.489,
+"s": 15.65,
+"e": 16.024,
 "end": false,
 "comma": true
 },
 {
 "w": "par",
-"s": 14.5,
-"e": 14.731,
+"s": 16.16,
+"e": 16.374,
 "end": false,
 "comma": false
 },
 {
 "w": "budget",
-"s": 14.78,
-"e": 15.08,
+"s": 16.43,
+"e": 16.88,
 "end": false,
 "comma": false
 },
 {
 "w": "sirf",
-"s": 15.08,
-"e": 15.52,
+"s": 16.88,
+"e": 17.25,
 "end": false,
 "comma": false
 },
 {
 "w": "₹38 lakh!",
-"s": 15.52,
-"e": 16.45,
+"s": 17.25,
+"e": 18.232,
 "end": true,
 "comma": false
 },
 {
 "w": "Rent vs Buy:",
-"s": 16.45,
-"e": 17.289,
+"s": 18.42,
+"e": 19.222,
 "end": false,
 "comma": true
 },
 {
 "w": "rent",
-"s": 17.329,
-"e": 17.689,
+"s": 19.262,
+"e": 19.648,
 "end": false,
 "comma": false
 },
 {
 "w": "pe",
-"s": 17.69,
-"e": 18.089,
+"s": 19.688,
+"e": 19.96,
 "end": false,
 "comma": false
 },
 {
 "w": "rehke",
-"s": 18.09,
-"e": 18.369,
+"s": 19.96,
+"e": 20.498,
 "end": false,
 "comma": false
 },
 {
 "w": "invest",
-"s": 18.37,
-"e": 18.829,
+"s": 20.62,
+"e": 20.82,
 "end": false,
 "comma": false
 },
 {
 "w": "karo,",
-"s": 18.83,
-"e": 19.179,
+"s": 20.82,
+"e": 20.96,
 "end": false,
 "comma": true
 },
 {
 "w": "toh",
-"s": 19.18,
-"e": 19.333,
+"s": 20.96,
+"e": 21.086,
 "end": false,
 "comma": false
 },
 {
 "w": "15",
-"s": 19.373,
-"e": 19.639,
+"s": 21.12,
+"e": 21.552,
 "end": false,
 "comma": false
 },
 {
 "w": "saal",
-"s": 19.74,
-"e": 19.82,
+"s": 21.552,
+"e": 21.952,
 "end": false,
 "comma": false
 },
 {
 "w": "mein",
-"s": 19.84,
-"e": 20.05,
+"s": 21.96,
+"e": 22.112,
 "end": false,
 "comma": false
 },
 {
 "w": "₹81 lakh",
-"s": 20.05,
-"e": 21.189,
+"s": 22.19,
+"e": 22.938,
 "end": false,
 "comma": false
 },
 {
 "w": "zyada!",
-"s": 21.19,
-"e": 21.782,
+"s": 23.08,
+"e": 23.417,
 "end": true,
 "comma": false
 },
 {
 "w": "Toh",
-"s": 22.082,
-"e": 22.24,
+"s": 23.57,
+"e": 23.797,
 "end": false,
 "comma": false
 },
 {
 "w": "Rohan",
-"s": 22.24,
-"e": 22.582,
+"s": 23.799,
+"e": 24.187,
 "end": false,
 "comma": false
 },
 {
 "w": "ne",
-"s": 22.7,
-"e": 22.78,
+"s": 24.19,
+"e": 24.515,
 "end": false,
 "comma": false
 },
 {
 "w": "plan",
-"s": 22.8,
-"e": 23.09,
+"s": 24.555,
+"e": 24.955,
 "end": false,
 "comma": false
 },
 {
 "w": "badla:",
-"s": 23.13,
-"e": 23.49,
+"s": 25.08,
+"e": 25.16,
 "end": false,
 "comma": true
 },
 {
 "w": "pehle",
-"s": 23.49,
-"e": 23.84,
+"s": 25.18,
+"e": 25.387,
 "end": false,
 "comma": false
 },
 {
 "w": "emergency",
-"s": 23.84,
-"e": 24.38,
+"s": 25.387,
+"e": 25.9,
 "end": false,
 "comma": false
 },
 {
 "w": "fund,",
-"s": 24.38,
-"e": 24.76,
+"s": 25.9,
+"e": 26.195,
 "end": false,
 "comma": true
 },
 {
 "w": "phir",
-"s": 24.76,
-"e": 25.04,
+"s": 26.2,
+"e": 26.55,
 "end": false,
 "comma": false
 },
 {
 "w": "₹1.8 crore",
-"s": 25.04,
-"e": 25.63,
+"s": 26.55,
+"e": 27.34,
 "end": false,
 "comma": false
 },
 {
 "w": "ka",
-"s": 25.63,
-"e": 25.922,
+"s": 27.34,
+"e": 27.597,
 "end": false,
 "comma": false
 },
 {
 "w": "term",
-"s": 25.93,
-"e": 26.432,
+"s": 27.6,
+"e": 27.997,
 "end": false,
 "comma": false
 },
 {
 "w": "cover.",
-"s": 26.47,
-"e": 26.97,
+"s": 28.02,
+"e": 28.531,
 "end": true,
 "comma": false
 },
 {
 "w": "Aur",
-"s": 26.97,
-"e": 27.134,
+"s": 28.78,
+"e": 29.109,
 "end": false,
 "comma": false
 },
 {
 "w": "har",
-"s": 27.15,
-"e": 27.484,
+"s": 29.149,
+"e": 29.41,
 "end": false,
 "comma": false
 },
 {
 "w": "mahine",
-"s": 27.524,
-"e": 27.91,
+"s": 29.41,
+"e": 29.77,
 "end": false,
 "comma": false
 },
 {
 "w": "SIP.",
-"s": 27.91,
-"e": 28.42,
+"s": 29.77,
+"e": 30.023,
 "end": true,
 "comma": false
 },
 {
 "w": "Ghar",
-"s": 28.42,
-"e": 28.59,
+"s": 30.11,
+"e": 30.463,
 "end": false,
 "comma": false
 },
 {
 "w": "lega,",
-"s": 28.59,
-"e": 29.192,
+"s": 30.65,
+"e": 31.143,
 "end": false,
 "comma": true
 },
 {
 "w": "par",
-"s": 29.2,
-"e": 29.44,
+"s": 31.3,
+"e": 31.58,
 "end": false,
 "comma": false
 },
 {
 "w": "apni",
-"s": 29.44,
-"e": 29.722,
+"s": 31.58,
+"e": 31.797,
 "end": false,
 "comma": false
 },
 {
 "w": "shart",
-"s": 29.75,
-"e": 29.92,
+"s": 31.85,
+"e": 32.047,
 "end": false,
 "comma": false
 },
 {
 "w": "pe!",
-"s": 29.92,
-"e": 30.13,
+"s": 32.05,
+"e": 32.251,
 "end": true,
 "comma": false
 },
 {
 "w": "Bada",
-"s": 30.13,
-"e": 30.322,
+"s": 32.53,
+"e": 32.61,
 "end": false,
 "comma": false
 },
 {
 "w": "decision",
-"s": 30.35,
-"e": 30.87,
+"s": 32.63,
+"e": 32.837,
 "end": false,
 "comma": false
 },
 {
 "w": "aane",
-"s": 30.91,
-"e": 31.102,
+"s": 32.84,
+"e": 33.271,
 "end": false,
 "comma": false
 },
 {
 "w": "wala",
-"s": 31.102,
-"e": 31.38,
+"s": 33.311,
+"e": 33.711,
 "end": false,
 "comma": false
 },
 {
 "w": "hai?",
-"s": 31.38,
-"e": 31.61,
+"s": 33.751,
+"e": 34.043,
 "end": true,
 "comma": false
 },
 {
 "w": "Pehle",
-"s": 31.61,
-"e": 31.964,
+"s": 34.38,
+"e": 34.809,
 "end": false,
 "comma": false
 },
 {
 "w": "mintwithsid.com",
-"s": 32.12,
-"e": 32.88,
+"s": 34.98,
+"e": 36.04,
 "end": false,
 "comma": false
 },
 {
 "w": "pe",
-"s": 32.94,
-"e": 33.02,
+"s": 36.04,
+"e": 36.409,
 "end": false,
 "comma": false
 },
 {
 "w": "check",
-"s": 33.04,
-"e": 33.12,
+"s": 36.54,
+"e": 36.827,
 "end": false,
 "comma": false
 },
 {
 "w": "karo.",
-"s": 33.14,
-"e": 33.412,
+"s": 36.83,
+"e": 37.085,
 "end": true,
 "comma": false
 },
 {
 "w": "Bilkul",
-"s": 33.52,
-"e": 33.932,
+"s": 37.405,
+"e": 37.799,
 "end": false,
 "comma": false
 },
 {
 "w": "free!",
-"s": 33.95,
-"e": 34.278,
+"s": 37.93,
+"e": 38.098,
 "end": true,
 "comma": false
 }
